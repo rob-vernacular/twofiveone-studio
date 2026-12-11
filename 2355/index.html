@@ -1,0 +1,2172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[2355 // ISSUE 01] // CONCRETE &amp; THREAD // TWO FIVE ONE</title>
+  <meta name="claude:search" content="2355 Issue 01, Concrete and Thread: a digital zine from the Two Five One studio documenting Addis Ababa architecture, looms, signage and street culture across six plates. Readers scroll illustrated spreads and switch between a monochrome Wax mode and a high-colour Gold mode. An editorial web monograph.">
+  <meta name="description" content="2355 Issue 01: Concrete & Thread // A digital field archive of Addis Ababa architecture, binary looms, and social hardware curated by TWO FIVE ONE." />
+
+  <!-- Google Fonts: Inter Tight & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS // AUSTERE SHELL (WAX) & ELECTRIC CORE (GOLD)
+       ========================================================================== */
+    :root {
+      /* Layer A: Structural Shell (Wax Mode Default) */
+      --bg-canvas: #F4F2ED;
+      --bg-surface: #EAE6DC;
+      --bg-concrete: #D8D3C8;
+      --ink-primary: #141413;
+      --ink-muted: #6E6B63;
+      --border-hairline: #141413;
+
+      /* Layer B: High-Voltage Tibeb Spectrum */
+      --vermilion: #E63B19;
+      --solar-gold: #FFC000;
+      --cobalt: #0044FF;
+      --acid-lime: #D4FF00;
+      --hot-coral: #FF3366;
+      --electric-cyan: #00CCFF;
+      --deep-plum: #4A154B;
+
+      /* Active Accent Tokens */
+      --accent-highlight: #E63B19;
+      --accent-badge-bg: #141413;
+      --accent-badge-fg: #F4F2ED;
+
+      /* Typography */
+      --font-display: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    body.gold-mode {
+      --bg-canvas: #141413;
+      --bg-surface: #1B1A18;
+      --bg-concrete: #242320;
+      --ink-primary: #F4F2ED;
+      --ink-muted: #A6A298;
+      --border-hairline: #F4F2ED;
+      --accent-highlight: #D4FF00;
+      --accent-badge-bg: #D4FF00;
+      --accent-badge-fg: #141413;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0 !important; /* Strict Swiss-brutalist rule: zero rounded corners */
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-display);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      transition: background-color 140ms linear, color 140ms linear;
+      overflow-x: hidden;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Corner Registration Crosshairs (+) */
+    .crosshair {
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      pointer-events: none;
+      z-index: 5;
+      color: var(--ink-primary);
+    }
+    .crosshair::before, .crosshair::after {
+      content: '';
+      position: absolute;
+      background-color: currentColor;
+    }
+    .crosshair::before { top: 5px; left: 0; width: 11px; height: 1px; }
+    .crosshair::after { left: 5px; top: 0; width: 1px; height: 11px; }
+    .ch-tl { top: 8px; left: 8px; }
+    .ch-tr { top: 8px; right: 8px; }
+    .ch-bl { bottom: 8px; left: 8px; }
+    .ch-br { bottom: 8px; right: 8px; }
+
+    /* ==========================================================================
+       2. TOP STICKY UTILITY BAR
+       ========================================================================== */
+    .utility-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      border-bottom: 1px solid var(--border-hairline);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: stretch;
+    }
+
+    .ub-left {
+      padding: 12px 18px;
+      border-right: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 10.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .ub-brand-mark {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .ub-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 0 14px;
+      overflow-x: auto;
+    }
+
+    .ub-nav a {
+      color: var(--ink-primary);
+      text-decoration: none;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 6px;
+      white-space: nowrap;
+      transition: background-color 120ms linear, color 120ms linear;
+    }
+
+    .ub-nav a:hover {
+      background-color: var(--ink-primary);
+      color: var(--bg-canvas);
+    }
+
+    .ub-actions {
+      display: flex;
+      align-items: stretch;
+      border-left: 1px solid var(--border-hairline);
+    }
+
+    .ub-btn {
+      appearance: none;
+      border: none;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      padding: 12px 16px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 120ms linear, color 120ms linear;
+    }
+
+    .ub-btn + .ub-btn {
+      border-left: 1px solid var(--border-hairline);
+    }
+
+    .ub-btn:hover {
+      background-color: var(--ink-primary);
+      color: var(--bg-canvas);
+    }
+
+    body.gold-mode .btn-mode-toggle {
+      background-color: var(--acid-lime);
+      color: #141413;
+    }
+
+    .btn-print {
+      background-color: var(--vermilion);
+      color: #F4F2ED;
+    }
+    .btn-print:hover {
+      background-color: #141413;
+      color: #D4FF00;
+    }
+
+    /* ==========================================================================
+       3. MAIN MONOGRAPH SHELL & RIBBON
+       ========================================================================== */
+    .monograph-shell {
+      max-width: 1320px;
+      margin: 0 auto;
+      border-left: 1px solid var(--border-hairline);
+      border-right: 1px solid var(--border-hairline);
+    }
+
+    .tibeb-ribbon {
+      height: 18px;
+      width: 100%;
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: #D4FF00;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' fill='%23D4FF00'/%3E%3Cpath d='M18 2L34 18L18 34L2 18Z' fill='none' stroke='%23141413' stroke-width='3'/%3E%3Cpath d='M18 9L27 18L18 27L9 18Z' fill='%23141413'/%3E%3Crect x='16' y='16' width='4' height='4' fill='%23D4FF00'/%3E%3C/svg%3E");
+      background-size: 36px 36px;
+    }
+
+    /* ==========================================================================
+       4. COVER & MANIFESTO SPREAD
+       ========================================================================== */
+    .cover-section {
+      position: relative;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .cover-header-band {
+      padding: 40px 32px 32px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 28px;
+      align-items: end;
+    }
+
+    .issue-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .cover-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(2.8rem, 7vw, 6rem);
+      line-height: 0.92;
+      letter-spacing: -0.035em;
+      text-transform: uppercase;
+    }
+
+    .cover-meta-box {
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cover-stamp {
+      display: inline-block;
+      width: fit-content;
+      padding: 6px 10px;
+      background-color: var(--vermilion);
+      color: #F4F2ED;
+      font-size: 10px;
+      font-weight: 700;
+      border: 1px solid #141413;
+    }
+
+    /* Collision Split Grid */
+    .collision-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .collision-cell {
+      position: relative;
+      border-right: 1px solid var(--border-hairline);
+      background-color: #141413;
+      display: flex;
+      flex-direction: column;
+    }
+    .collision-cell:last-child {
+      border-right: none;
+    }
+
+    .plate-visual-wrap {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background-color: #141413;
+      cursor: zoom-in;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .plate-visual-wrap canvas,
+    .plate-visual-wrap svg,
+    .plate-visual-wrap img.hosted-photo {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .inspect-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background-color: #141413;
+      color: #F4F2ED;
+      border: 1px solid #F4F2ED;
+      padding: 5px 8px;
+      font-size: 9px;
+      font-weight: 700;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .plate-caption-bar {
+      padding: 12px 16px;
+      background-color: #141413;
+      color: #F4F2ED;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: auto;
+    }
+
+    .cap-tag-lime { color: #D4FF00; font-weight: 700; }
+    .cap-tag-gold { color: #FFC000; font-weight: 700; }
+
+    /* ==========================================================================
+       5. OPENING MANIFESTO & ISSUE INDEX
+       ========================================================================== */
+    .manifesto-section {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .manifesto-essay {
+      padding: 40px 32px;
+      border-right: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .manifesto-coords {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-highlight);
+    }
+
+    .manifesto-essay p {
+      font-size: 16px;
+      line-height: 1.55;
+      max-width: 56ch;
+      text-align: left;
+    }
+
+    .manifesto-callout {
+      border-left: 4px solid var(--vermilion);
+      background-color: var(--bg-surface);
+      padding: 16px 18px;
+      border-top: 1px solid var(--border-hairline);
+      border-right: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 1.45;
+    }
+
+    .index-panel {
+      padding: 40px 32px;
+      background-color: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .index-title {
+      font-size: 12px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 10px;
+    }
+
+    .index-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .index-list li {
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .index-list a {
+      display: grid;
+      grid-template-columns: 82px 1fr auto;
+      gap: 12px;
+      padding: 14px 6px;
+      text-decoration: none;
+      color: var(--ink-primary);
+      font-size: 13px;
+      align-items: center;
+      transition: background-color 120ms linear, color 120ms linear;
+    }
+
+    .index-list a:hover {
+      background-color: var(--ink-primary);
+      color: var(--bg-canvas);
+    }
+
+    /* ==========================================================================
+       6. ARCHIVAL PLATES (01 THROUGH 06)
+       ========================================================================== */
+    .plate-chapter {
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .chapter-topbar {
+      background-color: #141413;
+      color: #F4F2ED;
+      padding: 16px 32px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    body.gold-mode .chapter-topbar {
+      background-color: var(--bg-concrete);
+    }
+
+    .chapter-heading {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(1.35rem, 2.8vw, 2.05rem);
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+    }
+
+    .chapter-loc {
+      font-size: 11px;
+      color: #D4FF00;
+    }
+
+    .chapter-copy-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .chapter-narrative {
+      padding: 32px;
+      border-right: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .chapter-narrative p {
+      font-size: 15.5px;
+      line-height: 1.55;
+      max-width: 58ch;
+      text-align: left;
+    }
+
+    .lens-box {
+      padding: 14px 16px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .lens-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--accent-highlight);
+      margin-bottom: 6px;
+    }
+
+    .chapter-specs {
+      padding: 32px;
+      background-color: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .spec-item {
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 12px;
+    }
+    .spec-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .spec-title {
+      font-weight: 800;
+      font-size: 14px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .spec-desc {
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    /* Gold Layer Decoding Drawer (Revealed in Gold Mode) */
+    .gold-decoding-strip {
+      display: none;
+      padding: 18px 32px;
+      background-color: #141413;
+      color: #D4FF00;
+      border-top: 1px solid #D4FF00;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    body.gold-mode .gold-decoding-strip {
+      display: block;
+    }
+
+    /* ==========================================================================
+       7. PLATE 04: 9-FRAME FIDEL SPECIMEN CONTACT SHEET
+       ========================================================================== */
+    .fidel-contact-sheet {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background-color: #141413;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .fidel-frame {
+      position: relative;
+      padding: 22px 18px;
+      border-right: 1px solid #3A3935;
+      border-bottom: 1px solid #3A3935;
+      color: #F4F2ED;
+      background-color: #1B1A18;
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.03) 0px,
+        rgba(255, 255, 255, 0.03) 6px,
+        rgba(0, 0, 0, 0.18) 6px,
+        rgba(0, 0, 0, 0.18) 12px
+      );
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .fidel-frame:nth-child(3n) { border-right: none; }
+    .fidel-frame:nth-last-child(-n+3) { border-bottom: none; }
+
+    .fidel-frame-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 9px;
+      color: #A6A298;
+    }
+
+    .fidel-word {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: #F4F2ED;
+    }
+    .fidel-word.vermilion { color: #E63B19; }
+    .fidel-word.lime { color: #D4FF00; }
+    .fidel-word.gold { color: #FFC000; }
+
+    .fidel-frame-foot {
+      font-size: 9.5px;
+      color: #D8D3C8;
+      border-top: 1px solid #3A3935;
+      padding-top: 8px;
+    }
+
+    /* ==========================================================================
+       8. PLATE 06: 3-COLUMN MATERIAL SPECIMEN GRID & COLOPHON
+       ========================================================================== */
+    .material-triptych {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .material-cell {
+      border-right: 1px solid var(--border-hairline);
+      background-color: #141413;
+      display: flex;
+      flex-direction: column;
+    }
+    .material-cell:last-child {
+      border-right: none;
+    }
+
+    .colophon-footer {
+      background-color: #141413;
+      color: #F4F2ED;
+      padding: 44px 32px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .colophon-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.7rem;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: #D4FF00;
+      margin-bottom: 10px;
+    }
+
+    .colophon-text {
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: #D8D3C8;
+      max-width: 56ch;
+    }
+
+    .colophon-stamp-box {
+      border: 1px solid #F4F2ED;
+      padding: 18px;
+      font-size: 11px;
+      line-height: 1.6;
+      color: #F4F2ED;
+    }
+
+    /* ==========================================================================
+       9. FULL-SCREEN SPECIMEN LIGHTBOX MODAL
+       ========================================================================== */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: rgba(20, 20, 19, 0.96);
+      display: none;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    .lightbox-modal.open {
+      display: flex;
+    }
+
+    .lb-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      background-color: #141413;
+      color: #F4F2ED;
+      border: 1px solid #F4F2ED;
+      font-size: 11px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .lb-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .lb-btn {
+      appearance: none;
+      border: 1px solid #F4F2ED;
+      background-color: #141413;
+      color: #F4F2ED;
+      padding: 6px 12px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lb-btn.primary {
+      background-color: #D4FF00;
+      color: #141413;
+      border-color: #D4FF00;
+    }
+
+    .lb-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 0;
+      min-height: 0;
+    }
+
+    .lb-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border: 1px solid #F4F2ED;
+    }
+
+    .lb-caption {
+      padding: 12px 16px;
+      background-color: #141413;
+      color: #D4FF00;
+      border: 1px solid #F4F2ED;
+      font-size: 11px;
+    }
+
+    /* ==========================================================================
+       10. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .utility-bar { grid-template-columns: 1fr auto; }
+      .ub-nav { display: none; }
+      .cover-header-band,
+      .collision-split,
+      .manifesto-section,
+      .chapter-copy-grid,
+      .material-triptych,
+      .colophon-footer {
+        grid-template-columns: 1fr;
+      }
+      .collision-cell,
+      .manifesto-essay,
+      .chapter-narrative,
+      .material-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+      .fidel-contact-sheet {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .fidel-frame:nth-child(3n) { border-right: 1px solid #3A3935; }
+      .fidel-frame:nth-child(2n) { border-right: none; }
+    }
+
+    @media (max-width: 600px) {
+      .cover-header-band,
+      .manifesto-essay,
+      .index-panel,
+      .chapter-narrative,
+      .chapter-specs,
+      .colophon-footer {
+        padding: 24px 18px;
+      }
+      .chapter-topbar { padding: 14px 18px; }
+      .ub-left { padding: 10px 12px; font-size: 9.5px; }
+      .ub-btn { padding: 10px 10px; font-size: 9.5px; }
+      .fidel-contact-sheet { grid-template-columns: 1fr; }
+      .fidel-frame { border-right: none !important; }
+    }
+
+    /* ==========================================================================
+       11. PRINT / SAVE PDF STYLESHEET (@media print)
+       ========================================================================== */
+    @media print {
+      @page { size: A4 portrait; margin: 12mm; }
+      body {
+        background-color: #F4F2ED !important;
+        color: #141413 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .utility-bar,
+      .inspect-badge,
+      .lightbox-modal {
+        display: none !important;
+      }
+      .monograph-shell {
+        max-width: 100%;
+        border: 1px solid #141413;
+      }
+      .cover-section,
+      .manifesto-section,
+      .plate-chapter {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        break-after: page;
+        page-break-after: always;
+      }
+      .gold-decoding-strip {
+        display: block !important;
+      }
+    }
+      html{scroll-padding-top:56px}
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       TOP STICKY UTILITY BAR
+       ======================================================================== -->
+  <header class="utility-bar">
+    <div class="ub-left">
+      <a class="ub-brand-mark" href="../index.html#archive" id="tfo-home" style="color:inherit;text-decoration:none">[TWO FIVE ONE]</a>
+      <span class="mono">2355 // ISSUE 01 // CONCRETE &amp; THREAD // ALT-2,355M // 09°00&#39;N 38°45&#39;E</span>
+    </div>
+
+    <nav class="ub-nav mono" aria-label="Issue 01 Chapters">
+      <a href="#cover">COVER</a>
+      <a href="#plate-01">01 CONCRETE</a>
+      <a href="#plate-02">02 LOOM</a>
+      <a href="#plate-03">03 PROTOCOL</a>
+      <a href="#plate-04">04 FIDEL</a>
+      <a href="#plate-05">05 KINETICS</a>
+      <a href="#plate-06">06 VELOCITY</a>
+    </nav>
+
+    <div class="ub-actions">
+      <button type="button" class="ub-btn btn-mode-toggle" id="btn-wax-gold">[ WAX // GOLD ]</button>
+      <button type="button" class="ub-btn btn-print" id="btn-print-pdf">[ DOWNLOAD ISSUE PDF ]</button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN DIGITAL MONOGRAPH CONTAINER
+       ======================================================================== -->
+  <main class="monograph-shell">
+
+    <!-- ======================================================================
+         1. COVER & MANIFESTO SPREAD
+         ====================================================================== -->
+    <section class="cover-section" id="cover">
+      <div class="crosshair ch-tl"></div>
+      <div class="crosshair ch-tr"></div>
+
+      <div class="cover-header-band">
+        <div>
+          <div class="issue-kicker mono">
+            <span>[2355] // ISSUE 01 // CONCRETE &amp; THREAD</span>
+            <span>ADDIS ABABA [ADD] // DUBAI [DXB]</span>
+          </div>
+          <h1 class="cover-title">[2355] CONCRETE &amp; THREAD</h1>
+        </div>
+
+        <div class="cover-meta-box">
+          <div class="mono" style="font-size: 10px; font-weight: 700;">DIGITAL ARCHIVAL MONOGRAPH // ZERO PRINT RUN</div>
+          <p style="font-size: 13.5px; line-height: 1.45;">
+            Six foundational pillars of Addis Ababa heritage examined as functional modern design hardware, colliding raw highland concrete with 400%-scale Ethiopian <em>Tibeb</em> geometry.
+          </p>
+          <div class="cover-stamp mono">CURATED BY [TWO FIVE ONE] // ADD // DXB</div>
+        </div>
+      </div>
+
+      <!-- 2-Column Cover Collision Plate -->
+      <div class="collision-split">
+        <div class="collision-cell" data-photo-key="coverLeft">
+          <div class="plate-visual-wrap" data-code="COVER // LAYER A" data-caption="1961 Addis Ababa cantilevered concrete brise-soleil elevation & shadow study (Africa Hall / Churchill Ave) with 35mm film grain">
+            <canvas id="canvas-cover-arch" width="900" height="720"></canvas>
+            <span class="inspect-badge mono">[ INSPECT PLATE ]</span>
+          </div>
+          <div class="plate-caption-bar mono">
+            <span><span class="cap-tag-lime">LAYER A // CONCRETE SHELL</span> // MENELIK II AVE</span>
+            <span>35MM MONOCHROME</span>
+          </div>
+        </div>
+
+        <div class="collision-cell" data-photo-key="coverRight">
+          <div class="plate-visual-wrap" data-code="COVER // LAYER B" data-caption="01.B Electric Indigo (#0044FF + #FFC000 + #141413) Ethiopian Tibeb woven diamond pattern plate">
+            <canvas id="canvas-cover-tibeb" width="900" height="720"></canvas>
+            <span class="inspect-badge mono">[ INSPECT PLATE ]</span>
+          </div>
+          <div class="plate-caption-bar mono">
+            <span><span class="cap-tag-gold">LAYER B // 01.B ELECTRIC INDIGO</span> // TIBEB WEAVE</span>
+            <span>400% SCALE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="tibeb-ribbon" aria-hidden="true"></div>
+
+    <!-- Opening Curatorial Manifesto Essay -->
+    <section class="manifesto-section">
+      <div class="manifesto-essay">
+        <div class="manifesto-coords mono">
+          2,355 METERS ABOVE SEA LEVEL. // 09°00&#39;N 38°45&#39;E.
+        </div>
+
+        <p>Most outsiders look at Addis Ababa and see contrast as contradiction: poured-concrete ministries beside hand-loomed cotton; 1930s theater marquees beside freshly paved EV corridors; centuries-old liturgical script painted onto corrugated zinc.</p>
+
+        <div class="manifesto-callout">
+          Look closer and the contradiction disappears. Addis has always operated on a single structural logic: austere durability on the outside, high-density code on the inside.
+        </div>
+
+        <p>Long before Swiss grid systems existed, Dorze weavers on the slopes of Entoto were executing mathematical pixel repeats on wooden pit looms. Long before decentralized finance had a name, neighborhood <em>Equb</em> circles were clearing capital on pure social collateral. Long before tropical modernism became an architectural textbook chapter, concrete <em>brise-soleil</em> facades along Churchill Avenue were engineered to cut equatorial highland glare without wasting a kilowatt.</p>
+
+        <p><strong>2355</strong> is an archive of that intelligence. Not preserved in amber, examined at full scale, in real time, from the ground up.</p>
+      </div>
+
+      <aside class="index-panel">
+        <div>
+          <div class="index-title mono">ISSUE 01 // ARCHIVAL INDEX (6 PLATES)</div>
+          <ul class="index-list">
+            <li><a href="#plate-01"><span class="mono"><strong>PLATE 01</strong></span><span>The Pan-African Concrete Canon</span><span class="mono">-&gt;</span></a></li>
+            <li><a href="#plate-02"><span class="mono"><strong>PLATE 02</strong></span><span>The Loom as Binary Hardware</span><span class="mono">-&gt;</span></a></li>
+            <li><a href="#plate-03"><span class="mono"><strong>PLATE 03</strong></span><span>High-Trust Operating Systems</span><span class="mono">-&gt;</span></a></li>
+            <li><a href="#plate-04"><span class="mono"><strong>PLATE 04</strong></span><span>Fidel on Sheet Metal</span><span class="mono">-&gt;</span></a></li>
+            <li><a href="#plate-05"><span class="mono"><strong>PLATE 05</strong></span><span>Wax, Gold &amp; Eskista Isolation</span><span class="mono">-&gt;</span></a></li>
+            <li><a href="#plate-06"><span class="mono"><strong>PLATE 06</strong></span><span>Urban Velocity &amp; Material Remix</span><span class="mono">-&gt;</span></a></li>
+          </ul>
+        </div>
+        <div class="mono" style="font-size: 10px; color: var(--ink-muted); border-top: 1px solid var(--border-hairline); padding-top: 12px;">
+          INTERACTIVE MONOGRAPH: CLICK [ WAX // GOLD ] TO REVEAL DESIGN DECODING NOTES, OR CLICK ANY PLATE TO INSPECT &amp; DOWNLOAD PNG.
+        </div>
+      </aside>
+    </section>
+
+    <!-- ======================================================================
+         2. PLATE 01 // ARCHITECTURE: THE PAN-AFRICAN CONCRETE CANON (1960–1974)
+         ====================================================================== -->
+    <article class="plate-chapter" id="plate-01">
+      <div class="chapter-topbar">
+        <h2 class="chapter-heading">PLATE 01 // ARCHITECTURE: THE PAN-AFRICAN CONCRETE CANON (1960–1974)</h2>
+        <span class="chapter-loc mono">ALT 2,355M // MENELIK II &amp; CHURCHILL AVE</span>
+      </div>
+
+      <div class="chapter-copy-grid">
+        <div class="chapter-narrative">
+          <p>Between 1960 and 1974, Addis Ababa served as the architectural capital of continental independence. Working alongside Ethiopian engineers, Italian and French modernists erected civic monuments defined by raw board-formed concrete, cantilevered canopies, and deep geometric sun-breakers.</p>
+          <div class="lens-box">
+            <div class="lens-label mono">MODERN DESIGN LENS // CLIMATE-RESPONSIVE BRUTALISM</div>
+            <p style="font-size: 14px;">At 2,355 meters, equatorial sun is intense while mountain shade remains crisp. These structures solved thermal comfort through passive geometric shading and heavy thermal mass rather than energy-draining glass curtain walls.</p>
+          </div>
+        </div>
+
+        <div class="chapter-specs">
+          <div class="spec-item">
+            <div class="spec-title">Africa Hall (Menelik II Avenue, 1961)</div>
+            <div class="spec-desc">Arturo Mezzedimi&#39;s cantilevered concrete <em>brise-soleil</em> fins and volcanic basalt plinths built for the founding of the OAU.</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-title">Commercial Bank Rotunda &amp; National Bank</div>
+            <div class="spec-desc">Henri Chomette&#39;s sculptural cylindrical concrete drums and vertical louvered facades anchoring Ras Abebe Aregay and Churchill Avenue.</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-title">Piazza Mid-Century Blocks</div>
+            <div class="spec-desc">Board-formed concrete stairwells, terrazzo landings, and anodized aluminum louvers weathered by six decades of highland UV and red dust.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="collision-split">
+        <div class="collision-cell" data-photo-key="plate01Left">
+          <div class="plate-visual-wrap" data-code="FIG. 01.A" data-caption="Monochrome brutalist concrete facade & volcanic basalt stone masonry study (Africa Hall / CBE Rotunda, Addis Ababa)">
+            <canvas id="canvas-p1-facade" width="900" height="660"></canvas>
+            <span class="inspect-badge mono">[ INSPECT PLATE ]</span>
+          </div>
+          <div class="plate-caption-bar mono">
+            <span><span class="cap-tag-lime">FIG. 01.A</span> // BOARD-FORMED CONCRETE &amp; VOLCANIC STONE</span>
+            <span>35MM MONOCHROME</span>
+          </div>
+        </div>
+
+        <div class="collision-cell" data-photo-key="plate01Right">
+          <div class="plate-visual-wrap" data-code="FIG. 01.B" data-caption="Solar-angle brise-soleil shading schematic (09°00'N equatorial azimuth cut at 12:30 PM highland zenith)">
+            <canvas id="canvas-p1-schematic" width="900" height="660"></canvas>
+            <span class="inspect-badge mono">[ INSPECT PLATE ]</span>
+          </div>
+          <div class="plate-caption-bar mono">
+            <span><span class="cap-tag-gold">FIG. 01.B</span> // BRISE-SOLEIL SOLAR-ANGLE SCHEMATIC</span>
+            <span>09°00&#39;N ZENITH</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gold-decoding-strip">
+        GOLD LAYER // DESIGN DECODING NOTES [PLATE 01]: Deep vertical concrete louvers (1:4 depth-to-width ratio) cut 82% of direct midday solar gain at 2,355m elevation while casting razor-sharp shadow rhythms that directly govern TWO FIVE ONE&#39;s 1px structural grid.
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         3. PLATE 02 // MATERIAL & CODE: THE LOOM AS BINARY HARDWARE
+         ====================================================================== -->
+    <article class="plate-chapter" id="plate-02">
+      <div class="chapter-topbar">
+        <h2 class="chapter-heading">PLATE 02 // MATERIAL &amp; CODE: THE LOOM AS BINARY HARDWARE</h2>
+        <span class="chapter-loc mono">ALT 2,550M // SHIRO MEDA &amp; KECHENE GUILDS</span>
+      </div>
+
+      <div class="chapter-copy-grid">
+        <div class="chapter-narrative">
+          <p>Along the northern slopes of Entoto in Shiro Meda and Kechene, Dorze master weavers operate sunken wooden pit-treadle looms. Using hand-spun highland cotton (<em>direto</em>) interlaced with high-tension dyed silk threads, they construct the <em>shemma</em> and its geometric border, <em>Tibeb</em>.</p>
+          <div class="lens-box">
+            <div class="lens-label mono">MODERN DESIGN LENS // PRE-DIGITAL BINARY PIXEL GRIDS</div>
+            <p style="font-size: 14px;"><em>Tibeb</em> is not surface decoration, it is a binary warp-and-weft encoding system. Every diamond (<em>tilf</em>), cross-hatch, and tension shift encodes regional origin and ceremonial rank on a strict X/Y coordinate grid.</p>
+          </div>
+        </div>
+
+        <div class="chapter-specs">
+          <div class="spec-item">
+            <div class="spec-title">Dorze Pit-Treadle Looms (Entoto Slopes)</div>
+            <div class="spec-desc">Foot-operated wooden harnesses split warp threads in binary up/down states at high rhythmic velocity, locking geometric repeats directly into raw cotton.</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-title">400%-Scale Heritage Tibeb (01.A)</div>
+            <div class="spec-desc">Blown up to 400% scale, a 14mm woven garment border reads as pure kinetic op-art, forming Layer B of TWO FIVE ONE&#39;s visual identity.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="collision-split">
+        <div class="collision-cell" data-photo-key="plate02Left">
+          <div class="plate-visual-wrap" data-code="FIG. 02.A" data-caption="Wooden pit-treadle loom warp and weft binary schematic (Shiro Meda & Kechene weavers, Entoto slopes)">
+            <canvas id="canvas-p2-loom" width="900" height="660"></canvas>
+            <span class="inspect-badge mono">[ INSPECT PLATE ]</span>
+          </div>
+          <div class="plate-caption-bar mono">
+            <span><span class="cap-tag-lime">FIG. 02.A</span> // PIT-TREADLE WARP/WEFT HARDWARE SCHEMATIC</span>
+            <span>SHIRO MEDA // 2,550M</span>
+          </div>
+        </div>
+
+        <div class="collision-cell" data-photo-key="plate02Right">
+          <div class="plate-visual-wrap" data-code="FIG. 02.B" data-caption="400%-scale 01.A Heritage Tibeb (#E63B19 Vermilion + #FFC000 Solar Gold + #141413 Obsidian) binary pixel-repeat diamond weave">
+            <canvas id="canvas-p2-tibeb" width="900" height="660"></canvas>
+            <span class="inspect-badge mono">[ INSPECT PLATE ]</span>
+          </div>
+          <div class="plate-caption-bar mono">
+            <span><span class="cap-tag-gold">FIG. 02.B</span> // 01.A HERITAGE TIBEB (400% BINARY GRID)</span>
+            <span>#E63B19 + #FFC000</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gold-decoding-strip">
+        GOLD LAYER // DESIGN DECODING NOTES [PLATE 02]: Each warp-over-weft intersection functions identically to a 1-bit pixel matrix. Concentric stepped diamonds (Tilf) generate optical vibration at macro scale without introducing soft gradients.
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         4. PLATE 03 // CUSTOMS & SOCIAL PROTOCOL: HIGH-TRUST OPERATING SYSTEMS
+         ====================================================================== -->
+    <article class="plate-chapter" id="plate-03">
+      <div class="chapter-topbar">
+        <h2 class="chapter-heading">PLATE 03 // CUSTOMS &amp; SOCIAL PROTOCOL: HIGH-TRUST OPERATING SYSTEMS</h2>
+        <span class="chapter-loc mono">PROTOCOL // ABOL -&gt; TONA -&gt; BARAKA</span>
+      </div>
+
+      <div class="chapter-copy-grid">
+        <div class="chapter-narrative">
+          <p>While global tech tries to manufacture &#34;trust&#34; and &#34;community&#34; through software algorithms, Addis Ababa runs on multi-generational decentralized protocols where human presence and reputation act as the clearinghouse.</p>
+          <div class="lens-box">
+            <div class="lens-label mono">MODERN DESIGN LENS // SOCIAL COLLATERAL AS INFRASTRUCTURE</div>
+            <p style="font-size: 14px;">The 90-minute <strong>Abol -&gt; Tona -&gt; Baraka</strong> Buna ceremony, peer-to-peer <strong>Equb &amp; Edir</strong> capital circles, and <strong>Gursha</strong> eliminate transactional friction before contracts are ever signed.</p>
+          </div>
+        </div>
+
+        <div class="chapter-specs">
+          <div class="spec-item">
+            <div class="spec-title">Three-Round Buna (00:00 -&gt; 01:30)</div>
+            <div class="spec-desc">Roasting green beans over charcoal on a sheet-metal <em>menkeshkesh</em>, frankincense (<em>etan</em>) smoke reset, and three calibrated pours: <em>Abol</em> (direct), <em>Tona</em> (reflective), <em>Baraka</em> (closure).</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-title">Equb, Edir &amp; Gursha</div>
+            <div class="spec-desc">Rotating zero-interest capital pools (<em>Equb</em>), mutual-aid networks (<em>Edir</em>), and direct hand-to-mouth <em>Gursha</em> at the <em>mesob</em>, immediate physical overrides of corporate hierarchy.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="collision-split">
+        <div class="collision-cell" data-photo-key="plate03Left">
+          <div class="plate-visual-wrap" data-code="FIG. 03.A" data-caption="Overhead monochrome still-life diagram of a blackened clay jebena over charcoal embers with 90-minute protocol timestamps">
+            <canvas id="canvas-p3-jebena" width="900" height="660"></canvas>
+            <span class="inspect-badge mono">[ INSPECT PLATE ]</span>
+          </div>
+          <div class="plate-caption-bar mono">
+            <span><span class="cap-tag-lime">FIG. 03.A</span> // CLAY JEBENA &amp; CHARCOAL EMBERS</span>
+            <span>00:00 -&gt; 01:20</span>
+          </div>
+        </div>
+
+        <div class="collision-cell" data-photo-key="plate03Right">
+          <div class="plate-visual-wrap" data-code="FIG. 03.B" data-caption="01.E Solar Diamond (#FFC000 + #4A154B) Equb rotating peer-to-peer capital cycle schematic">
+            <canvas id="canvas-p3-equb" width="900" height="660"></canvas>
+            <span class="inspect-badge mono">[ INSPECT PLATE ]</span>
+          </div>
+          <div class="plate-caption-bar mono">
+            <span><span class="cap-tag-gold">FIG. 03.B</span> // EQUB ROTATING CAPITAL CYCLE</span>
+            <span>01.E SOLAR DIAMOND</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gold-decoding-strip">
+        GOLD LAYER // DESIGN DECODING NOTES [PLATE 03]: The Abol-Tona-Baraka cadence directly inspires TWO FIVE ONE&#39;s mandatory Phase 0 Foundation Sprint, refusing rushed execution until foundational alignment is locked.
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         5. PLATE 04 // TYPOGRAPHY & VERNACULAR SIGNAGE: FIDEL ON SHEET METAL
+         ====================================================================== -->
+    <article class="plate-chapter" id="plate-04">
+      <div class="chapter-topbar">
+        <h2 class="chapter-heading">PLATE 04 // TYPOGRAPHY &amp; VERNACULAR SIGNAGE: FIDEL ON SHEET METAL</h2>
+        <span class="chapter-loc mono">ARADA // PIAZZA // HAGER FIKIR (1935) // MERKATO</span>
+      </div>
+
+      <div class="chapter-copy-grid">
+        <div class="chapter-narrative">
+          <p>From the hand-painted marquees of Hager Fikir Theatre (est. 1935) to tin pharmacy boards in Arada and stenciled coffee export sacks in Merkato (<code>WASHED YIRGACHEFFE G1 // +251</code>), Addis Ababa&#39;s street signage operates as an open-air type foundry.</p>
+          <div class="lens-box">
+            <div class="lens-label mono">MODERN DESIGN LENS // VERNACULAR BRUTALISM</div>
+            <p style="font-size: 14px;">The Ge&#39;ez / Amharic <em>Fidel</em> abugida, constructed on rigid vertical stems, balanced stroke weights, and circular terminals, naturally mirrors modernist grotesque typography. Local sign-painters solve legibility at 30 meters on galvanized steel.</p>
+          </div>
+        </div>
+
+        <div class="chapter-specs">
+          <div class="spec-item">
+            <div class="spec-title">Arada &amp; Piazza Tin Storefronts</div>
+            <div class="spec-desc">High-contrast enamel brushed onto corrugated galvanized steel (<em>korkoro</em>) shutters, rejecting drop shadows in favor of raw figure-ground contrast.</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-title">Merkato Export Stencils</div>
+            <div class="spec-desc">Jute coffee sacks and freight crates stamped with bold numeric codes (+251) engineered for instant customs legibility from Addis to Dubai.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9-Frame Typographic Specimen Contact Sheet -->
+      <div class="fidel-contact-sheet">
+        <div class="fidel-frame">
+          <div class="fidel-frame-top mono"><span>SPEC // 01</span><span>ARADA</span></div>
+          <div class="fidel-word">አዲስ</div>
+          <div class="fidel-frame-foot mono">ADDIS // ENAMEL ON ZINC</div>
+        </div>
+        <div class="fidel-frame">
+          <div class="fidel-frame-top mono"><span>SPEC // 02</span><span>PIAZZA</span></div>
+          <div class="fidel-word vermilion">አበባ</div>
+          <div class="fidel-frame-foot mono">ABABA // VERTICAL STEM RATIO 1:5</div>
+        </div>
+        <div class="fidel-frame">
+          <div class="fidel-frame-top mono"><span>SPEC // 03</span><span>ENTOTO</span></div>
+          <div class="fidel-word lime">ጥበብ</div>
+          <div class="fidel-frame-foot mono">TIBEB // GEOMETRIC TERMINAL</div>
+        </div>
+        <div class="fidel-frame">
+          <div class="fidel-frame-top mono"><span>SPEC // 04</span><span>MERKATO</span></div>
+          <div class="fidel-word gold">ቡና</div>
+          <div class="fidel-frame-foot mono">BUNA // EXPORT SACK STENCIL</div>
+        </div>
+        <div class="fidel-frame">
+          <div class="fidel-frame-top mono"><span>SPEC // 05</span><span>ELEVATION</span></div>
+          <div class="fidel-word">፳፫፻፶፭</div>
+          <div class="fidel-frame-foot mono">2,355M // ETHIOPIC NUMERAL</div>
+        </div>
+        <div class="fidel-frame">
+          <div class="fidel-frame-top mono"><span>SPEC // 06</span><span>GATE CODE</span></div>
+          <div class="fidel-word lime">፪፭፩</div>
+          <div class="fidel-frame-foot mono">+251 // TELECOM ROUTING STAMP</div>
+        </div>
+        <div class="fidel-frame">
+          <div class="fidel-frame-top mono"><span>SPEC // 07</span><span>1935</span></div>
+          <div class="fidel-word">ሀገር ፍቅር</div>
+          <div class="fidel-frame-foot mono">HAGER FIKIR // MARQUEE GROTESQUE</div>
+        </div>
+        <div class="fidel-frame">
+          <div class="fidel-frame-top mono"><span>SPEC // 08</span><span>NO BERO</span></div>
+          <div class="fidel-word vermilion">ዜሮ ቢሮ</div>
+          <div class="fidel-frame-foot mono">ZERO RED TAPE // PURE OUTPUT</div>
+        </div>
+        <div class="fidel-frame">
+          <div class="fidel-frame-top mono"><span>SPEC // 09</span><span>HUB LINK</span></div>
+          <div class="fidel-word">ADD//DXB</div>
+          <div class="fidel-frame-foot mono">09°00&#39;N 38°45&#39;E // 25°12&#39;N 55°16&#39;E</div>
+        </div>
+      </div>
+
+      <!-- 01.C Acid Signal Stroke-Geometry Comparison Plate -->
+      <div class="collision-cell" style="border-right: none;" data-photo-key="plate04Full">
+        <div class="plate-visual-wrap" data-code="FIG. 04" data-caption="01.C Acid Signal (#D4FF00 + #141413) Ge'ez Fidel vs. Neue Haas Grotesk stroke-geometry anatomy comparison">
+          <canvas id="canvas-p4-fidel" width="1400" height="520"></canvas>
+          <span class="inspect-badge mono">[ INSPECT PLATE ]</span>
+        </div>
+        <div class="plate-caption-bar mono">
+          <span><span class="cap-tag-lime">FIG. 04</span> // GE&#39;EZ FIDEL × NEUE HAAS GROTESK STROKE-GEOMETRY ANATOMY</span>
+          <span>01.C ACID SIGNAL (#D4FF00)</span>
+        </div>
+      </div>
+
+      <div class="gold-decoding-strip">
+        GOLD LAYER // DESIGN DECODING NOTES [PLATE 04]: Ge&#39;ez Fidel character architecture shares identical vertical stem weight and closed-counter discipline with Swiss grotesque display typefaces, allowing seamless bilingual lockups.
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         6. PLATE 05 // SOUND & KINETICS: WAX, GOLD & ESKISTA ISOLATION
+         ====================================================================== -->
+    <article class="plate-chapter" id="plate-05">
+      <div class="chapter-topbar">
+        <h2 class="chapter-heading">PLATE 05 // SOUND &amp; KINETICS: WAX, GOLD &amp; ESKISTA ISOLATION</h2>
+        <span class="chapter-loc mono">KAZANCHIS // YOHANNES SEFER AZMARI BETS</span>
+      </div>
+
+      <div class="chapter-copy-grid">
+        <div class="chapter-narrative">
+          <p>Inside Kazanchis and Yohannes Sefer <em>azmari bets</em>, single-string horsehair <em>masinko</em> players improvise live lyrical commentary over poly-rhythmic 6/8 <em>kebero</em> drum patterns. Two foundational Ethiopian aesthetic structures govern the room:</p>
+          <div class="lens-box">
+            <div class="lens-label mono">MODERN DESIGN LENS // SEM-ENNA WORQ &amp; KINETIC RESTRAINT</div>
+            <p style="font-size: 14px;"><strong>Sem-enna Worq (&#34;Wax and Gold&#34;)</strong> hides a double-coded truth beneath a deadpan surface, the exact literary ancestor of TWO FIVE ONE&#39;s <em>Austere Shell, Electric Core</em> system.</p>
+          </div>
+        </div>
+
+        <div class="chapter-specs">
+          <div class="spec-item">
+            <div class="spec-title">Sem-enna Worq (Wax &amp; Gold)</div>
+            <div class="spec-desc">The <em>Wax</em> is the literal, restrained outer shell; the <em>Gold</em> is the sharp, subversive truth revealed upon closer inspection.</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-title">Eskista Shoulder Isolation</div>
+            <div class="spec-desc">High-frequency poly-rhythmic shoulder articulation over 6/8 <em>kebero</em> beats while the lower body remains completely locked, kinetic typography inside a rigid frame.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="collision-cell" style="border-right: none;" data-photo-key="plate05Full">
+        <div class="plate-visual-wrap" data-code="FIG. 05" data-caption="01.D Coral & Cyan Clash (#FF3366 + #00CCFF + #141413) kinetic 6/8 kebero rhythm waveform & Tibeb diamond interference plate">
+          <canvas id="canvas-p5-kinetics" width="1400" height="580"></canvas>
+          <span class="inspect-badge mono">[ INSPECT PLATE ]</span>
+        </div>
+        <div class="plate-caption-bar mono">
+          <span><span class="cap-tag-gold">FIG. 05</span> // 6/8 KEBERO ACOUSTIC WAVEFORM × TIBEB DIAMOND INTERFERENCE</span>
+          <span>01.D CORAL &amp; CYAN CLASH</span>
+        </div>
+      </div>
+
+      <div class="gold-decoding-strip">
+        GOLD LAYER // DESIGN DECODING NOTES [PLATE 05]: Maps 6/8 masinko and kebero frequency bursts onto #FF3366 Hot Coral and #00CCFF Electric Cyan interference waves, powering the 24fps strobe transitions on twofiveone.studio.
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         7. PLATE 06 // URBAN VELOCITY & MATERIAL REMIX: KORKORO, TERRAZZO & LADA STEEL
+         ====================================================================== -->
+    <article class="plate-chapter" id="plate-06">
+      <div class="chapter-topbar">
+        <h2 class="chapter-heading">PLATE 06 // URBAN VELOCITY &amp; MATERIAL REMIX: KORKORO, TERRAZZO &amp; LADA STEEL</h2>
+        <span class="chapter-loc mono">BOLE MEDHANIALEM // MESKEL SQUARE // STADIUM</span>
+      </div>
+
+      <div class="chapter-copy-grid">
+        <div class="chapter-narrative">
+          <p>Along the corridor linking Bole Medhanialem, Meskel Square, and Stadium, Addis Ababa never freezes heritage behind museum glass. Legacy blue-and-white Soviet-era Lada taxis park beside silent electric vehicles on newly paved corridor lanes.</p>
+          <div class="lens-box">
+            <div class="lens-label mono">MODERN DESIGN LENS // REAL-TIME REMIX HARDWARE</div>
+            <p style="font-size: 14px;">Corrugated galvanized <em>korkoro</em> functions simultaneously as security perimeter, billboard canvas, roofing, and percussion instrument during July <em>Kiremt</em> downpours.</p>
+          </div>
+        </div>
+
+        <div class="chapter-specs">
+          <div class="spec-item">
+            <div class="spec-title">Tactile Industrial Palette</div>
+            <div class="spec-desc">Crushed-marble Ethiopian terrazzo floors, oxidized blue-and-white Lada fender steel, and ribbed zinc <em>korkoro</em> hoardings form the physical material library behind TWO FIVE ONE&#39;s color tokens.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Column Material Specimen Grid -->
+      <div class="material-triptych">
+        <div class="material-cell" data-photo-key="plate06A">
+          <div class="plate-visual-wrap" data-code="FIG. 06.A" data-caption="Macro 1:1 specimen of crushed-marble Ethiopian terrazzo aggregate (#F4F2ED + #141413 + #6E6B63)">
+            <canvas id="canvas-p6-terrazzo" width="600" height="520"></canvas>
+            <span class="inspect-badge mono">[ INSPECT ]</span>
+          </div>
+          <div class="plate-caption-bar mono">
+            <span><span class="cap-tag-lime">06.A</span> // POURED TERRAZZO</span>
+            <span>MARBLE AGGREGATE</span>
+          </div>
+        </div>
+
+        <div class="material-cell" data-photo-key="plate06B">
+          <div class="plate-visual-wrap" data-code="FIG. 06.B" data-caption="Macro 1:1 specimen of oxidized blue-and-white Addis Ababa Lada taxi steel panel with rivet seam">
+            <canvas id="canvas-p6-lada" width="600" height="520"></canvas>
+            <span class="inspect-badge mono">[ INSPECT ]</span>
+          </div>
+          <div class="plate-caption-bar mono">
+            <span><span class="cap-tag-gold">06.B</span> // LADA TAXI STEEL</span>
+            <span>CIVIC BLUE / WHITE</span>
+          </div>
+        </div>
+
+        <div class="material-cell" data-photo-key="plate06C">
+          <div class="plate-visual-wrap" data-code="FIG. 06.C" data-caption="Macro 1:1 specimen of ribbed galvanized korkoro zinc sheeting with painted vermilion stencil mark">
+            <canvas id="canvas-p6-korkoro" width="600" height="520"></canvas>
+            <span class="inspect-badge mono">[ INSPECT ]</span>
+          </div>
+          <div class="plate-caption-bar mono">
+            <span><span class="cap-tag-lime">06.C</span> // KORKORO ZINC</span>
+            <span>GALVANIZED RIB</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gold-decoding-strip">
+        GOLD LAYER // DESIGN DECODING NOTES [PLATE 06]: Addis Ababa&#39;s urban hardware proves that extreme utility and high chromatic contrast belong in the same frame, closing Issue 01 of the 2355 archive.
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         FULL-BLEED OBSIDIAN INK COLOPHON
+         ====================================================================== -->
+    <footer class="colophon-footer">
+      <div>
+        <div class="colophon-title">[2355 // ISSUE 01 COMPLETE]</div>
+        <p class="colophon-text">
+          Published digitally at <strong>twofiveone.studio/2355</strong>. Zero print run. Curated and art-directed on the ground in Addis Ababa [ADD] with cross-border clearing in Dubai [DXB].
+        </p>
+      </div>
+
+      <div class="colophon-stamp-box mono">
+        CURATED BY [TWO FIVE ONE] // ADDIS ABABA [ADD] // DUBAI [DXB]<br />
+        NO BERO. ZERO RED TAPE. PURE OUTPUT.<br />
+        <span style="color: #D4FF00;">09°00&#39;N 38°45&#39;E // 25°12&#39;N 55°16&#39;E</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- ========================================================================
+       FULL-SCREEN SPECIMEN LIGHTBOX MODAL
+       ======================================================================== -->
+  <div class="lightbox-modal" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Plate Specimen Inspector">
+    <div class="lb-topbar mono">
+      <span id="lb-code">SPECIMEN INSPECTOR</span>
+      <div class="lb-actions">
+        <button type="button" class="lb-btn" id="lb-download-png">[ DOWNLOAD PLATE PNG ]</button>
+        <button type="button" class="lb-btn primary" id="lb-close">[ CLOSE // ESC ]</button>
+      </div>
+    </div>
+    <div class="lb-stage">
+      <img id="lb-img" src="" alt="" />
+    </div>
+    <div class="lb-caption mono" id="lb-caption"></div>
+  </div>
+
+  <!-- ========================================================================
+       PROCEDURAL HTML5 CANVAS & TIBEB RENDER ENGINE + INTERACTIVE CONTROLS
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         OPTIONAL CDN PHOTO OVERRIDES
+         Leave empty strings ("") to render crisp built-in procedural plates.
+         If you later host JPEGs on GitHub Pages, Vercel, or a CDN, paste the
+         full https:// URLs here and those containers will load them cleanly.
+         ---------------------------------------------------------------------- */
+      const HOSTED_PHOTOS = {
+        coverLeft: "",
+        coverRight: "",
+        plate01Left: "",
+        plate01Right: "",
+        plate02Left: "",
+        plate02Right: "",
+        plate03Left: "",
+        plate03Right: "",
+        plate04Full: "",
+        plate05Full: "",
+        plate06A: "",
+        plate06B: "",
+        plate06C: ""
+      };
+
+      /* ----------------------------------------------------------------------
+         SHARED PROCEDURAL TEXTURE HELPERS (35MM FILM GRAIN & TIBEB DIAMONDS)
+         ---------------------------------------------------------------------- */
+      function applyFilmGrain(ctx, w, h, alpha) {
+        const tile = document.createElement('canvas');
+        tile.width = 128;
+        tile.height = 128;
+        const tctx = tile.getContext('2d');
+        const img = tctx.createImageData(128, 128);
+        for (let i = 0; i < img.data.length; i += 4) {
+          const v = (Math.random() * 255) | 0;
+          img.data[i] = v;
+          img.data[i + 1] = v;
+          img.data[i + 2] = v;
+          img.data[i + 3] = Math.round(alpha * 255);
+        }
+        tctx.putImageData(img, 0, 0);
+        const pat = ctx.createPattern(tile, 'repeat');
+        ctx.save();
+        ctx.fillStyle = pat;
+        ctx.fillRect(0, 0, w, h);
+        ctx.restore();
+      }
+
+      function drawTibebDiamondTile(ctx, cx, cy, size, bg, c1, c2, c3) {
+        const half = size / 2;
+        ctx.save();
+        ctx.translate(cx, cy);
+
+        // Outer diamond frame
+        ctx.fillStyle = c1;
+        ctx.beginPath();
+        ctx.moveTo(0, -half);
+        ctx.lineTo(half, 0);
+        ctx.lineTo(0, half);
+        ctx.lineTo(-half, 0);
+        ctx.closePath();
+        ctx.fill();
+
+        // Stepped inner diamonds
+        const steps = [0.76, 0.56, 0.36, 0.18];
+        const colors = [bg, c2, c3, c1];
+        steps.forEach((ratio, idx) => {
+          const r = half * ratio;
+          ctx.fillStyle = colors[idx];
+          ctx.beginPath();
+          ctx.moveTo(0, -r);
+          ctx.lineTo(r, 0);
+          ctx.lineTo(0, r);
+          ctx.lineTo(-r, 0);
+          ctx.closePath();
+          ctx.fill();
+        });
+
+        // Corner ticks
+        ctx.fillStyle = c2;
+        const t = size * 0.14;
+        ctx.fillRect(-half, -half, t, t);
+        ctx.fillRect(half - t, -half, t, t);
+        ctx.fillRect(-half, half - t, t, t);
+        ctx.fillRect(half - t, half - t, t, t);
+
+        ctx.restore();
+      }
+
+      /* ----------------------------------------------------------------------
+         PLATE RENDERERS (ALL 13 VISUAL PANELS)
+         ---------------------------------------------------------------------- */
+      function renderCoverArch() {
+        const c = document.getElementById('canvas-cover-arch');
+        const ctx = c.getContext('2d');
+        const w = c.width, h = c.height;
+
+        // High-contrast monochrome highland sky
+        ctx.fillStyle = '#181816';
+        ctx.fillRect(0, 0, w, h);
+
+        // Concrete ground plaza
+        ctx.fillStyle = '#C9C4B9';
+        ctx.fillRect(0, 560, w, 160);
+        ctx.strokeStyle = '#141413';
+        ctx.lineWidth = 2;
+        for (let x = 0; x <= w; x += 150) {
+          ctx.beginPath();
+          ctx.moveTo(x, 560);
+          ctx.lineTo(x - 60, 720);
+          ctx.stroke();
+        }
+
+        // Main 1961 Brutalist Concrete Block
+        ctx.fillStyle = '#DCD7CC';
+        ctx.fillRect(140, 120, 620, 440);
+        ctx.strokeStyle = '#141413';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(140, 120, 620, 440);
+
+        // Deep shadow side wing
+        ctx.fillStyle = '#4E4C47';
+        ctx.beginPath();
+        ctx.moveTo(760, 120);
+        ctx.lineTo(840, 175);
+        ctx.lineTo(840, 560);
+        ctx.lineTo(760, 560);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Cantilevered upper roof slab & cast shadow
+        ctx.fillStyle = '#EAE6DC';
+        ctx.fillRect(95, 85, 690, 42);
+        ctx.strokeRect(95, 85, 690, 42);
+        ctx.fillStyle = '#141413';
+        ctx.fillRect(140, 127, 620, 26);
+
+        // Vertical Brise-Soleil Fins (3 tiers)
+        const tiers = [165, 290, 415];
+        tiers.forEach((ty) => {
+          ctx.fillStyle = '#141413';
+          ctx.fillRect(175, ty, 550, 92);
+          for (let fx = 190; fx <= 705; fx += 34) {
+            ctx.fillStyle = '#D8D3C8';
+            ctx.fillRect(fx, ty - 4, 12, 100);
+            ctx.fillStyle = '#6E6B63';
+            ctx.fillRect(fx + 12, ty - 4, 8, 100);
+          }
+          // Horizontal floor slab
+          ctx.fillStyle = '#CFCAC0';
+          ctx.fillRect(130, ty + 92, 640, 20);
+          ctx.strokeRect(130, ty + 92, 640, 20);
+        });
+
+        // Volcanic basalt masonry plinth
+        ctx.fillStyle = '#2B2A27';
+        ctx.fillRect(115, 515, 670, 45);
+        ctx.strokeRect(115, 515, 670, 45);
+
+        // Technical reticle & metadata overlay
+        ctx.fillStyle = '#F4F2ED';
+        ctx.font = '700 16px "JetBrains Mono", monospace';
+        ctx.fillText('ELEV // 09°00\'N 38°45\'E // 1961 CIVIC MONUMENT', 28, 42);
+
+        applyFilmGrain(ctx, w, h, 0.14);
+      }
+
+      function renderCoverTibeb() {
+        const c = document.getElementById('canvas-cover-tibeb');
+        const ctx = c.getContext('2d');
+        const w = c.width, h = c.height;
+
+        ctx.fillStyle = '#0044FF';
+        ctx.fillRect(0, 0, w, h);
+
+        const cell = 150;
+        for (let y = 0; y < h + cell; y += cell) {
+          for (let x = 0; x < w + cell; x += cell) {
+            drawTibebDiamondTile(
+              ctx,
+              x + cell / 2,
+              y + cell / 2,
+              cell - 8,
+              '#0044FF',
+              '#141413',
+              '#FFC000',
+              '#F4F2ED'
+            );
+          }
+        }
+
+        // Woven thread horizontal texture lines
+        ctx.fillStyle = 'rgba(20, 20, 19, 0.14)';
+        for (let y = 0; y < h; y += 4) {
+          ctx.fillRect(0, y, w, 1);
+        }
+      }
+
+      function renderPlate01Facade() {
+        const c = document.getElementById('canvas-p1-facade');
+        const ctx = c.getContext('2d');
+        const w = c.width, h = c.height;
+
+        ctx.fillStyle = '#141413';
+        ctx.fillRect(0, 0, w, h);
+
+        // Brutalist cylindrical rotunda + cantilevered wing
+        ctx.fillStyle = '#D8D3C8';
+        ctx.fillRect(80, 90, 460, 430);
+        ctx.strokeStyle = '#141413';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(80, 90, 460, 430);
+
+        // Deep ribbed concrete fins
+        for (let x = 100; x < 520; x += 28) {
+          ctx.fillStyle = '#141413';
+          ctx.fillRect(x, 120, 14, 370);
+          ctx.fillStyle = '#8C887E';
+          ctx.fillRect(x + 14, 120, 6, 370);
+        }
+
+        // Cylindrical drum on right (CBE Rotunda homage)
+        ctx.fillStyle = '#C8C3B8';
+        ctx.fillRect(540, 140, 280, 380);
+        ctx.strokeRect(540, 140, 280, 380);
+        for (let y = 175; y < 490; y += 54) {
+          ctx.fillStyle = '#141413';
+          ctx.fillRect(540, y, 280, 26);
+          for (let x = 555; x < 810; x += 24) {
+            ctx.fillStyle = '#EAE6DC';
+            ctx.fillRect(x, y, 8, 26);
+          }
+        }
+
+        // Volcanic stone masonry base
+        ctx.fillStyle = '#2A2926';
+        ctx.fillRect(50, 520, 800, 110);
+        ctx.strokeStyle = '#6E6B63';
+        ctx.lineWidth = 1.5;
+        for (let row = 0; row < 4; row++) {
+          const y = 520 + row * 27;
+          ctx.strokeRect(50, y, 800, 27);
+          const offset = (row % 2) * 35;
+          for (let x = 50 + offset; x < 850; x += 70) {
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(x, y + 27);
+            ctx.stroke();
+          }
+        }
+
+        applyFilmGrain(ctx, w, h, 0.16);
+      }
+
+      function renderPlate01Schematic() {
+        const c = document.getElementById('canvas-p1-schematic');
+        const ctx = c.getContext('2d');
+        const w = c.width, h = c.height;
+
+        ctx.fillStyle = '#F4F2ED';
+        ctx.fillRect(0, 0, w, h);
+
+        // Technical architectural grid
+        ctx.strokeStyle = '#D8D3C8';
+        ctx.lineWidth = 1;
+        for (let x = 0; x <= w; x += 45) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+        }
+        for (let y = 0; y <= h; y += 45) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+        }
+
+        // Concrete section wall
+        ctx.fillStyle = '#141413';
+        ctx.fillRect(540, 90, 44, 480);
+
+        // Projected Brise-Soleil Fins
+        const fins = [120, 250, 380, 510];
+        fins.forEach((fy) => {
+          ctx.fillStyle = '#0044FF';
+          ctx.fillRect(360, fy, 180, 28);
+          ctx.strokeStyle = '#141413';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(360, fy, 180, 28);
+        });
+
+        // Equatorial Solar Rays (78 deg midday angle blocked by fins)
+        ctx.strokeStyle = '#E63B19';
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([8, 6]);
+        for (let i = 0; i < 6; i++) {
+          const sx = 90 + i * 55;
+          ctx.beginPath();
+          ctx.moveTo(sx, 50);
+          ctx.lineTo(sx + 250, 540);
+          ctx.stroke();
+        }
+        ctx.setLineDash([]);
+
+        // Interior thermal cool zone
+        ctx.fillStyle = 'rgba(0, 68, 255, 0.12)';
+        ctx.fillRect(584, 90, 240, 480);
+        ctx.strokeStyle = '#141413';
+        ctx.strokeRect(584, 90, 240, 480);
+
+        // Labels
+        ctx.fillStyle = '#141413';
+        ctx.font = '700 15px "JetBrains Mono", monospace';
+        ctx.fillText('SOLAR AZIMUTH // 78° ZENITH CUT', 60, 45);
+        ctx.fillText('BRISE-SOLEIL FIN [1:4]', 330, 82);
+        ctx.fillStyle = '#0044FF';
+        ctx.fillText('PASSIVE COOL ZONE', 610, 330);
+      }
+
+      function renderPlate02Loom() {
+        const c = document.getElementById('canvas-p2-loom');
+        const ctx = c.getContext('2d');
+        const w = c.width, h = c.height;
+
+        ctx.fillStyle = '#141413';
+        ctx.fillRect(0, 0, w, h);
+
+        // Timber loom frame beams
+        ctx.fillStyle = '#6E6B63';
+        ctx.fillRect(60, 70, 780, 28);
+        ctx.fillRect(60, 560, 780, 28);
+        ctx.fillRect(85, 70, 26, 518);
+        ctx.fillRect(789, 70, 26, 518);
+
+        // Vertical warp threads (Raw highland cotton)
+        for (let x = 140; x <= 760; x += 14) {
+          ctx.strokeStyle = '#F4F2ED';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(x, 98);
+          ctx.lineTo(x, 560);
+          ctx.stroke();
+        }
+
+        // Binary weft Tibeb band across middle
+        const bandY = 230;
+        const bandH = 200;
+        ctx.fillStyle = '#E63B19';
+        ctx.fillRect(132, bandY, 636, bandH);
+
+        for (let y = bandY; y < bandY + bandH; y += 16) {
+          for (let x = 140; x <= 760; x += 14) {
+            const bit = ((x / 14 + y / 16) | 0) % 2 === 0;
+            ctx.fillStyle = bit ? '#FFC000' : '#141413';
+            ctx.fillRect(x - 4, y + 3, 8, 10);
+          }
+        }
+
+        // Wooden shuttle
+        ctx.fillStyle = '#D8D3C8';
+        ctx.beginPath();
+        ctx.moveTo(190, 185);
+        ctx.lineTo(710, 185);
+        ctx.lineTo(745, 200);
+        ctx.lineTo(710, 215);
+        ctx.lineTo(190, 215);
+        ctx.lineTo(155, 200);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#D4FF00';
+        ctx.font = '700 15px "JetBrains Mono", monospace';
+        ctx.fillText('BINARY WARP/WEFT MATRIX // [1 = OVER / 0 = UNDER]', 132, 46);
+      }
+
+      function renderPlate02Tibeb() {
+        const c = document.getElementById('canvas-p2-tibeb');
+        const ctx = c.getContext('2d');
+        const w = c.width, h = c.height;
+
+        ctx.fillStyle = '#141413';
+        ctx.fillRect(0, 0, w, h);
+
+        const cell = 165;
+        for (let y = 0; y < h + cell; y += cell) {
+          for (let x = 0; x < w + cell; x += cell) {
+            drawTibebDiamondTile(
+              ctx,
+              x + cell / 2,
+              y + cell / 2,
+              cell - 6,
+              '#141413',
+              '#E63B19',
+              '#FFC000',
+              '#F4F2ED'
+            );
+          }
+        }
+
+        // Macro pixel grid lines
+        ctx.strokeStyle = 'rgba(20, 20, 19, 0.35)';
+        ctx.lineWidth = 2;
+        for (let x = 0; x < w; x += 15) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+        }
+        for (let y = 0; y < h; y += 15) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+        }
+      }
+
+      function renderPlate03Jebena() {
+        const c = document.getElementById('canvas-p3-jebena');
+        const ctx = c.getContext('2d');
+        const w = c.width, h = c.height;
+
+        ctx.fillStyle = '#1C1B19';
+        ctx.fillRect(0, 0, w, h);
+
+        // Overhead circular charcoal brazier (midija)
+        const cx = 450, cy = 330;
+        ctx.fillStyle = '#2E2D2A';
+        ctx.beginPath();
+        ctx.arc(cx, cy, 210, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#F4F2ED';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // White charcoal ash embers
+        for (let i = 0; i < 42; i++) {
+          const ang = (i / 42) * Math.PI * 2;
+          const rad = 115 + (i % 4) * 18;
+          ctx.fillStyle = i % 2 === 0 ? '#D8D3C8' : '#6E6B63';
+          ctx.fillRect(cx + Math.cos(ang) * rad - 14, cy + Math.sin(ang) * rad - 10, 28, 20);
+        }
+
+        // Overhead blackened clay Jebena body + spout + handle
+        ctx.fillStyle = '#141413';
+        ctx.strokeStyle = '#F4F2ED';
+        ctx.lineWidth = 3;
+        // Spout
+        ctx.beginPath();
+        ctx.moveTo(cx + 60, cy - 30);
+        ctx.lineTo(cx + 155, cy - 95);
+        ctx.lineTo(cx + 168, cy - 75);
+        ctx.lineTo(cx + 75, cy - 5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Handle
+        ctx.beginPath();
+        ctx.arc(cx - 85, cy + 25, 42, 0.4 * Math.PI, 1.5 * Math.PI);
+        ctx.stroke();
+
+        // Main spherical clay pot
+        ctx.beginPath();
+        ctx.arc(cx, cy, 92, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Woven straw lid (kdana)
+        ctx.fillStyle = '#A6A298';
+        ctx.beginPath();
+        ctx.arc(cx, cy, 26, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Protocol Timestamps around perimeter
+        ctx.fillStyle = '#D4FF00';
+        ctx.font = '700 15px "JetBrains Mono", monospace';
+        ctx.fillText('00:00 // ROAST [MENKESHKESH]', 36, 48);
+        ctx.fillText('00:25 // ABOL [FIRST POUR]', 580, 48);
+        ctx.fillText('00:55 // TONA [SECOND POUR]', 36, 625);
+        ctx.fillText('01:20 // BARAKA [CLOSURE]', 580, 625);
+
+        applyFilmGrain(ctx, w, h, 0.16);
+      }
+
+      function renderPlate03Equb() {
+        const c = document.getElementById('canvas-p3-equb');
+        const ctx = c.getContext('2d');
+        const w = c.width, h = c.height;
+
+        ctx.fillStyle = '#4A154B';
+        ctx.fillRect(0, 0, w, h);
+
+        // Background subtle Solar Diamond grid
+        for (let y = 0; y < h + 110; y += 110) {
+          for (let x = 0; x < w + 110; x += 110) {
+            drawTibebDiamondTile(ctx, x + 55, y + 55, 96, '#4A154B', '#370E38', '#611D62', '#4A154B');
+          }
+        }
+
+        const cx = 450, cy = 330, r = 205;
+        ctx.strokeStyle = '#FFC000';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // 8 Peer Nodes in rotating Equb liquidity circle
+        const nodes = 8;
+        for (let i = 0; i < nodes; i++) {
+          const ang = (i / nodes) * Math.PI * 2 - Math.PI / 2;
+          const nx = cx + Math.cos(ang) * r;
+          const ny = cy + Math.sin(ang) * r;
+
+          ctx.strokeStyle = 'rgba(255, 192, 0, 0.45)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(nx, ny);
+          ctx.stroke();
+
+          ctx.fillStyle = i === 0 ? '#D4FF00' : '#FFC000';
+          ctx.fillRect(nx - 24, ny - 24, 48, 48);
+          ctx.strokeStyle = '#141413';
+          ctx.lineWidth = 3;
+          ctx.strokeRect(nx - 24, ny - 24, 48, 48);
+
+          ctx.fillStyle = '#141413';
+          ctx.font = '700 14px "JetBrains Mono", monospace';
+          ctx.fillText('0' + (i + 1), nx - 9, ny + 5);
+        }
+
+        // Center Clearinghouse Diamond
+        drawTibebDiamondTile(ctx, cx, cy, 130, '#4A154B', '#FFC000', '#141413', '#D4FF00');
+        ctx.fillStyle = '#FFC000';
+        ctx.font = '700 15px "JetBrains Mono", monospace';
+        ctx.fillText('EQUB // ZERO-INTEREST PEER LIQUIDITY', 260, 46);
+      }
+
+      function renderPlate04Fidel() {
+        const c = document.getElementById('canvas-p4-fidel');
+        const ctx = c.getContext('2d');
+        const w = c.width, h = c.height;
+
+        ctx.fillStyle = '#D4FF00';
+        ctx.fillRect(0, 0, w, h);
+
+        // Architectural blueprint grid
+        ctx.strokeStyle = 'rgba(20, 20, 19, 0.22)';
+        ctx.lineWidth = 1.5;
+        for (let x = 0; x <= w; x += 40) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+        }
+        for (let y = 0; y <= h; y += 40) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+        }
+
+        // Baseline, X-height, Cap-height lines
+        ctx.strokeStyle = '#E63B19';
+        ctx.lineWidth = 2.5;
+        [120, 240, 400].forEach((ly) => {
+          ctx.beginPath(); ctx.moveTo(40, ly); ctx.lineTo(w - 40, ly); ctx.stroke();
+        });
+
+        // Side-by-side giant specimen comparison
+        ctx.fillStyle = '#141413';
+        ctx.font = '900 230px "Inter Tight", sans-serif';
+        ctx.fillText('ሀ ለ ሐ', 70, 395);
+        ctx.fillText('[251]', 780, 395);
+
+        // Callout labels
+        ctx.font = '700 15px "JetBrains Mono", monospace';
+        ctx.fillText('CAP HEIGHT // UNIFORM VERTICAL STEM WEIGHT', 70, 105);
+        ctx.fillText('X-HEIGHT // CLOSED GEOMETRIC BOWLS', 70, 228);
+        ctx.fillText('BASELINE // GE\'EZ FIDEL ABUGIDA × GROTESQUE', 70, 435);
+      }
+
+      function renderPlate05Kinetics() {
+        const c = document.getElementById('canvas-p5-kinetics');
+        const ctx = c.getContext('2d');
+        const w = c.width, h = c.height;
+
+        ctx.fillStyle = '#141413';
+        ctx.fillRect(0, 0, w, h);
+
+        // Left & Right Tibeb Diamond Columns
+        const tile = 116;
+        for (let y = 0; y < h; y += tile) {
+          drawTibebDiamondTile(ctx, 70, y + tile / 2, tile - 6, '#141413', '#FF3366', '#00CCFF', '#D4FF00');
+          drawTibebDiamondTile(ctx, w - 70, y + tile / 2, tile - 6, '#141413', '#00CCFF', '#FF3366', '#D4FF00');
+        }
+
+        // Center 6/8 Kebero Acoustic Interference Waveform
+        const startX = 160, endX = w - 160;
+        const midY = h / 2;
+        const bars = 68;
+        const step = (endX - startX) / bars;
+
+        for (let i = 0; i < bars; i++) {
+          const x = startX + i * step;
+          // 6/8 poly-rhythmic beat accent every 6th and 3rd bar
+          const beat = i % 6 === 0 ? 1.0 : (i % 3 === 0 ? 0.72 : 0.34);
+          const wave = Math.abs(Math.sin(i * 0.42)) * 180 * beat + 24;
+
+          ctx.fillStyle = i % 2 === 0 ? '#FF3366' : '#00CCFF';
+          ctx.fillRect(x, midY - wave, step - 4, wave * 2);
+
+          if (i % 6 === 0) {
+            ctx.fillStyle = '#D4FF00';
+            ctx.fillRect(x, midY - wave - 18, step - 4, 10);
+            ctx.fillRect(x, midY + wave + 8, step - 4, 10);
+          }
+        }
+
+        ctx.fillStyle = '#F4F2ED';
+        ctx.font = '700 15px "JetBrains Mono", monospace';
+        ctx.fillText('6/8 KEBERO RHYTHM // ESKISTA SHOULDER ISOLATION FREQUENCY', 165, 44);
+      }
+
+      function renderPlate06Terrazzo() {
+        const c = document.getElementById('canvas-p6-terrazzo');
+        const ctx = c.getContext('2d');
+        const w = c.width, h = c.height;
+
+        ctx.fillStyle = '#D8D3C8';
+        ctx.fillRect(0, 0, w, h);
+
+        const chips = ['#141413', '#F4F2ED', '#6E6B63', '#E63B19', '#9B968B'];
+        for (let i = 0; i < 420; i++) {
+          const x = (Math.sin(i * 12.9898) * 43758.5453 % 1 + 1) % 1 * w;
+          const y = (Math.sin(i * 78.233) * 24634.6345 % 1 + 1) % 1 * h;
+          const sz = 6 + (i % 16);
+          ctx.fillStyle = chips[i % chips.length];
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(x + sz, y + sz * 0.3);
+          ctx.lineTo(x + sz * 0.6, y + sz);
+          ctx.lineTo(x - sz * 0.3, y + sz * 0.7);
+          ctx.closePath();
+          ctx.fill();
+        }
+        applyFilmGrain(ctx, w, h, 0.08);
+      }
+
+      function renderPlate06Lada() {
+        const c = document.getElementById('canvas-p6-lada');
+        const ctx = c.getContext('2d');
+        const w = c.width, h = c.height;
+
+        // Civic Addis Lada Blue upper half & White door panel lower half
+        ctx.fillStyle = '#0055B8';
+        ctx.fillRect(0, 0, w, h * 0.48);
+        ctx.fillStyle = '#F4F2ED';
+        ctx.fillRect(0, h * 0.48, w, h * 0.52);
+
+        // Chrome trim strip & rivets
+        ctx.fillStyle = '#141413';
+        ctx.fillRect(0, h * 0.48 - 8, w, 16);
+        ctx.fillStyle = '#D8D3C8';
+        ctx.fillRect(0, h * 0.48 - 4, w, 8);
+
+        for (let x = 30; x < w; x += 60) {
+          ctx.fillStyle = '#141413';
+          ctx.beginPath();
+          ctx.arc(x, h * 0.48, 3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Stencil door code
+        ctx.fillStyle = '#141413';
+        ctx.font = '900 44px "JetBrains Mono", monospace';
+        ctx.fillText('TAXI // 251', 42, h * 0.72);
+        applyFilmGrain(ctx, w, h, 0.12);
+      }
+
+      function renderPlate06Korkoro() {
+        const c = document.getElementById('canvas-p6-korkoro');
+        const ctx = c.getContext('2d');
+        const w = c.width, h = c.height;
+
+        // Vertical corrugated zinc ribs
+        const ribW = 24;
+        for (let x = 0; x < w; x += ribW) {
+          ctx.fillStyle = '#B8B4AA';
+          ctx.fillRect(x, 0, ribW * 0.45, h);
+          ctx.fillStyle = '#6E6B63';
+          ctx.fillRect(x + ribW * 0.45, 0, ribW * 0.35, h);
+          ctx.fillStyle = '#2B2A27';
+          ctx.fillRect(x + ribW * 0.8, 0, ribW * 0.2, h);
+        }
+
+        // Hand-stenciled Vermilion & Acid Lime mark
+        ctx.fillStyle = '#E63B19';
+        ctx.fillRect(50, 175, 500, 130);
+        ctx.strokeStyle = '#141413';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(50, 175, 500, 130);
+
+        ctx.fillStyle = '#F4F2ED';
+        ctx.font = '900 54px "Inter Tight", sans-serif';
+        ctx.fillText('[2355M // ADD]', 85, 258);
+        applyFilmGrain(ctx, w, h, 0.14);
+      }
+
+      function renderAllPlates() {
+        renderCoverArch();
+        renderCoverTibeb();
+        renderPlate01Facade();
+        renderPlate01Schematic();
+        renderPlate02Loom();
+        renderPlate02Tibeb();
+        renderPlate03Jebena();
+        renderPlate03Equb();
+        renderPlate04Fidel();
+        renderPlate05Kinetics();
+        renderPlate06Terrazzo();
+        renderPlate06Lada();
+        renderPlate06Korkoro();
+
+        // Apply any optional hosted HTTPS image overrides
+        Object.keys(HOSTED_PHOTOS).forEach((key) => {
+          const url = (HOSTED_PHOTOS[key] || '').trim();
+          if (!url) return;
+          const cell = document.querySelector(`[data-photo-key="${key}"]`);
+          if (!cell) return;
+          const wrap = cell.querySelector('.plate-visual-wrap');
+          const canvas = wrap.querySelector('canvas');
+          if (!wrap || !canvas) return;
+          const img = document.createElement('img');
+          img.className = 'hosted-photo';
+          img.src = url;
+          img.alt = wrap.dataset.caption || key;
+          img.onload = () => {
+            canvas.replaceWith(img);
+          };
+        });
+      }
+
+      renderAllPlates();
+
+      /* ----------------------------------------------------------------------
+         INTERACTIVE CONTROLS: [ WAX // GOLD ], PDF PRINT, & LIGHTBOX PNG EXPORT
+         ---------------------------------------------------------------------- */
+      const modeBtn = document.getElementById('btn-wax-gold');
+      modeBtn.addEventListener('click', () => {
+        const isGold = document.body.classList.toggle('gold-mode');
+        modeBtn.textContent = isGold ? '[ GOLD MODE: ON ]' : '[ WAX // GOLD ]';
+      });
+
+      document.getElementById('btn-print-pdf').addEventListener('click', () => {
+        window.print();
+      });
+
+      const modal = document.getElementById('lightbox-modal');
+      const lbImg = document.getElementById('lb-img');
+      const lbCode = document.getElementById('lb-code');
+      const lbCaption = document.getElementById('lb-caption');
+      const lbDownload = document.getElementById('lb-download-png');
+      const lbClose = document.getElementById('lb-close');
+      let activeFilename = '2355_issue_01_plate.png';
+
+      document.querySelectorAll('.plate-visual-wrap').forEach((wrap) => {
+        wrap.addEventListener('click', () => {
+          const canvas = wrap.querySelector('canvas');
+          const hosted = wrap.querySelector('img.hosted-photo');
+          const code = wrap.dataset.code || 'ARCHIVE PLATE';
+          const caption = wrap.dataset.caption || '';
+
+          if (canvas) {
+            lbImg.src = canvas.toDataURL('image/png');
+          } else if (hosted) {
+            lbImg.src = hosted.src;
+          } else {
+            return;
+          }
+
+          activeFilename = code.toLowerCase().replace(/[^a-z0-9]+/g, '_') + '.png';
+          lbCode.textContent = code + ' // HIGH-RESOLUTION SPECIMEN';
+          lbCaption.textContent = caption;
+          modal.classList.add('open');
+        });
+      });
+
+      lbDownload.addEventListener('click', () => {
+        if (!lbImg.src) return;
+        const a = document.createElement('a');
+        a.href = lbImg.src;
+        a.download = activeFilename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      });
+
+      function closeLightbox() {
+        modal.classList.remove('open');
+      }
+
+      lbClose.addEventListener('click', closeLightbox);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal || e.target.classList.contains('lb-stage')) {
+          closeLightbox();
+        }
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) {
+          closeLightbox();
+        }
+      });
+    })();
+  </script>
+<script>try{if(window.name==="tfo-reader")document.getElementById("tfo-home").target="_parent"}catch(e){}</script>
+</body>
+</html>

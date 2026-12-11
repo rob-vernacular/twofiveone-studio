@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TWO FIVE ONE // Global Standard. Addis Rooted.</title>
+<meta name="claude:search" content="The Two Five One studio website: an Addis Ababa and Dubai creative studio for brand, strategy and social execution. Visitors enter the country code 251 on a dial pad gate, then scroll a kinetic brutalist site with Ethiopian Tibeb weave patterns, the No Bero operating protocol, the 2355 zine with Issue 01 embedded, and an invitation-only access form.">
+<meta name="description" content="International brand, strategy and social execution. Addis on the ground, Dubai on the invoice. By invitation or referral only.">
+<meta property="og:title" content="TWO FIVE ONE // Global Standard. Addis Rooted.">
+<meta property="og:description" content="International brand, strategy and social execution. Addis on the ground, Dubai on the invoice.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: deadpan, architectural, Addis fluent. Short operational truths, zero agency filler.
+   IDEA: a customs terminal that detonates into a Tibeb weave. Austere shell, electric core.
+   PICTURE: kinetic [TWO]/[FIVE]/[ONE] stack over a monochrome concrete cutout and weave plates, three parallax planes.
+   COLOUR and TYPE: Raw Plaster, Obsidian Ink, Concrete, Basalt + five Tibeb colourways. Inter Tight display, JetBrains Mono metadata.
+   LAYOUT: gate overlay, utility header, hero, ticker, Studio, hover band, No Bero, 2355 reader, Access, footer. */
+:root{color-scheme:light;--ink:#141413;--plaster:#F4F2ED;--concrete:#D8D3C8;--basalt:#6E6B63;--acid:#D4FF00;--verm:#E63B19;--gold:#FFC000;--cobalt:#0044FF;--coral:#FF3366;--cyan:#00CCFF;--plum:#4A154B;
+--disp:'Inter Tight','Neue Haas Grotesk Display','Helvetica Neue',Arial,sans-serif;--mono:'JetBrains Mono','IBM Plex Mono',ui-monospace,monospace;--snap:180ms linear}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--plaster);color:var(--ink);font:400 16px/1.5 var(--disp);letter-spacing:-.01em;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;border-radius:0}
+:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.02em;text-transform:uppercase}
+.band{padding:clamp(28px,4vw,64px) max(4vw,16px)}
+.wrap{max-width:1320px;margin:0 auto}
+.br{font-weight:800}
+
+/* ---------- GATE ---------- */
+#gate{position:fixed;inset:0;z-index:100;background:var(--plaster);display:grid;grid-template-rows:auto 1fr auto;
+ background-image:linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink));background-size:1px 100%,100% 1px;background-position:50% 0,0 50%;background-repeat:no-repeat}
+#gate.gone{display:none}
+.g-top,.g-bot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--ink);background:var(--plaster);position:relative;z-index:2}
+.g-bot{border-bottom:0;border-top:1px solid var(--ink);color:var(--basalt)}
+.g-top b{font-weight:900;letter-spacing:-.03em;font-size:15px}
+.cross{position:absolute;width:15px;height:15px;z-index:3}
+.cross:before,.cross:after{content:"";position:absolute;background:var(--ink)}
+.cross:before{left:7px;top:0;width:1px;height:15px}.cross:after{top:7px;left:0;height:1px;width:15px}
+.c1{left:10px;top:58px}.c2{right:10px;top:58px}.c3{left:10px;bottom:58px}.c4{right:10px;bottom:58px}
+.term{place-self:center;width:min(380px,92vw);background:var(--plaster);border:1px solid var(--ink);position:relative;z-index:2}
+.t-head{display:flex;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--ink)}
+.prompt{background:var(--ink);color:var(--acid);padding:14px 12px;font:700 13px var(--mono);letter-spacing:.06em;text-align:center}
+.slots{display:flex;justify-content:center;gap:6px;padding:26px 0 8px;font:800 clamp(40px,9vw,56px)/1 var(--disp);letter-spacing:-.03em}
+.slot{display:inline-flex;transition:transform var(--snap)}
+.slot i{font-style:normal;display:inline-block;width:.7em;text-align:center}
+.slots.err{color:var(--verm)}
+.t-msg{text-align:center;color:var(--basalt);padding-bottom:16px;min-height:31px}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
+.pad button{height:64px;font:600 22px var(--disp);border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);transition:background 120ms linear,color 120ms linear}
+.pad button:nth-child(3n){border-right:0}
+.pad button:nth-last-child(-n+3){border-bottom:0}
+.pad button:hover{background:var(--concrete)}
+.pad button:active,.pad button.hit{background:var(--ink);color:var(--plaster)}
+.pad .fn{font:500 11px var(--mono);letter-spacing:.06em}
+#gate.open .slots .slot:first-child{transform:translateX(-40vw)}
+#gate.open .slots .slot:last-child{transform:translateX(40vw)}
+#gate.rip{animation:rip 260ms linear forwards}
+@keyframes rip{to{clip-path:inset(0 50% 0 50%)}}
+#gate.strobe .term,#gate.strobe .g-top,#gate.strobe .g-bot{visibility:hidden}
+
+/* ---------- HEADER ---------- */
+.hdr{position:sticky;top:0;z-index:50;display:grid;grid-template-columns:auto 1fr auto auto;align-items:stretch;background:var(--plaster);border-bottom:1px solid var(--ink);min-height:52px}
+.hdr>*{display:flex;align-items:center;padding:0 16px;border-right:1px solid var(--ink)}
+.hdr>*:last-child{border-right:0}
+.mark{font:900 16px var(--disp);letter-spacing:-.03em;text-decoration:none;position:relative;padding:4px 6px;transition:color var(--snap)}
+.mark:hover,.mark:focus-visible{background:var(--tbD);background-size:24px;color:var(--ink)}
+.clk{color:var(--basalt);gap:14px;flex-wrap:wrap}
+.nav{gap:4px;flex-wrap:wrap}
+.nav a{text-decoration:none;padding:16px 8px}
+.nav a:hover{background:var(--ink);color:var(--acid)}
+.replay{background:var(--ink);color:var(--plaster)}
+.replay:hover{background:var(--acid);color:var(--ink)}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;background:var(--ink);color:var(--plaster);min-height:clamp(560px,86vh,900px);overflow:hidden;border-bottom:1px solid var(--ink)}
+.lyr{position:absolute;inset:-40px;will-change:transform}
+.weave{position:absolute;background-size:96px;image-rendering:pixelated}
+.w1{left:0;top:0;width:28%;height:48%;background-image:var(--tbB)}
+.w2{right:0;top:0;width:26%;height:44%;background-image:var(--tbD)}
+.w3{left:0;bottom:0;width:22%;height:46%;background-image:var(--tbD)}
+.w4{right:0;bottom:0;width:24%;height:50%;background-image:var(--tbB)}
+.w5{left:10%;top:20%;width:14%;height:40%;background-image:var(--tbC);opacity:.85}
+.bldg{position:absolute;left:50%;top:52%;width:min(820px,96vw);transform:translate(-50%,-50%)}
+.stack{position:absolute;left:50%;top:50%;transform:translate(-50%,-54%);display:grid;justify-items:center;gap:clamp(6px,1.2vw,14px);cursor:pointer;user-select:none}
+.blk{display:block;padding:0 .08em;font:900 clamp(80px,13vw,170px)/.92 var(--disp);letter-spacing:-.04em;color:var(--ink);background-size:48px;
+ -webkit-text-stroke:.035em var(--plaster);paint-order:stroke fill;border-left:.09em solid var(--ink);border-right:.09em solid var(--ink);box-shadow:0 0 0 .05em var(--ink)}
+.blk.inv{filter:invert(1)}
+.cap{position:absolute;left:50%;bottom:72px;transform:translateX(-50%);background:var(--ink);border:1px solid var(--plaster);padding:10px 14px;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+.kin{position:absolute;right:16px;top:16px;background:var(--acid);color:var(--ink);padding:10px 12px;border:1px solid var(--ink);z-index:3;font-weight:700}.kin.off{background:var(--ink);color:var(--plaster);border-color:var(--plaster)}
+.h-copy{position:absolute;left:max(4vw,16px);top:24px;max-width:320px;background:var(--ink);border:1px solid var(--plaster);padding:14px 16px;z-index:2}
+.h-copy h1{margin:0 0 6px;font:800 clamp(22px,2.6vw,32px)/1.02 var(--disp);letter-spacing:-.03em}
+.h-copy p{margin:0;color:var(--concrete);font-size:14px}
+
+/* ---------- TICKER ---------- */
+.tick{background:var(--acid);color:var(--ink);overflow:hidden;border-bottom:1px solid var(--ink);white-space:nowrap}
+.tick div{display:inline-block;font:800 clamp(18px,2.4vw,28px)/1 var(--disp);letter-spacing:-.02em;padding:12px 0;will-change:transform}
+
+/* ---------- SECTIONS ---------- */
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.sec-h h2{margin:6px 0 0;font:900 clamp(38px,6.4vw,84px)/.95 var(--disp);letter-spacing:-.04em;text-transform:uppercase}
+.dark{background:var(--ink);color:var(--plaster)}
+.dark .mono.dim{color:#A6A298}
+.dim{color:var(--basalt)}
+.lede{font:600 clamp(20px,2.2vw,28px)/1.2 var(--disp);letter-spacing:-.02em;max-width:880px;margin:0 0 36px}
+
+/* index rows */
+.rows{border-top:1px solid #3a3936}
+.row{border-bottom:1px solid #3a3936;background-color:var(--ink);transition:background-color var(--snap)}
+.row:hover,.row.on{background-image:var(--rk);background-size:48px;background-color:var(--rl)}
+.row>button{width:100%;display:grid;grid-template-columns:64px 1fr 56px;align-items:center;gap:16px;padding:22px 16px;text-align:left}
+.row .n{border:1px solid #6E6B63;padding:4px 0;text-align:center;background:var(--ink)}
+.row .t{justify-self:start;font:800 clamp(22px,3.2vw,40px)/1.02 var(--disp);letter-spacing:-.03em;text-transform:uppercase;padding:4px 0;transition:padding var(--snap),background-color var(--snap)}
+.row .x{border:1px solid var(--plaster);padding:6px 0;text-align:center;background:var(--ink)}
+.row:hover .t,.row.on .t{background:var(--ink);padding:6px 14px}
+.row.on .t{color:var(--acid)}
+.row.on .x{background:var(--acid);color:var(--ink);border-color:var(--ink)}
+.det{display:none;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:0 16px 24px}
+.row.on .det{display:grid}
+.dbox{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;background:var(--ink);border:2px solid var(--plaster);padding:20px 24px}
+.dbox p{margin:0;color:var(--plaster);max-width:56ch;font-size:15px}
+.dbox ul{margin:0;padding:0;list-style:none;color:var(--acid);display:grid;gap:8px;align-content:start}
+.hubs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid #3a3936;margin-top:48px}
+.hub{padding:24px;border-right:1px solid #3a3936}
+.hub:last-child{border-right:0}
+.hub h3{margin:10px 0 8px;font:800 clamp(24px,3vw,36px)/1 var(--disp);letter-spacing:-.03em}
+.hub p{margin:0;color:var(--concrete);max-width:48ch}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.who span{border:1px solid #6E6B63;padding:6px 10px;color:#A6A298}
+
+/* reveal band */
+.reveal{display:block;width:100%;padding:clamp(36px,6vw,80px) 16px;text-align:center;border-bottom:1px solid var(--ink);
+ background:var(--plaster);background-image:linear-gradient(90deg,transparent calc(50% - .5px),var(--ink) calc(50% - .5px),var(--ink) calc(50% + .5px),transparent calc(50% + .5px));transition:background var(--snap)}
+.reveal span{display:inline-block;font:900 clamp(40px,9vw,128px)/1 var(--disp);letter-spacing:-.04em;background:var(--plaster);padding:.06em .12em;border:1px solid var(--ink);transition:all var(--snap)}
+.reveal:hover,.reveal:focus-visible,.reveal.on{background:var(--tbD);background-size:48px}
+.reveal:hover span,.reveal:focus-visible span,.reveal.on span{background:var(--coral);border-color:var(--coral)}
+.reveal small{display:block;margin-top:14px}
+
+/* no bero */
+.switch{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px max(4vw,16px);background:var(--concrete);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.switch button{display:flex;gap:8px;align-items:center;border:1px solid var(--ink);padding:9px 12px;background:var(--plaster);min-height:40px}
+.switch button i{width:12px;height:12px;border:1px solid var(--ink)}
+.switch button[aria-pressed=true]{background:var(--ink);color:var(--plaster)}
+.banner{padding:clamp(34px,5vw,64px) 16px;display:grid;place-items:center;background-size:48px;border-bottom:1px solid var(--ink)}
+.banner b{background:var(--ink);color:var(--plaster);font:900 clamp(26px,4.4vw,56px)/1 var(--disp);letter-spacing:-.03em;padding:14px 20px;text-align:center;border:2px solid var(--plaster)}
+.ten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid var(--ink)}
+.ten article{padding:clamp(24px,3vw,40px) max(4vw,16px);border-right:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.ten article:nth-child(2n){border-right:0}
+.ten article:nth-last-child(-n+2){border-bottom:0}
+.tag{display:inline-block;border:1px solid var(--ink);background:var(--concrete);padding:3px 8px}
+.ten h3{margin:14px 0 8px;font:800 clamp(22px,2.6vw,32px)/1.02 var(--disp);letter-spacing:-.03em;text-transform:uppercase}
+.ten p{margin:0;max-width:54ch}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:0;border:1px solid var(--ink);margin-top:32px}
+.flow>div{padding:22px;border-right:1px solid var(--ink)}
+.flow>div:last-child{border-right:0}
+.flow .arw{display:grid;place-items:center;padding:0;font:700 18px var(--mono);background:var(--ink);color:var(--acid)}
+.flow h4{margin:8px 0 6px;font:800 22px/1.05 var(--disp);letter-spacing:-.02em}
+.flow p{margin:0;font-size:15px}
+
+/* 2355 */
+.z-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border:1px solid #3a3936}
+.z-cover{position:relative;min-height:380px;display:grid;grid-template-columns:1fr 1fr;border-right:1px solid #3a3936}
+.z-cover .ph{background:#2b2a27}
+.z-cover .tb{background-image:var(--tbA);background-size:48px;position:relative;transition:background-size var(--snap)}.z-cover .tb.zoom{background-size:96px}.z-cover .tb span{position:absolute;right:12px;bottom:12px;background:var(--ink);color:var(--plaster);border:1px solid var(--plaster);padding:6px 8px}
+.z-cover svg{width:100%;height:100%;display:block}
+.z-stamp{position:absolute;left:16px;bottom:16px;background:var(--plaster);color:var(--ink);padding:8px 10px;border:1px solid var(--ink)}
+.z-info{padding:28px;display:flex;flex-direction:column;gap:18px}
+.z-info h3{margin:0;font:900 clamp(30px,4vw,52px)/.95 var(--disp);letter-spacing:-.04em}
+.z-info p{margin:0;color:var(--concrete);max-width:52ch}
+.plates{list-style:none;margin:0;padding:0;border-top:1px solid #3a3936}
+.plates li{border-bottom:1px solid #3a3936}
+.plates button{width:100%;display:grid;grid-template-columns:86px 1fr auto;gap:12px;padding:11px 0;text-align:left;align-items:center}
+.plates button:hover{color:var(--acid)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid currentColor;text-decoration:none;font:700 11px var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.btn.solid{background:var(--acid);color:var(--ink);border-color:var(--acid)}
+.btn:hover{background:var(--plaster);color:var(--ink);border-color:var(--plaster)}
+.reader{margin-top:24px;border:1px solid #3a3936;background:var(--plaster)}
+.r-bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 14px;background:var(--ink);border-bottom:1px solid #3a3936}
+.reader iframe{display:block;width:100%;height:min(86vh,980px);border:0;background:var(--plaster)}
+.next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:24px;border:1px solid #3a3936}
+.next div{padding:18px;border-right:1px solid #3a3936}
+.next div:last-child{border-right:0}
+.next b{display:block;font:800 20px/1.1 var(--disp);margin-top:6px;letter-spacing:-.02em}
+
+/* access */
+.acc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);border:1px solid var(--ink)}
+.acc-l{padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;border-right:1px solid var(--ink)}
+.seal{display:inline-block;border:2px solid var(--ink);padding:12px 16px;font:800 clamp(18px,2vw,24px)/1.1 var(--disp);letter-spacing:-.02em;align-self:start}
+.acc-l p{margin:0;max-width:46ch}
+form{display:grid}
+.fld{display:grid;gap:6px;padding:16px 20px;border-bottom:1px solid var(--ink)}
+.fld input,.fld select,.fld textarea{font:500 17px var(--disp);color:var(--ink);background:transparent;border:0;border-bottom:1px solid transparent;padding:6px 0;border-radius:0;width:100%}
+.fld textarea{min-height:110px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:0;border-bottom-color:var(--cobalt)}
+.fld.bad label{color:var(--verm)}
+.send{display:flex;justify-content:space-between;align-items:center;min-height:60px;padding:0 20px;background:var(--ink);color:var(--plaster);font:700 12px var(--mono);letter-spacing:.06em;text-align:left}
+.send:hover{background:var(--acid);color:var(--ink)}
+.out{display:none;padding:20px;background:var(--concrete);border-top:1px solid var(--ink)}
+.out.on{display:block}
+.out pre{white-space:pre-wrap;font:12px/1.6 var(--mono);margin:12px 0;background:var(--plaster);border:1px solid var(--ink);padding:12px}
+.out .btn:hover{background:var(--ink);color:var(--plaster)}
+
+/* footer */
+.foot{background:var(--ink);color:var(--plaster);border-top:1px solid #3a3936}
+.f-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding:36px max(4vw,16px)}
+.f-grid h5{margin:0 0 10px;color:#A6A298;font-weight:500}
+.f-grid p{margin:0;font-size:14px;line-height:1.7}
+.f-big{padding:0 max(4vw,16px) 12px;font:900 clamp(40px,10.4vw,160px)/.82 var(--disp);letter-spacing:-.05em;overflow:hidden;white-space:nowrap}
+.f-bot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px max(4vw,16px);border-top:1px solid #3a3936;color:#A6A298}
+.f-bot button{color:var(--acid)}
+
+@media(max-width:900px){
+ .hdr{grid-template-columns:auto 1fr auto}.clk{display:none!important}
+ .z-top,.acc{grid-template-columns:1fr}.z-cover,.acc-l{border-right:0;border-bottom:1px solid #3a3936}.acc-l{border-bottom-color:var(--ink)}
+ .flow{grid-template-columns:1fr}.flow .arw{min-height:36px}.flow>div{border-right:0;border-bottom:1px solid var(--ink)}
+ .f-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .det{grid-template-columns:1fr}.det>span{display:none}.dbox{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ .hdr{grid-template-columns:auto 1fr}.replay{display:none!important}.nav{justify-content:flex-end;padding:0 6px}.nav{gap:0}.nav a{padding:14px 4px;font-size:9.5px}.mark{font-size:13px}.hdr>*{padding:0 10px}.kin{display:none}
+ .hubs,.ten,.next{grid-template-columns:1fr}.hub,.ten article,.next div{border-right:0!important;border-bottom:1px solid #3a3936}
+ .ten article{border-bottom:1px solid var(--ink)!important}
+ .row>button{grid-template-columns:40px 1fr 40px;gap:10px}
+ .w5,.h-copy p{display:none}.h-copy{max-width:220px}
+ .cap{bottom:24px;font-size:9px}
+ .plates button{grid-template-columns:70px 1fr}.plates button span:last-child{display:none}
+ .z-cover{min-height:260px}
+ .f-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ACCESS GATE: overlay above real content so crawlers read the page underneath -->
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="g-prompt">
+ <div class="g-top"><b>[TWO FIVE ONE]</b><span class="mono dim">ADDIS ABABA [ADD] // DUBAI [DXB] <span class="gclk"></span></span></div>
+ <span class="cross c1"></span><span class="cross c2"></span><span class="cross c3"></span><span class="cross c4"></span>
+ <div class="term">
+  <div class="t-head mono"><span>&#9632; ACCESS TERMINAL</span><span>SYS.251</span></div>
+  <div class="prompt" id="g-prompt">ENTER COUNTRY CODE</div>
+  <div class="slots" id="slots" aria-live="polite"><span class="slot">[<i>_</i></span><span class="slot"><i>_</i></span><span class="slot"><i>_</i>]</span></div>
+  <div class="t-msg mono" id="gmsg">TAP THE PAD // OR USE YOUR KEYBOARD</div>
+  <div class="pad" id="pad">
+   <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+   <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+   <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+   <button data-k="C" class="fn" aria-label="Clear">CLR</button><button data-k="0">0</button><button data-k="D" class="fn" aria-label="Delete">DEL</button>
+  </div>
+ </div>
+ <div class="g-bot mono"><span>BY INVITATION OR REFERRAL ONLY</span><button class="sndt mono" style="color:inherit"></button><span>09&deg;00'N 38&deg;45'E // 25&deg;12'N 55&deg;16'E</span></div>
+</div>
+
+<header class="hdr">
+ <div><a class="mark" href="#top" aria-label="Two Five One, top">[TWO FIVE ONE]</a></div>
+ <div class="clk mono"><span>ADD <b class="c-add">--:--:--</b></span><span>// DXB <b class="c-dxb">--:--:--</b></span></div>
+ <nav class="nav mono" aria-label="Sections"><a href="#studio">STUDIO</a><a href="#no-bero">NO BERO</a><a href="#archive">2355</a><a href="#access">[ ACCESS ]</a></nav>
+ <button class="replay mono" id="replay">[ REPLAY GATE ]</button>
+</header>
+
+<main id="top">
+<section class="hero" id="hero" aria-label="Two Five One">
+ <div class="lyr" data-d="0.18">
+  <div class="weave w1"></div><div class="weave w2"></div><div class="weave w3"></div><div class="weave w4"></div><div class="weave w5"></div>
+ </div>
+ <div class="lyr" data-d="0.45">
+  <svg class="bldg" viewBox="0 0 820 560" aria-hidden="true">
+   <defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0"/><feComposite in2="SourceGraphic" operator="in"/></filter></defs>
+   <g id="b">
+    <rect x="250" y="40" width="320" height="520" fill="#2f2e2b"/>
+    <polygon points="110,170 560,140 700,200 250,232" fill="#bdb8ad"/><polygon points="110,170 250,232 250,300 110,232" fill="#8d8981"/><polygon points="250,232 700,200 700,262 250,300" fill="#6b6862"/>
+    <rect x="160" y="200" width="70" height="14" fill="#1a1918"/>
+    <polygon points="520,300 760,284 800,330 560,348" fill="#cfcabf"/><polygon points="560,348 800,330 800,392 560,412" fill="#7a7770"/><polygon points="520,300 560,348 560,412 520,360" fill="#9a968e"/>
+    <polygon points="90,380 470,360 520,400 140,420" fill="#c4bfb4"/><polygon points="140,420 520,400 520,462 140,486" fill="#5e5b56"/><polygon points="90,380 140,420 140,486 90,446" fill="#86827b"/>
+    <g fill="#141413"><rect x="290" y="80" width="38" height="44"/><rect x="350" y="80" width="38" height="44"/><rect x="410" y="80" width="38" height="44"/><rect x="470" y="80" width="38" height="44"/>
+    <rect x="600" y="350" width="150" height="10"/><rect x="180" y="436" width="300" height="10"/><rect x="300" y="250" width="360" height="8"/></g>
+    <rect x="250" y="500" width="320" height="60" fill="#1d1c1a"/>
+   </g>
+   <use href="#b" filter="url(#grain)"/>
+  </svg>
+ </div>
+ <div class="h-copy"><h1>Global Standard. Addis Rooted.</h1><p>International brand, strategy and social execution. Addis on the ground, Dubai on the invoice.</p></div>
+ <div class="lyr" data-d="0.9" style="inset:0">
+  <div class="stack" id="stack" role="button" tabindex="0" aria-label="Detonate the weave">
+   <span class="blk" data-p="C">TWO</span><span class="blk" data-p="D" data-f="v">FIVE</span><span class="blk" data-p="B">ONE</span>
+  </div>
+ </div>
+ <button class="kin mono" id="kin" aria-pressed="true">24FPS KINETIC CYCLE: ON</button>
+ <div class="cap mono">ADDIS ON THE GROUND [ADD] // DUBAI ON THE INVOICE [DXB] // TAP THE BRACKETS TO DETONATE</div>
+</section>
+
+<div class="tick" aria-hidden="true"><div id="tk"></div></div>
+
+<!-- SECTION 01 -->
+<section class="band dark" id="studio">
+ <div class="wrap">
+  <div class="sec-h"><div><span class="mono dim">SECTION 01 / STUDIO</span><h2>Execution Index</h2></div><span class="mono dim">TAP A ROW TO OPEN THE DELIVERABLES</span></div>
+  <p class="lede">A senior studio for brand, strategy and social. Built in Addis Ababa, contracted through Dubai, delivered at the speed of a team that does not wait on itself.</p>
+  <div class="rows" id="rows"></div>
+  <div class="hubs">
+   <div class="hub"><span class="mono dim">GROUND // ADD // 09&deg;00'N 38&deg;45'E</span><h3>Addis on the ground.</h3><p>Strategy, art direction, cultural insight and production sprints run in the city, by the people who live in it. No fly-in briefs. No translated insight.</p></div>
+   <div class="hub"><span class="mono dim">CLEARING // DXB // 25&deg;12'N 55&deg;16'E</span><h3>Dubai on the invoice.</h3><p>Master Services Agreements, contracting and invoicing in USD or AED through our Dubai entity. Cross-border protection. Zero currency friction.</p></div>
+  </div>
+  <div class="who mono"><span>FOUNDERS</span><span>PAN-AFRICAN SCALE-UPS</span><span>FINTECH</span><span>HOSPITALITY GROUPS</span><span>CONSUMER BRANDS</span><span>DIPLOMATIC MISSIONS</span><span>TIER-ONE NGOS</span></div>
+ </div>
+</section>
+
+<button class="reveal" id="reveal" aria-label="Reveal the weave behind the wordmark"><span>[TWO FIVE ONE]</span><small class="mono dim">HOVER OR TAP // AUSTERE SHELL, ELECTRIC CORE</small></button>
+
+<!-- SECTION 02 -->
+<section id="no-bero">
+ <div class="band" style="padding-bottom:28px"><div class="wrap sec-h" style="margin:0"><div><span class="mono dim">SECTION 02 / NO BERO PROTOCOL</span><h2>[No Bero] Protocol</h2></div><span class="mono dim">ZERO RED TAPE. ZERO BUREAUCRACY. PURE OUTPUT.</span></div></div>
+ <div class="switch mono" id="switch" role="group" aria-label="Tibeb colourway"><span class="dim">TIBEB SPECTRUM // SELECT SKIN:</span></div>
+ <div class="banner" id="banner"><b>[NO BERO] // ZERO RED TAPE. PURE OUTPUT.</b></div>
+ <div class="ten">
+  <article><span class="tag mono">[01]</span><h3>Zero speculative pitching</h3><p>We do not do unpaid pitches, creative shootouts or open RFP tenders. Finished work speaks. Studio capacity goes to paying partners.</p></article>
+  <article><span class="tag mono">[02]</span><h3>Zero hourly billing</h3><p>No timesheets. No itemised rate cards. No account managers in the middle. You pay for outcomes, velocity and senior judgement.</p></article>
+  <article><span class="tag mono">[03]</span><h3>AI-native, senior-led</h3><p>An AI-native production pipeline runs research, prototyping and production. A global network of senior specialists makes the calls. Days, not quarters.</p></article>
+  <article><span class="tag mono">[04]</span><h3>Foundation first</h3><p>Nothing ships on broken foundations. Every partner starts with a fixed two-week Foundation Sprint: audit, cleanup, setup, and a 90-day blueprint.</p></article>
+ </div>
+ <div class="band"><div class="wrap">
+  <span class="mono dim">ENGAGEMENT SHAPE // FIGURES SHARED IN PRIVATE SCOPING ONLY</span>
+  <div class="flow">
+   <div><span class="mono dim">PHASE 0</span><h4>Foundation Sprint</h4><p>Two weeks. Fixed scope. Full brand and digital audit, system hygiene, queue and library setup, 90-day execution blueprint.</p></div>
+   <div class="arw" aria-hidden="true">&rarr;</div>
+   <div><span class="mono dim">TRACK A</span><h4>Embedded department</h4><p>Unlimited requests in a dedicated queue. One, two or three live workstreams depending on scale. Approve one, the next starts.</p></div>
+   <div><span class="mono dim">TRACK B</span><h4>Outcome sprints</h4><p>One high-stakes transformation, scoped to a finished result. Rebrand. Flagship digital launch. Go-to-market engine.</p></div>
+  </div>
+ </div></div>
+</section>
+
+<!-- SECTION 03 -->
+<section class="band dark" id="archive">
+ <div class="wrap">
+  <div class="sec-h"><div><span class="mono dim">SECTION 03 / 2355 ARCHIVE // ALT-2,355M</span><h2>[2355] // Issue 01</h2></div><span class="mono dim">CONCRETE &amp; THREAD // ADDIS ABABA MONOGRAPH</span></div>
+  <div class="z-top">
+   <div class="z-cover">
+    <div class="ph"><svg viewBox="0 0 300 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="380" fill="#2b2a27"/><g transform="translate(-90 0) scale(.72)"><use href="#b"/><use href="#b" filter="url(#grain)"/></g></svg></div>
+    <button class="tb" id="weave" aria-pressed="false"><span class="mono">[ INSPECT WEAVE 2X ]</span></button>
+    <span class="z-stamp mono">2355 // ISSUE 01 // WAX + GOLD</span>
+   </div>
+   <div class="z-info">
+    <h3>Concrete &amp; Thread</h3>
+    <p>Addis Ababa sits 2,355 metres above sea level. 2355 is our digital zine and cultural archive. Issue 01 reads the city as design hardware: concrete canon, binary looms, high-trust social systems, Fidel on sheet metal, eskista kinetics, street velocity.</p>
+    <ul class="plates" id="plates"></ul>
+    <div class="btns"><a class="btn solid" href="2355/index.html">[ OPEN FULL READER ]</a><button class="btn" id="toReader">[ READ HERE ]</button></div>
+   </div>
+  </div>
+  <div class="reader" id="reader">
+   <div class="r-bar mono"><span>2355 // ISSUE 01 // LIVE READER</span><span class="dim">[ WAX // GOLD ] TOGGLE INSIDE // TAP ANY PLATE TO INSPECT</span></div>
+   <iframe id="zine" name="tfo-reader" src="2355/index.html" title="2355 Issue 01: Concrete and Thread" loading="eager"></iframe>
+  </div>
+  <div class="next mono">
+   <div><span class="dim">ISSUE 01</span><b>Concrete &amp; Thread</b><span class="dim">LIVE</span></div>
+   <div><span class="dim">ISSUE 02</span><b>In the field</b><span class="dim">ADDIS ABABA</span></div>
+   <div><span class="dim">FORMAT</span><b>Digital first</b><span class="dim">ZERO PRINT RUN</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- SECTION 04 -->
+<section class="band" id="access">
+ <div class="wrap">
+  <div class="sec-h"><div><span class="mono dim">SECTION 04 / PRIVATE INTAKE</span><h2>Access Terminal</h2></div><span class="mono dim">CAPACITY CAPPED // NO PUBLIC QUOTES</span></div>
+  <div class="acc">
+   <div class="acc-l">
+    <span class="seal">BY INVITATION OR<br>REFERRAL ONLY</span>
+    <p>We run as a private creative and strategy department for a capped roster of founders, regional leaders and institutions. Not for everyone. If someone sent you, tell us who, and what has to move.</p>
+    <p class="mono dim">HOLDING A PRIVATE CODE? ENTER IT AT THE GATE.<br><br>CLEARING: DUBAI, UAE [USD / AED]<br>GROUND STUDIO: BOLE, ADDIS ABABA [ADD]</p>
+   </div>
+   <div>
+    <form id="form" novalidate>
+     <div class="fld"><label class="mono" for="f1">01 // Referred by *</label><input id="f1" name="ref" autocomplete="off" placeholder="Who sent you to Two Five One?"></div>
+     <div class="fld"><label class="mono" for="f2">02 // Organisation *</label><input id="f2" name="org" autocomplete="organization" placeholder="Company, institution or group"></div>
+     <div class="fld"><label class="mono" for="f3">03 // Operating hub *</label><select id="f3" name="hub"><option>Addis Ababa [ADD]</option><option>Dubai [DXB]</option><option>International / diaspora</option></select></div>
+     <div class="fld"><label class="mono" for="f4">04 // Mandate *</label><textarea id="f4" name="brief" placeholder="The outcome, the timeline, the bottleneck."></textarea></div>
+     <button class="send" type="submit"><span>[ PREPARE ACCESS REQUEST ]</span><span>-&gt;</span></button>
+    </form>
+    <div class="out" id="out" aria-live="polite">
+     <span class="mono">REQUEST READY // SEND IT TO HELLO@251STUDIO.COM FOR PARTNER REVIEW</span>
+     <pre id="req"></pre>
+     <div class="btns"><a class="btn solid" id="mail" href="mailto:hello@251studio.com">[ OPEN IN MAIL ]</a><button class="btn" id="copy">[ COPY REQUEST ]</button><button class="btn" id="reset" type="button">[ NEW REQUEST ]</button></div>
+     <p class="mono" style="margin:12px 0 0">HELLO@251STUDIO.COM</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="foot">
+ <div class="f-grid mono">
+  <div><h5>STUDIO</h5><p>TWO FIVE ONE<br>[251] // 251&reg;<br>BRAND. STRATEGY. SOCIAL.</p></div>
+  <div><h5>HUBS</h5><p>ADDIS ABABA [ADD] <span class="c-add"></span><br>DUBAI [DXB] <span class="c-dxb"></span></p></div>
+  <div><h5>COORDINATES</h5><p>09&deg;00'N 38&deg;45'E<br>25&deg;12'N 55&deg;16'E<br>ALT-2,355M</p></div>
+  <div><h5>ROUTES</h5><p>TWOFIVEONE.STUDIO<br>TWOFIVEONE.STUDIO/2355<br>251STUDIO.COM</p></div>
+ </div>
+ <div class="f-big" aria-hidden="true">[TWO FIVE ONE]</div>
+ <div class="f-bot mono"><span>&copy; 2026 TWO FIVE ONE // NO BERO. ZERO RED TAPE. PURE OUTPUT.</span><span style="display:flex;gap:18px;flex-wrap:wrap"><button class="sndt mono" style="color:#A6A298"></button><button id="replay2">[ LOCK &amp; REPLAY 251 GATE ]</button></span></div>
+</footer>
+
+<script>
+{
+const SEQ={A:['#FFC000','#E63B19','#141413','#E63B19','#FFC000','#E63B19','#E63B19','#141413'],B:['#FFC000','#0044FF','#0044FF','#FFC000','#141413','#0044FF','#FFC000','#0044FF'],C:['#141413','#D4FF00','#D4FF00','#141413','#D4FF00','#141413','#D4FF00','#D4FF00'],D:['#00CCFF','#FF3366','#FF3366','#00CCFF','#FF3366','#FF3366','#141413','#FF3366'],E:['#FFC000','#4A154B','#4A154B','#FFC000','#4A154B','#FFC000','#4A154B','#4A154B']};
+const PAL={A:'#E63B19',B:'#0044FF',C:'#D4FF00',D:'#FF3366',E:'#FFC000'};
+const NAMES={A:'01.A HERITAGE',B:'01.B INDIGO',C:'01.C ACID SIGNAL',D:'01.D CORAL & CYAN',E:'01.E SOLAR DIAMOND'};
+/* 16x16 stepped-diamond pixel tile, shared with the brand guidelines */
+const tile=(seq,form)=>{const n=16,h=(n-1)/2;let r='';for(let y=0;y<n;y++)for(let x=0;x<n;x++){const b=form==='chev'?Math.floor(x+Math.abs(y-h)):Math.floor(Math.abs(x-h)+Math.abs(y-h));r+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${seq[b%seq.length]}"/>`}
+ return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">${r}</svg>`)}")`};
+const R=document.documentElement.style;for(const k in SEQ){R.setProperty('--tb'+k,tile(SEQ[k]));R.setProperty('--tv'+k,tile(SEQ[k],'chev'))}
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let snd=true;
+let AC=null;
+const ac=()=>{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(C)AC=new C()}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});return AC};
+const tone=(type,f0,f1,dur,vol,lin)=>{if(!snd)return;try{const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain(),t=c.currentTime;o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency[lin?'linearRampToValueAtTime':'exponentialRampToValueAtTime'](f1,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur+.005);o.connect(g);g.connect(c.destination);o.start();o.stop(t+dur+.02)}catch(e){}};
+const clk=()=>tone('square',1100,180,.025,.07),buzz=()=>tone('sawtooth',115,85,.24,.11,1),boom=()=>{tone('square',240,38,.38,.12);setTimeout(()=>tone('square',1500,300,.05,.06),70);setTimeout(()=>tone('square',900,200,.04,.05),150)};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+try{snd=localStorage.getItem('tfo.sound')!=='0'}catch(e){}
+const sndUI=()=>$$('.sndt').forEach(b=>{b.textContent=snd?'[ SOUND: ON ]':'[ SOUND: OFF ]';b.setAttribute('aria-pressed',snd)});
+$$('.sndt').forEach(b=>b.onclick=()=>{snd=!snd;store.set('tfo.sound',snd?'1':'0');sndUI();clk()});sndUI();
+/* clocks */
+const fmt=tz=>new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+const fA=fmt('Africa/Addis_Ababa'),fD=fmt('Asia/Dubai');
+const tickClock=()=>{const n=new Date(),a=fA.format(n),d=fD.format(n);$$('.c-add').forEach(e=>e.textContent=a);$$('.c-dxb').forEach(e=>e.textContent=d);$('.gclk').textContent=`// ${a} ${d}`};
+tickClock();setInterval(tickClock,1000);
+
+/* blocks paint */
+const paint=(el,k)=>{el.style.backgroundImage=`var(--t${el.dataset.f||'b'}${k})`;el.dataset.p=k};
+$$('.blk').forEach(b=>paint(b,b.dataset.p));
+const strobe=(els,frames,done)=>{const ks=Object.keys(PAL);let f=0;if(RM){done&&done();return}
+ const iv=setInterval(()=>{els.forEach((e,i)=>e.style.background=`${PAL[ks[(f+i)%5]]} ${getComputedStyle(document.documentElement).getPropertyValue('--tb'+ks[(f+i)%5])} 0 0/48px`);if(++f>=frames){clearInterval(iv);done&&done()}},1000/24)};
+
+/* gate */
+const ROUTES={'251':'#top'};
+const gate=$('#gate'),slots=$$('#slots i'),msg=$('#gmsg');let code='';
+const draw=()=>slots.forEach((s,i)=>s.textContent=code[i]||'_');
+const unlock=()=>{boom();gate.classList.add('open');msg.textContent='ACCESS GRANTED // +251';store.set('tfo.unlocked','1');
+ setTimeout(()=>{gate.classList.add('strobe');strobe([gate],12,()=>{gate.style.background='';gate.classList.add('rip');setTimeout(close,RM?0:260)})},RM?0:220)};
+const close=()=>{gate.className='gone';gate.style.background='';document.body.style.overflow='';code='';draw()};
+const press=k=>{if(gate.classList.contains('open'))return;clk();
+ if(k==='C')code='';else if(k==='D')code=code.slice(0,-1);else if(code.length<3)code+=k;draw();
+ if(code.length===3){if(ROUTES[code])unlock();else{buzz();$('#slots').classList.add('err');msg.textContent='CODE NOT ON FILE // TRY AGAIN';setTimeout(()=>{$('#slots').classList.remove('err');code='';draw()},700)}}};
+$('#pad').addEventListener('click',e=>{const b=e.target.closest('button');if(b)press(b.dataset.k)});
+addEventListener('keydown',e=>{if(gate.classList.contains('gone'))return;
+ if(/^[0-9]$/.test(e.key)){press(e.key);const b=$(`[data-k="${e.key}"]`);b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),110)}
+ else if(e.key==='Backspace')press('D');else if(e.key==='Escape')press('C')});
+const openGate=()=>{gate.className='';code='';draw();msg.textContent='TAP THE PAD // OR USE YOUR KEYBOARD';document.body.style.overflow='hidden';scrollTo(0,0);$('#pad button').focus()};
+if(store.get('tfo.unlocked')==='1')gate.className='gone';else{document.body.style.overflow='hidden'}
+$('#replay').onclick=openGate;$('#replay2').onclick=openGate;
+
+/* hero detonate + periodic inversion + parallax */
+const blks=$$('.blk');let combo=0;const combos=[['C','D','B'],['A','C','E'],['D','B','C'],['E','A','D'],['B','E','A']];
+const detonate=(q)=>{if(!q)clk();strobe(blks,10,()=>{combo=(combo+1)%combos.length;blks.forEach((b,i)=>{b.style.background='';paint(b,combos[combo][i])})})};
+$('#stack').addEventListener('click',detonate);$('#stack').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();detonate()}});
+let kinOn=!RM;const kin=$('#kin');const kinUI=()=>{kin.textContent=kinOn?'24FPS KINETIC CYCLE: ON':'24FPS KINETIC CYCLE: OFF';kin.setAttribute('aria-pressed',kinOn);kin.classList.toggle('off',!kinOn)};kinUI();
+kin.onclick=()=>{kinOn=!kinOn;clk();kinUI()};
+const live=()=>kinOn&&gate.classList.contains('gone')&&!document.hidden;
+setInterval(()=>{if(!live())return;const b=blks[Math.random()*3|0];b.classList.add('inv');setTimeout(()=>b.classList.remove('inv'),84)},3200);
+setInterval(()=>{if(live())detonate(1)},7000);
+const lyrs=$$('.lyr');let mx=0,my=0;const hero=$('#hero');
+const par=()=>{if(RM)return;const y=scrollY;lyrs.forEach(l=>{const d=+l.dataset.d;l.style.transform=`translate3d(${mx*d*18}px,${y*d*-.25+my*d*12}px,0)`})};
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;par()});
+
+/* ticker */
+const tk=$('#tk');const seg='GLOBAL STANDARD. ZERO RED TAPE. // BY INVITATION ONLY // ADDIS ON THE GROUND. DUBAI ON THE INVOICE. // NO PITCHES. NO HOURLY BILLING. // [2355] ISSUE 01 OUT NOW // ';
+tk.textContent=seg.repeat(4);let tx=0,vel=0,lastY=scrollY;
+const loop=()=>{const y=scrollY;vel=vel*.9+Math.abs(y-lastY)*.12;lastY=y;tx-=(RM?0:1.1+Math.min(vel,14));const w=tk.scrollWidth/4;if(-tx>w)tx+=w;tk.style.transform=`translateX(${tx}px)`;par();requestAnimationFrame(loop)};requestAnimationFrame(loop);
+
+/* execution index */
+const IDX=[
+ ['A','Brand architecture & identity systems','Category-defining verbal and visual identity for Ethiopian enterprises, pan-African scale-ups and international institutions. Built to hold authority in Addis and clear boardrooms in Dubai or London.',['Positioning & verbal architecture','Modular wordmark & visual guidelines','Packaging & physical collateral','Executive deck & board templates']],
+ ['B','Digital platforms & kinetic motion','Flagship web builds, interactive editorial and 24fps kinetic motion systems. No bloated templates. Sharp type, mechanical speed, instant differentiation.',['Flagship web design & front-end build','Kinetic brand idents & motion systems','Interactive launch microsites','Design systems & component libraries']],
+ ['C','Social & cultural execution','Cultural fluency on the ground in Addis, paired with AI-native production speed. High-voltage campaigns, art-directed local shoots and sharp editorial in place of a generic content calendar.',['Go-to-market & campaign architecture','Art-directed Addis photography & film','High-frequency social content engines','Editorial zines & cultural drops']],
+ ['D','Fractional CMO & executive creative direction','Embedded senior leadership for founders, telcos, fintechs and hospitality groups. Brand governance, multi-market strategy and fast execution, without building a slow internal agency.',['Fractional CMO & ECD governance','Queue-based all-in creative velocity','Internal team & vendor oversight','Direct senior partner access']]];
+$('#rows').innerHTML=IDX.map(([k,t,p,l],i)=>`<div class="row" data-k="${k}" style="--rk:var(--tb${k});--rl:${PAL[k]}"><button aria-expanded="false" aria-controls="d${i}"><span class="n mono">0${i+1}</span><span class="t">${t}</span><span class="x mono">[ + ]</span></button><div class="det" id="d${i}"><span></span><div class="dbox"><p>${p}</p><ul class="mono">${l.map(x=>`<li>&gt; ${x}</li>`).join('')}</ul></div></div></div>`).join('');
+const rows=$$('.row');
+rows.forEach(r=>{const b=r.querySelector('button');b.onclick=()=>{const on=!r.classList.contains('on');clk();
+ rows.forEach(o=>{o.classList.remove('on');o.querySelector('button').setAttribute('aria-expanded','false');o.querySelector('.x').textContent='[ + ]'});
+ if(on){r.classList.add('on');b.setAttribute('aria-expanded','true');b.querySelector('.x').textContent='[ - ]';strobe([r],6,()=>r.style.background='')}}});
+
+/* reveal band (tap toggles on touch) */
+$('#reveal').onclick=e=>e.currentTarget.classList.toggle('on');
+
+/* switchboard */
+const sw=$('#switch'),ban=$('#banner');
+sw.insertAdjacentHTML('beforeend',Object.keys(PAL).map(k=>`<button aria-pressed="${k==='A'}" data-k="${k}"><i style="background:${PAL[k]}"></i>${NAMES[k]}</button>`).join(''));
+const skin=k=>{if(sw.dataset.ready)clk();sw.dataset.ready=1;ban.style.backgroundImage=`var(--tb${k})`;$$('#switch button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));store.set('tfo.skin',k)};
+sw.addEventListener('click',e=>{const b=e.target.closest('button');if(b)skin(b.dataset.k)});
+skin(PAL[store.get('tfo.skin')]?store.get('tfo.skin'):'A');
+
+/* 2355 plate index -> reader */
+const PL=[['01','The Pan-African Concrete Canon'],['02','The Loom as Binary Hardware'],['03','High-Trust Operating Systems'],['04','Fidel on Sheet Metal'],['05','Wax, Gold & Eskista Isolation'],['06','Urban Velocity & Material Remix']];
+$('#plates').innerHTML=PL.map(([n,t])=>`<li><button class="mono" data-p="${n}"><span>PLATE ${n}</span><span style="font:600 16px var(--disp);text-transform:none;letter-spacing:-.01em">${t}</span><span>-&gt;</span></button></li>`).join('');
+const zine=$('#zine');
+const goPlate=n=>{$('#reader').scrollIntoView({behavior:RM?'auto':'smooth'});const id=n?'plate-'+n:'cover';let el=null;try{const d=zine.contentDocument;el=d&&d.getElementById(id)}catch(e){}if(el)el.scrollIntoView({block:'start'});else zine.src='2355/index.html#'+id};
+$('#plates').addEventListener('click',e=>{const b=e.target.closest('button');if(b){zine.loading='eager';goPlate(b.dataset.p)}});
+$('#weave').onclick=e=>{const b=e.currentTarget,z=b.classList.toggle('zoom');b.setAttribute('aria-pressed',z);b.querySelector('span').textContent=z?'[ WEAVE 2X // TAP TO RESET ]':'[ INSPECT WEAVE 2X ]';clk()};
+$('#toReader').onclick=()=>goPlate(null);
+
+/* access form */
+const form=$('#form'),out=$('#out');
+form.addEventListener('submit',e=>{e.preventDefault();let ok=true;
+ $$('.fld').forEach(f=>{const el=f.querySelector('input,select,textarea');const bad=!el.value.trim();f.classList.toggle('bad',bad);if(bad&&ok){ok=false;el.focus()}});
+ if(!ok)return;const v=n=>form.elements[n].value.trim();
+ $('#req').textContent=`TWO FIVE ONE // ACCESS REQUEST\nREFERRED BY: ${v('ref')}\nORGANISATION: ${v('org')}\nHUB: ${v('hub')}\nMANDATE:\n${v('brief')}`;
+ $('#mail').href='mailto:hello@251studio.com?subject='+encodeURIComponent('Access request // '+v('org'))+'&body='+encodeURIComponent($('#req').textContent);clk();
+ out.classList.add('on');out.scrollIntoView({block:'nearest'})});
+$('#reset').onclick=()=>{form.reset();out.classList.remove('on');$('#f1').focus()};
+$('#copy').onclick=async e=>{try{await navigator.clipboard.writeText($('#req').textContent);e.target.textContent='[ COPIED ]'}catch(err){e.target.textContent='[ SELECT AND COPY ABOVE ]'}};
+}
+</script>
+</body>
+</html>
