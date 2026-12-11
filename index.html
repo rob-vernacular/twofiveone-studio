@@ -6,6 +6,9 @@
 <title>TWO FIVE ONE // Global Standard. Addis Rooted.</title>
 <meta name="claude:search" content="The Two Five One studio website: an Addis Ababa and Dubai creative studio for brand, strategy and social execution. Visitors enter the country code 251 on a dial pad gate, then scroll a kinetic brutalist site with Ethiopian Tibeb weave patterns, the No Bero operating protocol, the 2355 zine with Issue 01 embedded, and an invitation-only access form.">
 <meta name="description" content="International brand, strategy and social execution. Addis on the ground, Dubai on the invoice. By invitation or referral only.">
+<link rel="canonical" href="https://251studio.com/">
+<meta property="og:url" content="https://251studio.com/">
+<meta property="og:type" content="website">
 <meta property="og:title" content="TWO FIVE ONE // Global Standard. Addis Rooted.">
 <meta property="og:description" content="International brand, strategy and social execution. Addis on the ground, Dubai on the invoice.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -348,12 +351,12 @@ form{display:grid}
     <h3>Concrete &amp; Thread</h3>
     <p>Addis Ababa sits 2,355 metres above sea level. 2355 is our digital zine and cultural archive. Issue 01 reads the city as design hardware: concrete canon, binary looms, high-trust social systems, Fidel on sheet metal, eskista kinetics, street velocity.</p>
     <ul class="plates" id="plates"></ul>
-    <div class="btns"><a class="btn solid" href="2355/index.html">[ OPEN FULL READER ]</a><button class="btn" id="toReader">[ READ HERE ]</button></div>
+    <div class="btns"><a class="btn solid" href="/2355">[ OPEN FULL READER ]</a><button class="btn" id="toReader">[ READ HERE ]</button></div>
    </div>
   </div>
   <div class="reader" id="reader">
    <div class="r-bar mono"><span>2355 // ISSUE 01 // LIVE READER</span><span class="dim">[ WAX // GOLD ] TOGGLE INSIDE // TAP ANY PLATE TO INSPECT</span></div>
-   <iframe id="zine" name="tfo-reader" src="2355/index.html" title="2355 Issue 01: Concrete and Thread" loading="eager"></iframe>
+   <iframe id="zine" name="tfo-reader" src="/2355" title="2355 Issue 01: Concrete and Thread" loading="eager"></iframe>
   </div>
   <div class="next mono">
    <div><span class="dim">ISSUE 01</span><b>Concrete &amp; Thread</b><span class="dim">LIVE</span></div>
@@ -398,7 +401,7 @@ form{display:grid}
   <div><h5>STUDIO</h5><p>TWO FIVE ONE<br>[251] // 251&reg;<br>BRAND. STRATEGY. SOCIAL.</p></div>
   <div><h5>HUBS</h5><p>ADDIS ABABA [ADD] <span class="c-add"></span><br>DUBAI [DXB] <span class="c-dxb"></span></p></div>
   <div><h5>COORDINATES</h5><p>09&deg;00'N 38&deg;45'E<br>25&deg;12'N 55&deg;16'E<br>ALT-2,355M</p></div>
-  <div><h5>ROUTES</h5><p>TWOFIVEONE.STUDIO<br>TWOFIVEONE.STUDIO/2355<br>251STUDIO.COM</p></div>
+  <div><h5>ROUTES</h5><p>251STUDIO.COM<br>251STUDIO.COM/2355<br>HELLO@251STUDIO.COM</p></div>
  </div>
  <div class="f-big" aria-hidden="true">[TWO FIVE ONE]</div>
  <div class="f-bot mono"><span>&copy; 2026 TWO FIVE ONE // NO BERO. ZERO RED TAPE. PURE OUTPUT.</span><span style="display:flex;gap:18px;flex-wrap:wrap"><button class="sndt mono" style="color:#A6A298"></button><button id="replay2">[ LOCK &amp; REPLAY 251 GATE ]</button></span></div>
@@ -498,7 +501,7 @@ skin(PAL[store.get('tfo.skin')]?store.get('tfo.skin'):'A');
 const PL=[['01','The Pan-African Concrete Canon'],['02','The Loom as Binary Hardware'],['03','High-Trust Operating Systems'],['04','Fidel on Sheet Metal'],['05','Wax, Gold & Eskista Isolation'],['06','Urban Velocity & Material Remix']];
 $('#plates').innerHTML=PL.map(([n,t])=>`<li><button class="mono" data-p="${n}"><span>PLATE ${n}</span><span style="font:600 16px var(--disp);text-transform:none;letter-spacing:-.01em">${t}</span><span>-&gt;</span></button></li>`).join('');
 const zine=$('#zine');
-const goPlate=n=>{$('#reader').scrollIntoView({behavior:RM?'auto':'smooth'});const id=n?'plate-'+n:'cover';let el=null;try{const d=zine.contentDocument;el=d&&d.getElementById(id)}catch(e){}if(el)el.scrollIntoView({block:'start'});else zine.src='2355/index.html#'+id};
+const goPlate=n=>{$('#reader').scrollIntoView({behavior:RM?'auto':'smooth'});const id=n?'plate-'+n:'cover';let el=null;try{const d=zine.contentDocument;el=d&&d.getElementById(id)}catch(e){}if(el)el.scrollIntoView({block:'start'});else zine.src='/2355#'+id};
 $('#plates').addEventListener('click',e=>{const b=e.target.closest('button');if(b){zine.loading='eager';goPlate(b.dataset.p)}});
 $('#weave').onclick=e=>{const b=e.currentTarget,z=b.classList.toggle('zoom');b.setAttribute('aria-pressed',z);b.querySelector('span').textContent=z?'[ WEAVE 2X // TAP TO RESET ]':'[ INSPECT WEAVE 2X ]';clk()};
 $('#toReader').onclick=()=>goPlate(null);

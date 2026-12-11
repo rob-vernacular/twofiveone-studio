@@ -1,4 +1,4 @@
-# TWO FIVE ONE // twofiveone.studio
+# TWO FIVE ONE // 251studio.com
 
 Static site. No build step.
 
