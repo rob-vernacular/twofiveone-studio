@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TWO FIVE ONE // Global Standard. Addis Rooted.</title>
 <meta name="claude:search" content="The Two Five One studio website: an Addis Ababa and Dubai creative studio for brand, strategy and social execution. Visitors enter the country code 251 on a dial pad gate, then scroll a kinetic brutalist site with Ethiopian Tibeb weave patterns, the No Bero operating protocol, the 2355 zine with Issue 01 embedded, and an invitation-only access form.">
-<meta name="description" content="International brand, strategy and social execution. Addis rooted. Global standard. By invitation or referral only.">
+<meta name="description" content="International brand, strategy and social execution. Made in Addis. Built for anywhere. By invitation or referral only.">
 <link rel="canonical" href="https://251studio.com/">
 <meta property="og:url" content="https://251studio.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="TWO FIVE ONE // Global Standard. Addis Rooted.">
-<meta property="og:description" content="International brand, strategy and social execution. Addis rooted. Global standard.">
+<meta property="og:description" content="International brand, strategy and social execution. Made in Addis. Built for anywhere.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -287,7 +287,7 @@ form{display:grid}
    <use href="#b" filter="url(#grain)"/>
   </svg>
  </div>
- <div class="h-copy"><h1>Global Standard. Addis Rooted.</h1><p>International brand, strategy and social execution. Built in Addis. Delivered to a global standard.</p></div>
+ <div class="h-copy"><h1>Global Standard. Addis Rooted.</h1><p>International brand, strategy and social execution. <span id="sl">Made in Addis. Built for anywhere.</span></p></div>
  <div class="lyr" data-d="0.9" style="inset:0">
   <div class="stack" id="stack" role="button" tabindex="0" aria-label="Detonate the weave">
    <span class="blk" data-p="C">TWO</span><span class="blk" data-p="D" data-f="v">FIVE</span><span class="blk" data-p="B">ONE</span>
@@ -427,6 +427,8 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 try{snd=localStorage.getItem('tfo.sound')!=='0'}catch(e){}
 const sndUI=()=>$$('.sndt').forEach(b=>{b.textContent=snd?'[ SOUND: ON ]':'[ SOUND: OFF ]';b.setAttribute('aria-pressed',snd)});
 $$('.sndt').forEach(b=>b.onclick=()=>{snd=!snd;store.set('tfo.sound',snd?'1':'0');sndUI();clk()});sndUI();
+/* sub-line rotates on load (guidelines section 08) */
+{const SL=['Made in Addis. Built for anywhere.','Built at 2,355 metres.','Senior hands. No middle layers.','Local fluency. International craft.','Concrete outside. Thread inside.','Days, not quarters.','Woven tight. Shipped fast.','You know the code.'];$('#sl').textContent=SL[Math.random()*SL.length|0]}
 /* clocks */
 const fmt=tz=>new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
 const fA=fmt('Africa/Addis_Ababa'),fD=fmt('Asia/Dubai');
@@ -471,7 +473,7 @@ const par=()=>{if(RM)return;const y=scrollY;lyrs.forEach(l=>{const d=+l.dataset.
 hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;par()});
 
 /* ticker */
-const tk=$('#tk');const seg='GLOBAL STANDARD. ZERO RED TAPE. // BY INVITATION ONLY // ADDIS ROOTED. GLOBAL STANDARD. // NO PITCHES. NO MIDDLE LAYERS. // [2355] ISSUE 01 OUT NOW // ';
+const tk=$('#tk');const seg='GLOBAL STANDARD. ZERO RED TAPE. // BY INVITATION ONLY // MADE IN ADDIS. BUILT FOR ANYWHERE. // NO PITCHES. NO MIDDLE LAYERS. // DAYS, NOT QUARTERS. // [2355] ISSUE 01 OUT NOW // ';
 tk.textContent=seg.repeat(4);let tx=0,vel=0,lastY=scrollY;
 const loop=()=>{const y=scrollY;vel=vel*.9+Math.abs(y-lastY)*.12;lastY=y;tx-=(RM?0:1.1+Math.min(vel,14));const w=tk.scrollWidth/4;if(-tx>w)tx+=w;tk.style.transform=`translateX(${tx}px)`;par();requestAnimationFrame(loop)};requestAnimationFrame(loop);
 
