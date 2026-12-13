@@ -193,7 +193,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;border
 /* access */
 .acc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);border:1px solid var(--ink)}
 .acc-l{padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;border-right:1px solid var(--ink)}
-.seal{display:inline-block;border:2px solid var(--ink);padding:12px 16px;font:800 clamp(18px,2vw,24px)/1.1 var(--disp);letter-spacing:-.02em;align-self:start}
+.roster{margin:0;font:800 clamp(24px,2.8vw,34px)/1.05 var(--disp);letter-spacing:-.03em;max-width:16ch}.seal{display:inline-block;border:2px solid var(--ink);padding:12px 16px;font:800 clamp(18px,2vw,24px)/1.1 var(--disp);letter-spacing:-.02em;align-self:start}
 .acc-l p{margin:0;max-width:46ch}
 form{display:grid}
 .fld{display:grid;gap:6px;padding:16px 20px;border-bottom:1px solid var(--ink)}
@@ -262,7 +262,7 @@ form{display:grid}
 <header class="hdr">
  <div><a class="mark" href="#top" aria-label="Two Five One, top">[TWO FIVE ONE]</a></div>
  <div class="clk mono"><span>ADD <b class="c-add">--:--:--</b></span><span>// DXB <b class="c-dxb">--:--:--</b></span></div>
- <nav class="nav mono" aria-label="Sections"><a href="#studio">STUDIO</a><a href="#no-bero">NO BERO</a><a href="#archive">2355</a><a href="#access">[ ACCESS ]</a></nav>
+ <nav class="nav mono" aria-label="Sections"><a href="#studio">STUDIO</a><a href="#no-bero">NO BERO</a><a href="#archive">2355</a><a href="#access">[ INTRODUCTION ]</a></nav>
  <button class="replay mono" id="replay">[ REPLAY GATE ]</button>
 </header>
 
@@ -373,6 +373,8 @@ form{display:grid}
   <div class="acc">
    <div class="acc-l">
     <span class="seal">BY INVITATION OR<br>REFERRAL ONLY</span>
+    <div><h3 class="roster">We hold ten retained partners. Never more.</h3>
+    <p class="mono dim" style="margin:10px 0 0">WHEN A SEAT OPENS, IT GOES TO AN INTRODUCTION FIRST.</p></div>
     <p>We run as a private creative and strategy department for a capped roster of founders, regional leaders and institutions. Not for everyone. If someone sent you, tell us who, and what has to move. Everything after that happens one to one.</p>
     <p class="mono dim">HOLDING A PRIVATE CODE? ENTER IT AT THE GATE.<br><br>GROUND STUDIO: BOLE, ADDIS ABABA [ADD]<br>SECOND BASE: DUBAI [DXB]</p>
    </div>
@@ -382,10 +384,10 @@ form{display:grid}
      <div class="fld"><label class="mono" for="f2">02 // Organisation *</label><input id="f2" name="org" autocomplete="organization" placeholder="Company, institution or group"></div>
      <div class="fld"><label class="mono" for="f3">03 // Operating hub *</label><select id="f3" name="hub"><option>Addis Ababa [ADD]</option><option>Dubai [DXB]</option><option>International / diaspora</option></select></div>
      <div class="fld"><label class="mono" for="f4">04 // Mandate *</label><textarea id="f4" name="brief" placeholder="The outcome, the timeline, the bottleneck."></textarea></div>
-     <button class="send" type="submit"><span>[ PREPARE ACCESS REQUEST ]</span><span>-&gt;</span></button>
+     <button class="send" type="submit"><span>[ REQUEST AN INTRODUCTION ]</span><span>-&gt;</span></button>
     </form>
     <div class="out" id="out" aria-live="polite">
-     <span class="mono">REQUEST READY // SEND IT TO HELLO@251STUDIO.COM FOR PARTNER REVIEW</span>
+     <span class="mono">INTRODUCTION READY // SEND IT TO HELLO@251STUDIO.COM</span>
      <pre id="req"></pre>
      <div class="btns"><a class="btn solid" id="mail" href="mailto:hello@251studio.com">[ OPEN IN MAIL ]</a><button class="btn" id="copy">[ COPY REQUEST ]</button><button class="btn" id="reset" type="button">[ NEW REQUEST ]</button></div>
      <p class="mono" style="margin:12px 0 0">HELLO@251STUDIO.COM</p>
@@ -513,8 +515,8 @@ const form=$('#form'),out=$('#out');
 form.addEventListener('submit',e=>{e.preventDefault();let ok=true;
  $$('.fld').forEach(f=>{const el=f.querySelector('input,select,textarea');const bad=!el.value.trim();f.classList.toggle('bad',bad);if(bad&&ok){ok=false;el.focus()}});
  if(!ok)return;const v=n=>form.elements[n].value.trim();
- $('#req').textContent=`TWO FIVE ONE // ACCESS REQUEST\nREFERRED BY: ${v('ref')}\nORGANISATION: ${v('org')}\nHUB: ${v('hub')}\nMANDATE:\n${v('brief')}`;
- $('#mail').href='mailto:hello@251studio.com?subject='+encodeURIComponent('Access request // '+v('org'))+'&body='+encodeURIComponent($('#req').textContent);clk();
+ $('#req').textContent=`TWO FIVE ONE // INTRODUCTION REQUEST\nREFERRED BY: ${v('ref')}\nORGANISATION: ${v('org')}\nHUB: ${v('hub')}\nMANDATE:\n${v('brief')}`;
+ $('#mail').href='mailto:hello@251studio.com?subject='+encodeURIComponent('Introduction request // '+v('org'))+'&body='+encodeURIComponent($('#req').textContent);clk();
  out.classList.add('on');out.scrollIntoView({block:'nearest'})});
 $('#reset').onclick=()=>{form.reset();out.classList.remove('on');$('#f1').focus()};
 $('#copy').onclick=async e=>{try{await navigator.clipboard.writeText($('#req').textContent);e.target.textContent='[ COPIED ]'}catch(err){e.target.textContent='[ SELECT AND COPY ABOVE ]'}};
