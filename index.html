@@ -526,6 +526,5 @@ $('#reset').onclick=()=>{form.reset();out.classList.remove('on');$('#f1').focus(
 $('#copy').onclick=async e=>{try{await navigator.clipboard.writeText($('#req').textContent);e.target.textContent='[ COPIED ]'}catch(err){e.target.textContent='[ SELECT AND COPY ABOVE ]'}};
 }
 </script>
-<script>{const p=document.getElementById('ph');const set=()=>{const d=location.hash==='#dome';p.querySelector('img').src=d?'/img/hero-dome-24.jpg':'/img/hero-skyline-01.jpg';p.querySelector('img').alt=d?'Round domed hall at a night junction, from above':'Addis Ababa skyline at night';p.querySelector('figcaption').textContent=d?'Gift Habeshaw // Unsplash':'Abenezer Shewaga // Unsplash'};set();addEventListener('hashchange',set)}</script>
 </body>
 </html>
