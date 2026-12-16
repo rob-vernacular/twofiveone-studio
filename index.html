@@ -462,7 +462,9 @@ addEventListener('keydown',e=>{if(gate.classList.contains('gone'))return;
  if(/^[0-9]$/.test(e.key)){press(e.key);const b=$(`[data-k="${e.key}"]`);b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),110)}
  else if(e.key==='Backspace')press('D');else if(e.key==='Escape')press('C')});
 const openGate=()=>{gate.className='';code='';draw();msg.textContent='TAP THE PAD // OR USE YOUR KEYBOARD';document.body.style.overflow='hidden';scrollTo(0,0);$('#pad button').focus()};
-if(store.get('tfo.unlocked')==='1')gate.className='gone';else{document.body.style.overflow='hidden'}
+/* arriving from a private introduction (/intro): skip the gate this visit, carry the name into the form */
+const QS=new URLSearchParams(location.search),INTRO=QS.get('ref')||QS.get('via');
+if(store.get('tfo.unlocked')==='1'||INTRO)gate.className='gone';else{document.body.style.overflow='hidden'}
 $('#replay').onclick=openGate;$('#replay2').onclick=openGate;
 
 /* hero detonate + periodic inversion + parallax */
@@ -516,6 +518,7 @@ $('#toReader').onclick=()=>goPlate(null);
 
 /* access form */
 const form=$('#form'),out=$('#out');
+{const r=(QS.get('ref')||'').replace(/[<>]/g,'').trim().slice(0,40);if(r)$('#f1').value=r;if(INTRO&&location.hash==='#access')setTimeout(()=>$('#access').scrollIntoView(),60)}
 form.addEventListener('submit',e=>{e.preventDefault();let ok=true;
  $$('.fld').forEach(f=>{const el=f.querySelector('input,select,textarea');const bad=!el.value.trim();f.classList.toggle('bad',bad);if(bad&&ok){ok=false;el.focus()}});
  if(!ok)return;const v=n=>form.elements[n].value.trim();
