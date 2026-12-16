@@ -173,8 +173,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;border
 .mach{background:var(--plaster);border-bottom:1px solid var(--ink)}
 .lane{border:1px solid var(--ink);margin-top:16px}
 .lane-h{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--ink)}
-.lane-h b{padding:0 5px;font-weight:700}
-.lane.old{background:var(--concrete)}.lane.old .lane-h b{background:var(--ink);color:var(--concrete)}
+.lane-h b{padding:1px 7px;font-weight:700;margin-right:6px}
+.lane.old{background:var(--concrete);color:var(--basalt);border-style:dashed;margin-top:28px}.lane.old svg{opacity:.8}.lane.old .lane-h b{background:var(--verm)!important;color:var(--plaster)!important}.lane.old .lane-s b{color:var(--basalt)}.lane.old .lane-h b{background:var(--ink);color:var(--concrete)}
 .lane.new{background:var(--ink);color:var(--plaster)}.lane.new .lane-h b{background:var(--acid);color:var(--ink)}
 .lane.new .lane-h,.lane.new .lane-s,.lane.new .lane-s span{border-color:#3a3936}
 .lane svg{display:block;width:100%;height:auto}
@@ -335,16 +335,16 @@ form{display:grid}
 <!-- THE MACHINE: why, how, what. The old model sells hours and days; 251 maximises output. 251's own commercial terms stay private. -->
 <section class="band mach" id="machine" aria-labelledby="m-h">
  <div class="wrap">
-  <div class="sec-h"><div><span class="mono dim">THE MACHINE // WHY, HOW, WHAT</span><h2 id="m-h">Same brief. Two machines.</h2></div><span class="mono dim">ONE IS PAID TO TAKE LONGER. ONE IS BUILT TO SHIP.</span></div>
-  <div class="lane old">
-   <div class="lane-h mono"><span><b>[A]</b> THE OLD MODEL</span><span>SELLS HOURS AND DAYS. SO SLOW PAYS.</span></div>
-   <svg id="mOld" role="img" aria-label="The old model: a brief waits on an account manager, loops through status calls and revision rounds, queues for a sign-off chain, and ships late, while the hours pile up."></svg>
-   <div class="lane-s mono" data-l="o"><span>SHIPPED <b data-s="ship">000</b></span><span>HOURS LOGGED <b data-s="hrs">000</b></span><span>LOOPS <b data-s="loop">000</b></span><span>IN QUEUE <b data-s="q">000</b></span></div>
-  </div>
+  <div class="sec-h"><div><span class="mono dim">THE MACHINE // WHY, HOW, WHAT</span><h2 id="m-h">Same brief. Two machines.</h2></div><span class="mono dim">OURS IS BUILT TO SHIP. THEIRS IS PAID TO TAKE LONGER.</span></div>
   <div class="lane new">
-   <div class="lane-h mono"><span><b>[B]</b> TWO FIVE ONE</span><span>BUILT ON OUTPUT. SO SPEED AND QUALITY PAY.</span></div>
-   <svg id="mNew" role="img" aria-label="Two Five One: a brief is read once by thirty years of experience, routed through a global network of senior specialists, stamped into finished work and shipped. No loops, no handoffs, no hours on the clock."></svg>
+   <div class="lane-h mono"><span><b>US</b> TWO FIVE ONE</span><span>BUILT ON OUTPUT. SO SPEED AND QUALITY PAY.</span></div>
+   <svg id="mNew" role="img" aria-label="Us, Two Five One: a brief is read once by thirty years of experience, routed through a global network of senior specialists, stamped into finished work and shipped. No loops, no handoffs, no hours on the clock."></svg>
    <div class="lane-s mono" data-l="n"><span>SHIPPED <b data-s="ship">000</b></span><span>HOURS LOGGED <b data-s="hrs">000</b></span><span>LOOPS <b data-s="loop">000</b></span><span>IN QUEUE <b data-s="q">000</b></span></div>
+  </div>
+  <div class="lane old">
+   <div class="lane-h mono"><span><b>THEM</b> THE TRADITIONAL AGENCY // NOT US</span><span>SELLS HOURS AND DAYS. SO SLOW PAYS.</span></div>
+   <svg id="mOld" role="img" aria-label="Not us. The traditional agency: a brief waits on an account manager, loops through status calls and revision rounds, queues for a sign-off chain, and ships late, while the hours pile up."></svg>
+   <div class="lane-s mono" data-l="o"><span>SHIPPED <b data-s="ship">000</b></span><span>HOURS LOGGED <b data-s="hrs">000</b></span><span>LOOPS <b data-s="loop">000</b></span><span>IN QUEUE <b data-s="q">000</b></span></div>
   </div>
   <div class="m-ctl"><button class="btn solid" id="mRun">[ RUN A BRIEF THROUGH BOTH ]</button><button class="btn" id="mPause" aria-pressed="false">[ PAUSE MACHINE ]</button></div>
   <div class="mkey">
@@ -582,6 +582,8 @@ const build=()=>{
  G.oClk=txt(O,w-12,16,'',{fill:ink,'text-anchor':'end','font-weight':700});
  el(O,'line',{x1:sx-3,y1:ty+9,x2:w-10,y2:ty+9,stroke:ink,'stroke-width':2});
  txt(O,w-12,lo,'SHIPPED',{fill:ink,'text-anchor':'end'});
+ const sp=sm?{x:w*.03,y:46,f:22}:{x:w*.05,y:78,f:44};
+ el(O,'text',{x:sp.x,y:sp.y,fill:'none',stroke:'#E63B19','stroke-width':sm?1.2:1.6,transform:`rotate(-7 ${sp.x} ${sp.y})`,style:`font:900 ${sp.f}px var(--disp);letter-spacing:.04em;word-spacing:.25em`}).textContent="NOT US";
  G.oSt=el(O,'g',{});G.oTk=el(O,'g',{});
  /* [B] two five one */
  const N=svN,n=G.n;
