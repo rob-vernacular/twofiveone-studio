@@ -1,709 +1,131 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TWO FIVE ONE // Global Standard. Addis Rooted.</title>
-<meta name="claude:search" content="The Two Five One studio website: an Addis Ababa and Dubai creative studio for brand, strategy and social execution. Visitors enter the country code 251 on a dial pad gate, then scroll a kinetic brutalist site with Ethiopian Tibeb weave patterns, the No Bero operating protocol, the 2355 zine with Issue 01 embedded, and an invitation-only access form.">
-<meta name="description" content="International brand, strategy and social execution. Made in Addis. Built for anywhere. By invitation or referral only.">
-<link rel="canonical" href="https://251studio.com/">
-<meta property="og:url" content="https://251studio.com/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="TWO FIVE ONE // Global Standard. Addis Rooted.">
-<meta property="og:description" content="International brand, strategy and social execution. Made in Addis. Built for anywhere.">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio 2355 // Brand, digital, social, leadership // Addis Ababa</title>
+<meta name="description" content="Studio 2355. Brand, digital, social and leadership. Built at 2,355 metres, Addis Ababa.">
+<link rel="canonical" href="https://studio2355.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-/* VOICE: deadpan, architectural, Addis fluent. Short operational truths, zero agency filler.
-   IDEA: a customs terminal that detonates into a Tibeb weave. Austere shell, electric core.
-   PICTURE: kinetic [TWO]/[FIVE]/[ONE] stack over a monochrome concrete cutout and weave plates, three parallax planes.
-   COLOUR and TYPE: Raw Plaster, Obsidian Ink, Concrete, Basalt + five Tibeb colourways. Inter Tight display, JetBrains Mono metadata.
-   LAYOUT: gate overlay, utility header, hero, ticker, Studio, hover band, No Bero, 2355 reader, Access, footer. */
-:root{color-scheme:light;--ink:#141413;--plaster:#F4F2ED;--concrete:#D8D3C8;--basalt:#6E6B63;--acid:#D4FF00;--verm:#E63B19;--gold:#FFC000;--cobalt:#0044FF;--coral:#FF3366;--cyan:#00CCFF;--plum:#4A154B;
---disp:'Inter Tight','Neue Haas Grotesk Display','Helvetica Neue',Arial,sans-serif;--mono:'JetBrains Mono','IBM Plex Mono',ui-monospace,monospace;--snap:180ms linear}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:64px;scroll-behavior:smooth}
-body{margin:0;background:var(--plaster);color:var(--ink);font:400 16px/1.5 var(--disp);letter-spacing:-.01em;overflow-x:clip}
-a{color:inherit}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;border-radius:0}
-:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
-.mono{font-family:var(--mono);font-size:11px;letter-spacing:.02em;text-transform:uppercase}
-.band{padding:clamp(28px,4vw,64px) max(4vw,16px)}
-.wrap{max-width:1320px;margin:0 auto}
-.br{font-weight:800}
+<meta name="theme-color" content="#121212">
+<meta property="og:type" content="website"><meta property="og:url" content="https://studio2355.com/"><meta property="og:title" content="Studio 2355"><meta property="og:description" content="Global standard. Addis rooted. Brand, digital, social and leadership, built at 2,355 metres."><meta property="og:image" content="https://studio2355.com/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head><body>
+<a class="sr" href="#climb">Skip to content</a>
+<header class="hdr"><a class="wm" href="#top">Studio 2355</a><nav class="hr mono" aria-label="Main"><a href="#objects">Objects</a><a href="#thin-air">Thin Air</a><a href="#intro" data-open="intro">[ Introduction ]</a></nav></header>
+<div class="datum" aria-hidden="true"></div>
 
-/* ---------- GATE ---------- */
-#gate{position:fixed;inset:0;z-index:100;background:var(--plaster);display:grid;grid-template-rows:auto 1fr auto;
- background-image:linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink));background-size:1px 100%,100% 1px;background-position:50% 0,0 50%;background-repeat:no-repeat}
-#gate.gone{display:none}
-.g-top,.g-bot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--ink);background:var(--plaster);position:relative;z-index:2}
-.g-bot{border-bottom:0;border-top:1px solid var(--ink);color:var(--basalt)}
-.g-top b{font-weight:900;letter-spacing:-.03em;font-size:15px}
-.cross{position:absolute;width:15px;height:15px;z-index:3}
-.cross:before,.cross:after{content:"";position:absolute;background:var(--ink)}
-.cross:before{left:7px;top:0;width:1px;height:15px}.cross:after{top:7px;left:0;height:1px;width:15px}
-.c1{left:10px;top:58px}.c2{right:10px;top:58px}.c3{left:10px;bottom:58px}.c4{right:10px;bottom:58px}
-.term{place-self:center;width:min(380px,92vw);background:var(--plaster);border:1px solid var(--ink);position:relative;z-index:2}
-.t-head{display:flex;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--ink)}
-.prompt{background:var(--ink);color:var(--acid);padding:14px 12px;font:700 13px var(--mono);letter-spacing:.06em;text-align:center}
-.slots{display:flex;justify-content:center;gap:6px;padding:26px 0 8px;font:800 clamp(40px,9vw,56px)/1 var(--disp);letter-spacing:-.03em}
-.slot{display:inline-flex;transition:transform var(--snap)}
-.slot i{font-style:normal;display:inline-block;width:.7em;text-align:center}
-.slots.err{color:var(--verm)}
-.t-msg{text-align:center;color:var(--basalt);padding-bottom:16px;min-height:31px}
-.pad{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
-.pad button{height:64px;font:600 22px var(--disp);border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);transition:background 120ms linear,color 120ms linear}
-.pad button:nth-child(3n){border-right:0}
-.pad button:nth-last-child(-n+3){border-bottom:0}
-.pad button:hover{background:var(--concrete)}
-.pad button:active,.pad button.hit{background:var(--ink);color:var(--plaster)}
-.pad .fn{font:500 11px var(--mono);letter-spacing:.06em}
-#gate.open .slots .slot:first-child{transform:translateX(-40vw)}
-#gate.open .slots .slot:last-child{transform:translateX(40vw)}
-#gate.rip{animation:rip 260ms linear forwards}
-@keyframes rip{to{clip-path:inset(0 50% 0 50%)}}
-#gate.strobe .term,#gate.strobe .g-top,#gate.strobe .g-bot{visibility:hidden}
+<nav class="rail" id="rail" aria-label="Altimeter">
+ <div class="bg"></div>
+ <div class="scale"><div class="tape" id="tape"></div></div>
+ <button type="button" class="read" id="read" aria-expanded="false" aria-controls="stations"><span class="mono">Alt</span><b id="readN">2355</b><span class="mono">Metres</span></button>
+ <div class="list" id="stations"></div>
+ <div class="foot mono dim">Scroll to climb</div>
+</nav>
 
-/* ---------- HEADER ---------- */
-.hdr{position:sticky;top:0;z-index:50;display:grid;grid-template-columns:auto 1fr auto auto;align-items:stretch;background:var(--plaster);border-bottom:1px solid var(--ink);min-height:52px}
-.hdr>*{display:flex;align-items:center;padding:0 16px;border-right:1px solid var(--ink)}
-.hdr>*:last-child{border-right:0}
-.mark{font:900 16px var(--disp);letter-spacing:-.03em;text-decoration:none;position:relative;padding:4px 6px;transition:color var(--snap)}
-.mark:hover,.mark:focus-visible{background:var(--tbD);background-size:24px;color:var(--ink)}
-.clk{color:var(--basalt);gap:14px;flex-wrap:wrap}
-.nav{gap:4px;flex-wrap:wrap}
-.nav a{text-decoration:none;padding:16px 8px}
-.nav a:hover{background:var(--ink);color:var(--acid)}
-.replay{background:var(--ink);color:var(--plaster)}
-.replay:hover{background:var(--acid);color:var(--ink)}
-
-/* ---------- HERO ---------- */
-.hero{position:relative;background:var(--ink);color:var(--plaster);min-height:clamp(560px,86vh,900px);overflow:hidden;border-bottom:1px solid var(--ink)}
-.lyr{position:absolute;inset:-40px;will-change:transform}
-.weave{position:absolute;background-size:96px;image-rendering:pixelated}
-.w1{left:0;top:0;width:28%;height:48%;background-image:var(--tbB)}
-.w2{right:0;top:0;width:26%;height:44%;background-image:var(--tbD)}
-.w3{left:0;bottom:0;width:22%;height:46%;background-image:var(--tbD)}
-.w4{right:0;bottom:0;width:24%;height:50%;background-image:var(--tbB)}
-.w5{left:10%;top:20%;width:14%;height:40%;background-image:var(--tbC);opacity:.85}
-.bldg{position:absolute;left:50%;top:52%;width:min(820px,96vw);transform:translate(-50%,-50%)}
-.hph{margin:0;aspect-ratio:3/2;border:1px solid var(--plaster);background:#141413}
-.hph img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1)}
-.hph figcaption{position:absolute;left:0;bottom:0;background:var(--ink);padding:5px 7px;font:11px/1 var(--mono,monospace);color:var(--concrete);letter-spacing:.02em}
-@media(min-width:700px){.hph figcaption{bottom:46px}}
-.stack{position:absolute;left:50%;top:50%;transform:translate(-50%,-54%);display:grid;justify-items:center;gap:clamp(6px,1.2vw,14px);cursor:pointer;user-select:none}
-.blk{display:block;padding:0 .08em;font:900 clamp(80px,13vw,170px)/.92 var(--disp);letter-spacing:-.04em;color:var(--ink);background-size:48px;
- -webkit-text-stroke:.035em var(--plaster);paint-order:stroke fill;border-left:.09em solid var(--ink);border-right:.09em solid var(--ink);box-shadow:0 0 0 .05em var(--ink)}
-.blk.inv{filter:invert(1)}
-.cap{position:absolute;left:50%;bottom:72px;transform:translateX(-50%);background:var(--ink);border:1px solid var(--plaster);padding:10px 14px;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
-.kin{position:absolute;right:16px;top:16px;background:var(--acid);color:var(--ink);padding:10px 12px;border:1px solid var(--ink);z-index:3;font-weight:700}.kin.off{background:var(--ink);color:var(--plaster);border-color:var(--plaster)}
-.h-copy{position:absolute;left:max(4vw,16px);top:24px;max-width:320px;background:var(--ink);border:1px solid var(--plaster);padding:14px 16px;z-index:2}
-.h-copy h1{margin:0 0 6px;font:800 clamp(22px,2.6vw,32px)/1.02 var(--disp);letter-spacing:-.03em}
-.h-copy p{margin:0;color:var(--concrete);font-size:14px}
-
-/* ---------- TICKER ---------- */
-.tick{background:var(--acid);color:var(--ink);overflow:hidden;border-bottom:1px solid var(--ink);white-space:nowrap}
-.tick div{display:inline-block;font:800 clamp(18px,2.4vw,28px)/1 var(--disp);letter-spacing:-.02em;padding:12px 0;will-change:transform}
-
-/* ---------- SECTIONS ---------- */
-.sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
-.sec-h h2{margin:6px 0 0;font:900 clamp(38px,6.4vw,84px)/.95 var(--disp);letter-spacing:-.04em;text-transform:uppercase}
-.dark{background:var(--ink);color:var(--plaster)}
-.dark .mono.dim{color:#A6A298}
-.dim{color:var(--basalt)}
-.lede{font:600 clamp(20px,2.2vw,28px)/1.2 var(--disp);letter-spacing:-.02em;max-width:880px;margin:0 0 36px}
-
-/* index rows */
-.rows{border-top:1px solid #3a3936}
-.row{border-bottom:1px solid #3a3936;background-color:var(--ink);transition:background-color var(--snap)}
-.row:hover,.row.on{background-image:var(--rk);background-size:48px;background-color:var(--rl)}
-.row>button{width:100%;display:grid;grid-template-columns:64px 1fr 56px;align-items:center;gap:16px;padding:22px 16px;text-align:left}
-.row .n{border:1px solid #6E6B63;padding:4px 0;text-align:center;background:var(--ink)}
-.row .t{justify-self:start;font:800 clamp(22px,3.2vw,40px)/1.02 var(--disp);letter-spacing:-.03em;text-transform:uppercase;padding:4px 0;transition:padding var(--snap),background-color var(--snap)}
-.row .x{border:1px solid var(--plaster);padding:6px 0;text-align:center;background:var(--ink)}
-.row:hover .t,.row.on .t{background:var(--ink);padding:6px 14px}
-.row.on .t{color:var(--acid)}
-.row.on .x{background:var(--acid);color:var(--ink);border-color:var(--ink)}
-.det{display:none;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:0 16px 24px}
-.row.on .det{display:grid}
-.dbox{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;background:var(--ink);border:2px solid var(--plaster);padding:20px 24px}
-.dbox p{margin:0;color:var(--plaster);max-width:56ch;font-size:15px}
-.dbox ul{margin:0;padding:0;list-style:none;color:var(--acid);display:grid;gap:8px;align-content:start}
-.hubs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid #3a3936;margin-top:48px}
-.hub{padding:24px;border-right:1px solid #3a3936}
-.hub:last-child{border-right:0}
-.hub h3{margin:10px 0 8px;font:800 clamp(24px,3vw,36px)/1 var(--disp);letter-spacing:-.03em}
-.hub p{margin:0;color:var(--concrete);max-width:48ch}
-.who{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
-.who span{border:1px solid #6E6B63;padding:6px 10px;color:#A6A298}
-
-/* reveal band */
-.reveal{display:block;width:100%;padding:clamp(36px,6vw,80px) 16px;text-align:center;border-bottom:1px solid var(--ink);
- background:var(--plaster);background-image:linear-gradient(90deg,transparent calc(50% - .5px),var(--ink) calc(50% - .5px),var(--ink) calc(50% + .5px),transparent calc(50% + .5px));transition:background var(--snap)}
-.reveal span{display:inline-block;font:900 clamp(40px,9vw,128px)/1 var(--disp);letter-spacing:-.04em;background:var(--plaster);padding:.06em .12em;border:1px solid var(--ink);transition:all var(--snap)}
-.reveal:hover,.reveal:focus-visible,.reveal.on{background:var(--tbD);background-size:48px}
-.reveal:hover span,.reveal:focus-visible span,.reveal.on span{background:var(--coral);border-color:var(--coral)}
-.reveal small{display:block;margin-top:14px}
-
-/* no bero */
-.switch{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px max(4vw,16px);background:var(--concrete);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
-.switch button{display:flex;gap:8px;align-items:center;border:1px solid var(--ink);padding:9px 12px;background:var(--plaster);min-height:40px}
-.switch button i{width:12px;height:12px;border:1px solid var(--ink)}
-.switch button[aria-pressed=true]{background:var(--ink);color:var(--plaster)}
-.banner{padding:clamp(34px,5vw,64px) 16px;display:grid;place-items:center;background-size:48px;border-bottom:1px solid var(--ink)}
-.banner b{background:var(--ink);color:var(--plaster);font:900 clamp(26px,4.4vw,56px)/1 var(--disp);letter-spacing:-.03em;padding:14px 20px;text-align:center;border:2px solid var(--plaster)}
-.ten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid var(--ink)}
-.ten article{padding:clamp(24px,3vw,40px) max(4vw,16px);border-right:1px solid var(--ink);border-bottom:1px solid var(--ink)}
-.ten article:nth-child(2n){border-right:0}
-.ten article:nth-last-child(-n+2){border-bottom:0}
-.tag{display:inline-block;border:1px solid var(--ink);background:var(--concrete);padding:3px 8px}
-.ten h3{margin:14px 0 8px;font:800 clamp(22px,2.6vw,32px)/1.02 var(--disp);letter-spacing:-.03em;text-transform:uppercase}
-.ten p{margin:0;max-width:54ch}
-.flow{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:0;border:1px solid var(--ink);margin-top:32px}
-.flow>div{padding:22px;border-right:1px solid var(--ink)}
-.flow>div:last-child{border-right:0}
-.flow .arw{display:grid;place-items:center;padding:0;font:700 18px var(--mono);background:var(--ink);color:var(--acid)}
-.flow h4{margin:8px 0 6px;font:800 22px/1.05 var(--disp);letter-spacing:-.02em}
-.flow p{margin:0;font-size:15px}
-
-
-/* machine: same brief, two machines */
-.mach{background:var(--plaster);border-bottom:1px solid var(--ink)}
-.lane{border:1px solid var(--ink);margin-top:16px}
-.lane-h{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--ink)}
-.lane-h b{padding:1px 7px;font-weight:700;margin-right:6px}
-.lane.old{background:var(--concrete);color:var(--basalt);border-style:dashed;margin-top:28px}.lane.old svg{opacity:.8}.lane.old .lane-h b{background:var(--verm)!important;color:var(--plaster)!important}.lane.old .lane-s b{color:var(--basalt)}.lane.old .lane-h b{background:var(--ink);color:var(--concrete)}
-.lane.new{background:var(--ink);color:var(--plaster)}.lane.new .lane-h b{background:var(--acid);color:var(--ink)}
-.lane.new .lane-h,.lane.new .lane-s,.lane.new .lane-s span{border-color:#3a3936}
-.lane svg{display:block;width:100%;height:auto}
-.lane-s{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
-.lane-s span{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 14px;border-right:1px solid var(--ink)}
-.lane-s span:last-child{border-right:0}
-.lane-s b{font:800 clamp(18px,2vw,26px)/1 var(--disp);letter-spacing:-.02em}
-.lane.new .lane-s b[data-s=ship]{color:var(--acid)}
-.m-t{font-family:var(--mono);letter-spacing:.02em;text-transform:uppercase}
-.m-n,.m-f,.m-r{transition:stroke 320ms linear}.m-d,.m-g{transition:fill 320ms linear}
-.m-n.on{stroke:var(--acid)}.m-f.on{stroke:var(--acid)}.m-d.on{fill:var(--acid)}.m-r.on{stroke:var(--verm)}.m-g.on{fill:var(--verm)}
-.ram{transition:transform 80ms linear}.ram.on{transform:translateY(var(--rd))}
-.m-ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.mach .btn.solid{border-color:var(--ink)}
-.mach .btn:hover{background:var(--ink);color:var(--acid);border-color:var(--ink)}
-.mkey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--ink);margin-top:16px}
-.mkey>div{padding:22px;border-right:1px solid var(--ink)}
-.mkey>div:last-child{border-right:0}
-.mkey h4{margin:8px 0 6px;font:800 22px/1.05 var(--disp);letter-spacing:-.02em}
-.mkey p{margin:0;font-size:15px}
-/* 2355 */
-.z-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border:1px solid #3a3936}
-.z-cover{position:relative;min-height:380px;display:grid;grid-template-columns:1fr 1fr;border-right:1px solid #3a3936}
-.z-cover .ph{background:#2b2a27}
-.z-cover .tb{background-image:var(--tbA);background-size:48px;position:relative;transition:background-size var(--snap)}.z-cover .tb.zoom{background-size:96px}.z-cover .tb span{position:absolute;right:12px;bottom:12px;background:var(--ink);color:var(--plaster);border:1px solid var(--plaster);padding:6px 8px}
-.z-cover svg{width:100%;height:100%;display:block}
-.z-stamp{position:absolute;left:16px;bottom:16px;background:var(--plaster);color:var(--ink);padding:8px 10px;border:1px solid var(--ink)}
-.z-info{padding:28px;display:flex;flex-direction:column;gap:18px}
-.z-info h3{margin:0;font:900 clamp(30px,4vw,52px)/.95 var(--disp);letter-spacing:-.04em}
-.z-info p{margin:0;color:var(--concrete);max-width:52ch}
-.plates{list-style:none;margin:0;padding:0;border-top:1px solid #3a3936}
-.plates li{border-bottom:1px solid #3a3936}
-.plates button{width:100%;display:grid;grid-template-columns:86px 1fr auto;gap:12px;padding:11px 0;text-align:left;align-items:center}
-.plates button:hover{color:var(--acid)}
-.btns{display:flex;flex-wrap:wrap;gap:8px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid currentColor;text-decoration:none;font:700 11px var(--mono);letter-spacing:.04em;text-transform:uppercase}
-.btn.solid{background:var(--acid);color:var(--ink);border-color:var(--acid)}
-.btn:hover{background:var(--plaster);color:var(--ink);border-color:var(--plaster)}
-.reader{margin-top:24px;border:1px solid #3a3936;background:var(--plaster)}
-.r-bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 14px;background:var(--ink);border-bottom:1px solid #3a3936}
-.reader iframe{display:block;width:100%;height:min(86vh,980px);border:0;background:var(--plaster)}
-.next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:24px;border:1px solid #3a3936}
-.next div{padding:18px;border-right:1px solid #3a3936}
-.next div:last-child{border-right:0}
-.next b{display:block;font:800 20px/1.1 var(--disp);margin-top:6px;letter-spacing:-.02em}
-
-/* access */
-.acc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);border:1px solid var(--ink)}
-.acc-l{padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;border-right:1px solid var(--ink)}
-.roster{margin:0;font:800 clamp(24px,2.8vw,34px)/1.05 var(--disp);letter-spacing:-.03em;max-width:16ch}.seal{display:inline-block;border:2px solid var(--ink);padding:12px 16px;font:800 clamp(18px,2vw,24px)/1.1 var(--disp);letter-spacing:-.02em;align-self:start}
-.acc-l p{margin:0;max-width:46ch}
-form{display:grid}
-.fld{display:grid;gap:6px;padding:16px 20px;border-bottom:1px solid var(--ink)}
-.fld input,.fld select,.fld textarea{font:500 17px var(--disp);color:var(--ink);background:transparent;border:0;border-bottom:1px solid transparent;padding:6px 0;border-radius:0;width:100%}
-.fld textarea{min-height:110px;resize:vertical}
-.fld input:focus,.fld select:focus,.fld textarea:focus{outline:0;border-bottom-color:var(--cobalt)}
-.fld.bad label{color:var(--verm)}
-.send{display:flex;justify-content:space-between;align-items:center;min-height:60px;padding:0 20px;background:var(--ink);color:var(--plaster);font:700 12px var(--mono);letter-spacing:.06em;text-align:left}
-.send:hover{background:var(--acid);color:var(--ink)}
-.out{display:none;padding:20px;background:var(--concrete);border-top:1px solid var(--ink)}
-.out.on{display:block}
-.out pre{white-space:pre-wrap;font:12px/1.6 var(--mono);margin:12px 0;background:var(--plaster);border:1px solid var(--ink);padding:12px}
-.out .btn:hover{background:var(--ink);color:var(--plaster)}
-
-/* footer */
-.foot{background:var(--ink);color:var(--plaster);border-top:1px solid #3a3936}
-.f-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding:36px max(4vw,16px)}
-.f-grid h5{margin:0 0 10px;color:#A6A298;font-weight:500}
-.f-grid p{margin:0;font-size:14px;line-height:1.7}
-.f-big{padding:0 max(4vw,16px) 12px;font:900 clamp(40px,10.4vw,160px)/.82 var(--disp);letter-spacing:-.05em;overflow:hidden;white-space:nowrap}
-.f-bot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px max(4vw,16px);border-top:1px solid #3a3936;color:#A6A298}
-.f-bot button{color:var(--acid)}
-
-@media(max-width:900px){
- .hdr{grid-template-columns:auto 1fr auto}.clk{display:none!important}
- .z-top,.acc{grid-template-columns:1fr}.z-cover,.acc-l{border-right:0;border-bottom:1px solid #3a3936}.acc-l{border-bottom-color:var(--ink)}
- .flow{grid-template-columns:1fr}.flow .arw{min-height:36px}.flow>div{border-right:0;border-bottom:1px solid var(--ink)}
- .f-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .det{grid-template-columns:1fr}.det>span{display:none}.dbox{grid-template-columns:1fr}
-}
-@media(max-width:600px){
- .hdr{grid-template-columns:auto 1fr}.replay{display:none!important}.nav{justify-content:flex-end;padding:0 6px}.nav{gap:0}.nav a{padding:14px 4px;font-size:9.5px}.mark{font-size:13px}.hdr>*{padding:0 10px}.kin{display:none}
- .hubs,.ten,.next{grid-template-columns:1fr}.hub,.ten article,.next div{border-right:0!important;border-bottom:1px solid #3a3936}
- .ten article{border-bottom:1px solid var(--ink)!important}
- .row>button{grid-template-columns:40px 1fr 40px;gap:10px}
- .w5,.h-copy p{display:none}.h-copy{max-width:220px}
- .cap{bottom:24px;font-size:9px}
- .plates button{grid-template-columns:70px 1fr}.plates button span:last-child{display:none}
- .z-cover{min-height:260px}
- .f-grid{grid-template-columns:1fr}
- .lane-s{grid-template-columns:repeat(2,minmax(0,1fr))}.lane-s span:nth-child(2n){border-right:0}.lane-s span:nth-child(-n+2){border-bottom:1px solid var(--ink)}.lane.new .lane-s span{border-color:#3a3936}
- .mkey{grid-template-columns:1fr}.mkey>div{border-right:0;border-bottom:1px solid var(--ink)}.mkey>div:last-child{border-bottom:0}
-}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
-</style>
-</head>
-<body>
-
-<!-- ACCESS GATE: overlay above real content so crawlers read the page underneath -->
-<div id="gate" role="dialog" aria-modal="true" aria-labelledby="g-prompt">
- <div class="g-top"><b>[TWO FIVE ONE]</b><span class="mono dim">ADDIS ABABA [ADD] // DUBAI [DXB] <span class="gclk"></span></span></div>
- <span class="cross c1"></span><span class="cross c2"></span><span class="cross c3"></span><span class="cross c4"></span>
- <div class="term">
-  <div class="t-head mono"><span>&#9632; ACCESS TERMINAL</span><span>SYS.251</span></div>
-  <div class="prompt" id="g-prompt">ENTER COUNTRY CODE</div>
-  <div class="slots" id="slots" aria-live="polite"><span class="slot">[<i>_</i></span><span class="slot"><i>_</i></span><span class="slot"><i>_</i>]</span></div>
-  <div class="t-msg mono" id="gmsg">TAP THE PAD // OR USE YOUR KEYBOARD</div>
-  <div class="pad" id="pad">
-   <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
-   <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
-   <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
-   <button data-k="C" class="fn" aria-label="Clear">CLR</button><button data-k="0">0</button><button data-k="D" class="fn" aria-label="Delete">DEL</button>
-  </div>
- </div>
- <div class="g-bot mono"><span>BY INVITATION OR REFERRAL ONLY</span><button class="sndt mono" style="color:inherit"></button><span>09&deg;00'N 38&deg;45'E // 25&deg;12'N 55&deg;16'E</span></div>
-</div>
-
-<header class="hdr">
- <div><a class="mark" href="#top" aria-label="Two Five One, top">[TWO FIVE ONE]</a></div>
- <div class="clk mono"><span>ADD <b class="c-add">--:--:--</b></span><span>// DXB <b class="c-dxb">--:--:--</b></span></div>
- <nav class="nav mono" aria-label="Sections"><a href="#studio">STUDIO</a><a href="#no-bero">NO BERO</a><a href="#archive">2355</a><a href="#access">[ INTRODUCTION ]</a></nav>
- <button class="replay mono" id="replay">[ REPLAY GATE ]</button>
-</header>
-
-<main id="top">
-<section class="hero" id="hero" aria-label="Two Five One">
- <div class="lyr" data-d="0.18">
-  <div class="weave w1"></div><div class="weave w2"></div><div class="weave w3"></div><div class="weave w4"></div><div class="weave w5"></div>
- </div>
- <div class="lyr" data-d="0.45">
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-   <defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0"/><feComposite in2="SourceGraphic" operator="in"/></filter></defs>
-   <g id="b">
-    <rect x="250" y="40" width="320" height="520" fill="#2f2e2b"/>
-    <polygon points="110,170 560,140 700,200 250,232" fill="#bdb8ad"/><polygon points="110,170 250,232 250,300 110,232" fill="#8d8981"/><polygon points="250,232 700,200 700,262 250,300" fill="#6b6862"/>
-    <rect x="160" y="200" width="70" height="14" fill="#1a1918"/>
-    <polygon points="520,300 760,284 800,330 560,348" fill="#cfcabf"/><polygon points="560,348 800,330 800,392 560,412" fill="#7a7770"/><polygon points="520,300 560,348 560,412 520,360" fill="#9a968e"/>
-    <polygon points="90,380 470,360 520,400 140,420" fill="#c4bfb4"/><polygon points="140,420 520,400 520,462 140,486" fill="#5e5b56"/><polygon points="90,380 140,420 140,486 90,446" fill="#86827b"/>
-    <g fill="#141413"><rect x="290" y="80" width="38" height="44"/><rect x="350" y="80" width="38" height="44"/><rect x="410" y="80" width="38" height="44"/><rect x="470" y="80" width="38" height="44"/>
-    <rect x="600" y="350" width="150" height="10"/><rect x="180" y="436" width="300" height="10"/><rect x="300" y="250" width="360" height="8"/></g>
-    <rect x="250" y="500" width="320" height="60" fill="#1d1c1a"/>
-   </g>
-  </svg>
-  <figure class="bldg hph" id="ph"><img src="/img/hero-skyline-01.jpg" alt="Addis Ababa skyline at night" width="1800" height="1200"><figcaption>Abenezer Shewaga // Unsplash</figcaption></figure>
- </div>
- <div class="h-copy"><h1>Global Standard. Addis Rooted.</h1><p>International brand, strategy and social execution. <span id="sl">Made in Addis. Built for anywhere.</span></p></div>
- <div class="lyr" data-d="0.9" style="inset:0">
-  <div class="stack" id="stack" role="button" tabindex="0" aria-label="Detonate the weave">
-   <span class="blk" data-p="C">TWO</span><span class="blk" data-p="D" data-f="v">FIVE</span><span class="blk" data-p="B">ONE</span>
-  </div>
- </div>
- <button class="kin mono" id="kin" aria-pressed="true">24FPS KINETIC CYCLE: ON</button>
- <div class="cap mono">ADDIS ABABA [ADD] // DUBAI [DXB] // TAP THE BRACKETS TO DETONATE</div>
+<main>
+<section class="hero" id="top" data-alt="2355" data-stn="City" aria-label="Studio 2355">
+ <img class="cut on" src="/img/r01-city-night.jpg" alt="" width="1800" height="1122">
+ <img class="cut" src="/img/g04-cloud-sea.jpg" alt="" width="1800" height="1012" loading="lazy">
+ <img class="cut" src="/img/r02-tower-night.jpg" alt="" width="1800" height="1012" loading="lazy">
+ <img class="cut" src="/img/m05-beam.jpg" alt="" width="1800" height="772" loading="lazy">
+ <img class="cut" src="/img/r03-above-city.jpg" alt="" width="1400" height="2100" loading="lazy">
+ <img class="cut" src="/img/m01-plaster-model.jpg" alt="" width="1800" height="1012" loading="lazy">
+ <img class="cut" src="/img/r06-highland-road.jpg" alt="" width="1400" height="2100" loading="lazy">
+ <img class="cut" src="/img/r07-moon-city.jpg" alt="" width="1400" height="2100" loading="lazy">
+ <div class="above"><span class="x8">Studio</span><span class="mono">9.03 N // 38.74 E</span></div>
+ <div class="meter" aria-hidden="true"><div class="n" id="meter">2355<small>M</small></div></div>
+ <div class="h-copy"><div><h1>Global standard.<br>Addis rooted.</h1><p class="mono" id="sub" style="margin:12px 0 0">Made in Addis. Built for anywhere.</p></div><div class="frame mono" id="fr">Frame 01 / 08<br>City at night</div></div>
 </section>
-
 <div class="tick" aria-hidden="true"><div id="tk"></div></div>
 
-<!-- THE MACHINE: why, how, what. The old model sells hours and days; 251 maximises output. 251's own commercial terms stay private. -->
-<section class="band mach" id="machine" aria-labelledby="m-h">
+<section class="band climb" id="climb" data-alt="2440" data-stn="Two routes">
  <div class="wrap">
-  <div class="sec-h"><div><span class="mono dim">THE MACHINE // WHY, HOW, WHAT</span><h2 id="m-h">Same brief. Two machines.</h2></div><span class="mono dim">OURS IS BUILT TO SHIP. THEIRS IS PAID TO TAKE LONGER.</span></div>
-  <div class="lane new">
-   <div class="lane-h mono"><span><b>US</b> TWO FIVE ONE</span><span>BUILT ON OUTPUT. SO SPEED AND QUALITY PAY.</span></div>
-   <svg id="mNew" role="img" aria-label="Us, Two Five One: a brief is read once by thirty years of experience, routed through a global network of senior specialists, stamped into finished work and shipped. No loops, no handoffs, no hours on the clock."></svg>
-   <div class="lane-s mono" data-l="n"><span>SHIPPED <b data-s="ship">000</b></span><span>HOURS LOGGED <b data-s="hrs">000</b></span><span>LOOPS <b data-s="loop">000</b></span><span>IN QUEUE <b data-s="q">000</b></span></div>
+  <div class="sh"><div><span class="mono dim">The climb // why, how, what</span><h2>Same brief.<br>Two routes.</h2></div><p>Every brief is a climb from the city to the summit. Ours takes the fall line. Theirs is paid by the hour, so it switches back.</p></div>
+  <div class="map" id="map"><canvas id="mapC" aria-hidden="true"></canvas><svg id="mapS" role="img" aria-label="A contour map of Addis Ababa. One orange route climbs straight from the city to the summit and ships, again and again. A dashed route switches back across the slope, loops through a status call, drops back down after a revision round and waits in a sign-off queue."></svg></div>
+  <div class="legend">
+   <div class="us"><div class="who"><i></i><span class="mono"><b>Us</b> // Studio 2355. The fall line.</span></div>
+    <dl><div><dt>Alt now</dt><dd id="uA">2346</dd></div><div><dt>Walked</dt><dd id="uD">0.0</dd></div><div><dt>Summits</dt><dd id="uS">00</dd></div></dl></div>
+   <div class="them"><span class="stamp">Not us</span><div class="who"><i></i><span class="mono"><b>Them</b> // The traditional agency. Sells hours and days, so slow pays.</span></div>
+    <dl><div><dt>Alt now</dt><dd id="tA">2346</dd></div><div><dt>Walked</dt><dd id="tD">0.0</dd></div><div><dt>Summits</dt><dd id="tS">00</dd></div></dl></div>
   </div>
-  <div class="lane old">
-   <div class="lane-h mono"><span><b>THEM</b> THE TRADITIONAL AGENCY // NOT US</span><span>SELLS HOURS AND DAYS. SO SLOW PAYS.</span></div>
-   <svg id="mOld" role="img" aria-label="Not us. The traditional agency: a brief waits on an account manager, loops through status calls and revision rounds, queues for a sign-off chain, and ships late, while the hours pile up."></svg>
-   <div class="lane-s mono" data-l="o"><span>SHIPPED <b data-s="ship">000</b></span><span>HOURS LOGGED <b data-s="hrs">000</b></span><span>LOOPS <b data-s="loop">000</b></span><span>IN QUEUE <b data-s="q">000</b></span></div>
+  <div class="m-ctl"><button type="button" id="mNew">[ Send a new brief ]</button><button type="button" id="mPause" aria-pressed="false">[ Pause ]</button><span class="mono dim">Real terrain. Distances in km on the ground.</span></div>
+ </div>
+</section>
+
+<div class="strata" id="work" data-alt="2560" data-stn="Work" aria-label="Work, in layers"></div>
+
+<section class="band team" id="team" data-alt="2660" data-stn="Team">
+ <div class="wrap">
+  <div class="sh"><div><span class="mono dim">Who // the rope team</span><h2>One principal.<br>Three leads.<br>A bench of 20+.</h2></div><p>A small senior core that owns every brief, roped to a bench of specialists we call in by skill, by market and by scale.</p></div>
+  <div class="pr">
+   <div class="pr-l"><span class="mono dim">Principal</span><h3>Robert Bock</h3><p>Principal and executive creative director. Sets the route, holds the standard, signs off every piece that leaves the studio. Partners deal with him directly.</p></div>
+   <div class="pr-r mono"><span>Principal on</span><b>01</b><span>Every brief, every partner</span></div>
   </div>
-  <div class="m-ctl"><button class="btn solid" id="mRun">[ RUN A BRIEF THROUGH BOTH ]</button><button class="btn" id="mPause" aria-pressed="false">[ PAUSE MACHINE ]</button></div>
-  <div class="mkey">
-   <div><span class="mono dim">01 // WHY</span><h4>Thirty years in.</h4><p>Pattern, nuance and judgement. The brief gets read right the first time.</p></div>
-   <div><span class="mono dim">02 // HOW</span><h4>Senior hands. Global bench.</h4><p>The people you meet do the work, backed by a network at the same level. Nothing gets relayed.</p></div>
-   <div><span class="mono dim">03 // WHAT</span><h4>Output. Then more output.</h4><p>Brand, digital, social and leadership. <a href="#studio">The four lines below.</a></p></div>
+  <div class="leads" id="leads"></div>
+  <div class="bench">
+   <div class="bench-h"><div><span class="mono dim">The bench</span><h3><span id="benchN">20+</span> senior specialists, on call.</h3></div><p>Called in when a brief needs them, sized to the job, released when it ships. One team stays accountable for the result.</p></div>
+   <div class="bench-g" id="bench" aria-label="Disciplines on the bench"></div>
   </div>
  </div>
 </section>
 
-<!-- SECTION 01 -->
-<section class="band dark" id="studio">
+<section class="ground" id="ground" data-alt="2760" data-stn="Ground" aria-label="The city, carved"><div class="hd"><div class="x8">The city,<br>carved.</div><span class="mono" id="gl">Layer</span></div><div class="dl"></div><canvas data-g="block" data-anim="build" data-label="gl" data-fit=".95" aria-hidden="true"></canvas></section>
+
+<section class="band objects" id="objects" data-alt="2900" data-stn="Objects">
  <div class="wrap">
-  <div class="sec-h"><div><span class="mono dim">SECTION 01 / STUDIO</span><h2>Execution Index</h2></div><span class="mono dim">TAP A ROW TO OPEN THE DELIVERABLES</span></div>
-  <p class="lede">A senior studio for brand, strategy and social. Built in Addis Ababa, delivered at the speed of a team that does not wait on itself.</p>
-  <div class="rows" id="rows"></div>
-  <div class="hubs">
-   <div class="hub"><span class="mono dim">GROUND // ADD // 09&deg;00'N 38&deg;45'E</span><h3>Addis on the ground.</h3><p>Strategy, art direction, cultural insight and production sprints run in the city, by the people who live in it. No fly-in briefs. No translated insight.</p></div>
-   <div class="hub"><span class="mono dim">SECOND BASE // DXB // 25&deg;12'N 55&deg;16'E</span><h3>Global by default.</h3><p>A second base in Dubai keeps us close to the Gulf, Europe and the diaspora. Same senior team, same standard, wherever the work lands.</p></div>
+  <div class="sh"><div><span class="mono dim">Objects // editions of 51</span><h2>Made of<br>the city.</h2></div><p>Cut from one survey of the ground under the studio. Each piece is stamped with a real contour height. The studio keeps 2355.</p></div>
+  <figure class="ob-hero" style="margin:0 0 clamp(28px,4vw,48px)"><img src="/img/11-flatlay.jpg" alt="The Studio 2355 objects laid out together: relief, field book, cups, candle, pencils, key fob" width="1400" height="788" loading="lazy"><figcaption class="tag mono">Drop 01 // First survey</figcaption></figure>
+  <div class="drop"><div class="filters" id="filters" role="group" aria-label="Filter objects"></div><span class="mono dim" id="count"></span></div>
+  <div class="og" id="og"></div>
+  <div class="next">
+   <div><span class="mono dim">In the workshop // Drop 02</span><h3 style="font-size:clamp(30px,3.6vw,56px);margin-top:10px">This shelf moves.</h3><p style="margin:14px 0 18px;max-width:34ch">Objects arrive in drops, each cut from the same map. The next three are with makers now.</p><button type="button" class="btn" data-open="obj" data-next="1">Tell me when Drop 02 opens</button></div>
+   <div class="tz" id="tz"></div>
   </div>
-  <div class="who mono"><span>FOUNDERS</span><span>PAN-AFRICAN SCALE-UPS</span><span>FINTECH</span><span>HOSPITALITY GROUPS</span><span>CONSUMER BRANDS</span><span>DIPLOMATIC MISSIONS</span><span>TIER-ONE NGOS</span></div>
- </div>
-</section>
-
-<button class="reveal" id="reveal" aria-label="Reveal the weave behind the wordmark"><span>[TWO FIVE ONE]</span><small class="mono dim">HOVER OR TAP // AUSTERE SHELL, ELECTRIC CORE</small></button>
-
-<!-- SECTION 02 -->
-<section id="no-bero">
- <div class="band" style="padding-bottom:28px"><div class="wrap sec-h" style="margin:0"><div><span class="mono dim">SECTION 02 / NO BERO PROTOCOL</span><h2>[No Bero] Protocol</h2></div><span class="mono dim">ZERO RED TAPE. ZERO BUREAUCRACY. PURE OUTPUT.</span></div></div>
- <div class="switch mono" id="switch" role="group" aria-label="Tibeb colourway"><span class="dim">TIBEB SPECTRUM // SELECT SKIN:</span></div>
- <div class="banner" id="banner"><b>[NO BERO] // ZERO RED TAPE. PURE OUTPUT.</b></div>
- <div class="ten">
-  <article><span class="tag mono">[01]</span><h3>Zero speculative pitching</h3><p>We do not do unpaid pitches, creative shootouts or open RFP tenders. Finished work speaks. Studio capacity goes to partners.</p></article>
-  <article><span class="tag mono">[02]</span><h3>Zero middle layers</h3><p>No account managers. No handoffs. No padded timelines. The senior people you meet are the people doing the work.</p></article>
-  <article><span class="tag mono">[03]</span><h3>AI-native, senior-led</h3><p>An AI-native production pipeline runs research, prototyping and production. A global network of senior specialists makes the calls. Days, not quarters.</p></article>
-  <article><span class="tag mono">[04]</span><h3>Foundation first</h3><p>Nothing ships on broken foundations. Every partnership starts with an audit, a cleanup and a 90-day plan.</p></article>
- </div>
- <div class="band"><div class="wrap">
-  <span class="mono dim">HOW WE WORK // EVERY ENGAGEMENT IS SCOPED ONE TO ONE</span>
-  <div class="flow">
-   <div><span class="mono dim">FIRST</span><h4>Foundation</h4><p>Brand and digital audit, cleanup, setup, and a 90-day blueprint. Nothing ships on broken foundations.</p></div>
-   <div class="arw" aria-hidden="true">&rarr;</div>
-   <div><span class="mono dim">ONGOING</span><h4>Embedded department</h4><p>A standing senior team inside your business. One shared queue. Continuous output.</p></div>
-   <div><span class="mono dim">SINGLE MANDATE</span><h4>Outcome sprints</h4><p>One high-stakes transformation, built to a finished result. Rebrand. Flagship digital launch. Go-to-market engine.</p></div>
-  </div>
- </div></div>
-</section>
-
-<!-- SECTION 03 -->
-<section class="band dark" id="archive">
- <div class="wrap">
-  <div class="sec-h"><div><span class="mono dim">SECTION 03 / 2355 ARCHIVE // ALT-2,355M</span><h2>[2355] // Issue 01</h2></div><span class="mono dim">CONCRETE &amp; THREAD // ADDIS ABABA MONOGRAPH</span></div>
-  <div class="z-top">
-   <div class="z-cover">
-    <div class="ph"><svg viewBox="0 0 300 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="380" fill="#2b2a27"/><g transform="translate(-90 0) scale(.72)"><use href="#b"/><use href="#b" filter="url(#grain)"/></g></svg></div>
-    <button class="tb" id="weave" aria-pressed="false"><span class="mono">[ INSPECT WEAVE 2X ]</span></button>
-    <span class="z-stamp mono">2355 // ISSUE 01 // WAX + GOLD</span>
-   </div>
-   <div class="z-info">
-    <h3>Concrete &amp; Thread</h3>
-    <p>Addis Ababa sits 2,355 metres above sea level. 2355 is our digital zine and cultural archive. Issue 01 reads the city as design hardware: concrete canon, binary looms, high-trust social systems, Fidel on sheet metal, eskista kinetics, street velocity.</p>
-    <ul class="plates" id="plates"></ul>
-    <div class="btns"><a class="btn solid" href="/2355">[ OPEN FULL READER ]</a><button class="btn" id="toReader">[ READ HERE ]</button></div>
-   </div>
-  </div>
-  <div class="reader" id="reader">
-   <div class="r-bar mono"><span>2355 // ISSUE 01 // LIVE READER</span><span class="dim">[ WAX // GOLD ] TOGGLE INSIDE // TAP ANY PLATE TO INSPECT</span></div>
-   <iframe id="zine" name="tfo-reader" src="/2355" title="2355 Issue 01: Concrete and Thread" loading="eager"></iframe>
-  </div>
-  <div class="next mono">
-   <div><span class="dim">ISSUE 01</span><b>Concrete &amp; Thread</b><span class="dim">LIVE</span></div>
-   <div><span class="dim">ISSUE 02</span><b>In the field</b><span class="dim">ADDIS ABABA</span></div>
-   <div><span class="dim">FORMAT</span><b>Digital first</b><span class="dim">ZERO PRINT RUN</span></div>
+  <div class="log mono" aria-label="Field log">
+   <div><span>Dec 2026</span><span>Drop 01</span><span>First survey. Ten objects, one map.</span><span>Open</span></div>
+   <div><span>2027</span><span>Drop 02</span><span>Basalt, wool, glass. In the workshop.</span><span class="dim">Soon</span></div>
+   <div><span>Ongoing</span><span>Commissions</span><span>Reliefs cut to a partner's own ground.</span><span class="dim">By request</span></div>
   </div>
  </div>
 </section>
 
-<!-- SECTION 04 -->
-<section class="band" id="access">
- <div class="wrap">
-  <div class="sec-h"><div><span class="mono dim">SECTION 04 / PRIVATE INTAKE</span><h2>Access Terminal</h2></div><span class="mono dim">CAPACITY CAPPED // ONE TO ONE ONLY</span></div>
-  <div class="acc">
-   <div class="acc-l">
-    <span class="seal">BY INVITATION OR<br>REFERRAL ONLY</span>
-    <div><h3 class="roster">We hold ten retained partners. Never more.</h3>
-    <p class="mono dim" style="margin:10px 0 0">WHEN A SEAT OPENS, IT GOES TO AN INTRODUCTION FIRST.</p></div>
-    <p>We run as a private creative and strategy department for a capped roster of founders, regional leaders and institutions. Not for everyone. If someone sent you, tell us who, and what has to move. Everything after that happens one to one.</p>
-    <p class="mono dim">HOLDING A PRIVATE CODE? ENTER IT AT THE GATE.<br><br>GROUND STUDIO: BOLE, ADDIS ABABA [ADD]<br>SECOND BASE: DUBAI [DXB]</p>
-   </div>
-   <div>
-    <form id="form" novalidate>
-     <div class="fld"><label class="mono" for="f1">01 // Referred by *</label><input id="f1" name="ref" autocomplete="off" placeholder="Who sent you to Two Five One?"></div>
-     <div class="fld"><label class="mono" for="f2">02 // Organisation *</label><input id="f2" name="org" autocomplete="organization" placeholder="Company, institution or group"></div>
-     <div class="fld"><label class="mono" for="f3">03 // Operating hub *</label><select id="f3" name="hub"><option>Addis Ababa [ADD]</option><option>Dubai [DXB]</option><option>International / diaspora</option></select></div>
-     <div class="fld"><label class="mono" for="f4">04 // Mandate *</label><textarea id="f4" name="brief" placeholder="The outcome, the timeline, the bottleneck."></textarea></div>
-     <button class="send" type="submit"><span>[ REQUEST AN INTRODUCTION ]</span><span>-&gt;</span></button>
-    </form>
-    <div class="out" id="out" aria-live="polite">
-     <span class="mono">INTRODUCTION READY // SEND IT TO HELLO@251STUDIO.COM</span>
-     <pre id="req"></pre>
-     <div class="btns"><a class="btn solid" id="mail" href="mailto:hello@251studio.com">[ OPEN IN MAIL ]</a><button class="btn" id="copy">[ COPY REQUEST ]</button><button class="btn" id="reset" type="button">[ NEW REQUEST ]</button></div>
-     <p class="mono" style="margin:12px 0 0">HELLO@251STUDIO.COM</p>
-    </div>
-   </div>
-  </div>
+<section class="air" id="thin-air" data-alt="3050" data-stn="Thin Air">
+ <img src="/img/r08-storm-ridge.jpg" alt="Storm cloud over a mountain ridge above green fields" width="1800" height="1200" loading="lazy"><span class="credit mono" style="right:var(--m);top:110px">Photo Leti Tamrat // Unsplash</span>
+ <div class="top mono"><span>Thin Air // ALT 3050 M</span><span>Above the line</span></div>
+ <div class="stand"><span class="mono">Issue 01 // Concrete Thread</span><div class="x8">Thin Air</div></div>
+ <div class="dl"></div>
+ <div class="foot mono"><span>The zine and the conversations. Episode 01 out soon.</span><a href="/issue-01">Read the issue</a></div>
+</section>
+
+<section class="band summit" id="intro" data-alt="3150" data-stn="Introduction">
+ <div class="wrap"><div class="sh"><div><span class="mono dim">Summit // 3196 m // one to one only</span></div></div>
+  <div class="intro"><div><h2>We hold ten retained partners. Never more.</h2></div><div><p style="font-size:20px;margin:0">When a seat opens, it goes to an introduction first.</p><button type="button" class="btn solid" data-open="intro">Request an introduction</button></div></div>
  </div>
 </section>
 </main>
+<footer class="ft"><span class="mono">Studio 2355 // ADD // DXB</span><span class="mono">2355 m // 9.03 N // 38.74 E</span><span class="mono">studio2355.com</span><p class="mono legal">Studio 2355 is a trading name of Vernacular LLC, Shams Free Zone, Sharjah, UAE. Objects are shown as renders.</p></footer>
 
-<footer class="foot">
- <div class="f-grid mono">
-  <div><h5>STUDIO</h5><p>TWO FIVE ONE<br>[251] // 251&reg;<br>BRAND. STRATEGY. SOCIAL.</p></div>
-  <div><h5>HUBS</h5><p>ADDIS ABABA [ADD] <span class="c-add"></span><br>DUBAI [DXB] <span class="c-dxb"></span></p></div>
-  <div><h5>COORDINATES</h5><p>09&deg;00'N 38&deg;45'E<br>25&deg;12'N 55&deg;16'E<br>ALT-2,355M</p></div>
-  <div><h5>ROUTES</h5><p>251STUDIO.COM<br>251STUDIO.COM/2355<br>HELLO@251STUDIO.COM</p></div>
- </div>
- <div class="f-big" aria-hidden="true">[TWO FIVE ONE]</div>
- <div class="f-bot mono"><span>&copy; 2026 TWO FIVE ONE // NO BERO. ZERO RED TAPE. PURE OUTPUT.</span><span style="display:flex;gap:18px;flex-wrap:wrap"><button class="sndt mono" style="color:#A6A298"></button><button id="replay2">[ LOCK &amp; REPLAY 251 GATE ]</button></span></div>
-</footer>
+<dialog class="rq" id="rq" aria-labelledby="rqT">
+ <form method="dialog" id="rqF" novalidate>
+  <div class="top"><span class="mono" id="rqK">Request to buy</span><button type="button" id="rqX" aria-label="Close">[ Close ]</button></div>
+  <div class="body">
+   <h2 id="rqT">Request to buy.</h2>
+   <p class="only-obj" style="margin:0">Tell us what you want and where it goes. We answer one to one, with availability and the rest.</p>
+   <p class="only-intro" style="margin:0">Introductions go first when a seat opens. Tell us who you are and who sent you.</p>
+   <fieldset class="only-obj"><legend class="mono">Objects</legend><div id="picks"></div></fieldset>
+   <label class="only-obj"><span class="mono">Height</span><select name="height" id="height"></select><span class="note">Every piece is stamped with one of 51 contour heights, 2180 m to 3180 m. 2355 m stays with the studio.</span></label>
+   <div class="two"><label><span class="mono">Name</span><input name="name" autocomplete="name" required></label><label><span class="mono">Email</span><input name="email" type="email" autocomplete="email" required></label></div>
+   <div class="two"><label><span class="mono">City</span><input name="city" autocomplete="address-level2"></label><label class="only-obj"><span class="mono">For</span><select name="for"><option>Myself</option><option>A gift</option><option>A team or a venue</option></select></label><label class="only-intro"><span class="mono">Company</span><input name="company" autocomplete="organization"></label></div>
+   <label class="only-intro"><span class="mono">Who introduced you</span><input name="via"></label>
+   <label><span class="mono">Note</span><textarea name="note"></textarea></label>
+   <label class="only-obj" style="grid-template-columns:auto 1fr;align-items:center"><input type="checkbox" name="drop2" id="drop2" style="width:20px;height:20px;accent-color:var(--x)"><span>Tell me when Drop 02 opens</span></label>
+   <p class="note" id="rqErr" role="alert"></p>
+  </div>
+  <div class="bot"><p class="note">Opens your mail app, addressed to the studio.</p><button type="submit" class="btn solid">Send request</button></div>
+  <div class="done"><h2>Ready to send.</h2><p style="margin:0">Your mail app should open with this. If it didn't, copy it to hello@studio2355.com.</p><pre id="rqOut"></pre><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="rqCopy">[ Copy ]</button><button type="button" id="rqDone">[ Done ]</button></div></div>
+ </form>
+</dialog>
 
-<script>
-{
-const SEQ={A:['#FFC000','#E63B19','#141413','#E63B19','#FFC000','#E63B19','#E63B19','#141413'],B:['#FFC000','#0044FF','#0044FF','#FFC000','#141413','#0044FF','#FFC000','#0044FF'],C:['#141413','#D4FF00','#D4FF00','#141413','#D4FF00','#141413','#D4FF00','#D4FF00'],D:['#00CCFF','#FF3366','#FF3366','#00CCFF','#FF3366','#FF3366','#141413','#FF3366'],E:['#FFC000','#4A154B','#4A154B','#FFC000','#4A154B','#FFC000','#4A154B','#4A154B']};
-const PAL={A:'#E63B19',B:'#0044FF',C:'#D4FF00',D:'#FF3366',E:'#FFC000'};
-const NAMES={A:'01.A HERITAGE',B:'01.B INDIGO',C:'01.C ACID SIGNAL',D:'01.D CORAL & CYAN',E:'01.E SOLAR DIAMOND'};
-/* 16x16 stepped-diamond pixel tile, shared with the brand guidelines */
-const tile=(seq,form)=>{const n=16,h=(n-1)/2;let r='';for(let y=0;y<n;y++)for(let x=0;x<n;x++){const b=form==='chev'?Math.floor(x+Math.abs(y-h)):Math.floor(Math.abs(x-h)+Math.abs(y-h));r+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${seq[b%seq.length]}"/>`}
- return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">${r}</svg>`)}")`};
-const R=document.documentElement.style;for(const k in SEQ){R.setProperty('--tb'+k,tile(SEQ[k]));R.setProperty('--tv'+k,tile(SEQ[k],'chev'))}
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let snd=true;
-let AC=null;
-const ac=()=>{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(C)AC=new C()}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});return AC};
-const tone=(type,f0,f1,dur,vol,lin)=>{if(!snd)return;try{const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain(),t=c.currentTime;o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency[lin?'linearRampToValueAtTime':'exponentialRampToValueAtTime'](f1,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur+.005);o.connect(g);g.connect(c.destination);o.start();o.stop(t+dur+.02)}catch(e){}};
-const clk=()=>tone('square',1100,180,.025,.07),buzz=()=>tone('sawtooth',115,85,.24,.11,1),boom=()=>{tone('square',240,38,.38,.12);setTimeout(()=>tone('square',1500,300,.05,.06),70);setTimeout(()=>tone('square',900,200,.04,.05),150)};
-const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-
-try{snd=localStorage.getItem('tfo.sound')!=='0'}catch(e){}
-const sndUI=()=>$$('.sndt').forEach(b=>{b.textContent=snd?'[ SOUND: ON ]':'[ SOUND: OFF ]';b.setAttribute('aria-pressed',snd)});
-$$('.sndt').forEach(b=>b.onclick=()=>{snd=!snd;store.set('tfo.sound',snd?'1':'0');sndUI();clk()});sndUI();
-/* sub-line rotates on load (guidelines section 08) */
-{const SL=['Made in Addis. Built for anywhere.','Built at 2,355 metres.','Senior hands. No middle layers.','Local fluency. International craft.','Concrete outside. Thread inside.','Days, not quarters.','Woven tight. Shipped fast.','You know the code.'];$('#sl').textContent=SL[Math.random()*SL.length|0]}
-/* clocks */
-const fmt=tz=>new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
-const fA=fmt('Africa/Addis_Ababa'),fD=fmt('Asia/Dubai');
-const tickClock=()=>{const n=new Date(),a=fA.format(n),d=fD.format(n);$$('.c-add').forEach(e=>e.textContent=a);$$('.c-dxb').forEach(e=>e.textContent=d);$('.gclk').textContent=`// ${a} ${d}`};
-tickClock();setInterval(tickClock,1000);
-
-/* blocks paint */
-const paint=(el,k)=>{el.style.backgroundImage=`var(--t${el.dataset.f||'b'}${k})`;el.dataset.p=k};
-$$('.blk').forEach(b=>paint(b,b.dataset.p));
-const strobe=(els,frames,done)=>{const ks=Object.keys(PAL);let f=0;if(RM){done&&done();return}
- const iv=setInterval(()=>{els.forEach((e,i)=>e.style.background=`${PAL[ks[(f+i)%5]]} ${getComputedStyle(document.documentElement).getPropertyValue('--tb'+ks[(f+i)%5])} 0 0/48px`);if(++f>=frames){clearInterval(iv);done&&done()}},1000/24)};
-
-/* gate */
-const ROUTES={'251':'#top'};
-const gate=$('#gate'),slots=$$('#slots i'),msg=$('#gmsg');let code='';
-const draw=()=>slots.forEach((s,i)=>s.textContent=code[i]||'_');
-const unlock=()=>{boom();gate.classList.add('open');msg.textContent='ACCESS GRANTED // +251';store.set('tfo.unlocked','1');
- setTimeout(()=>{gate.classList.add('strobe');strobe([gate],12,()=>{gate.style.background='';gate.classList.add('rip');setTimeout(close,RM?0:260)})},RM?0:220)};
-const close=()=>{gate.className='gone';gate.style.background='';document.body.style.overflow='';code='';draw()};
-const press=k=>{if(gate.classList.contains('open'))return;clk();
- if(k==='C')code='';else if(k==='D')code=code.slice(0,-1);else if(code.length<3)code+=k;draw();
- if(code.length===3){if(ROUTES[code])unlock();else{buzz();$('#slots').classList.add('err');msg.textContent='CODE NOT ON FILE // TRY AGAIN';setTimeout(()=>{$('#slots').classList.remove('err');code='';draw()},700)}}};
-$('#pad').addEventListener('click',e=>{const b=e.target.closest('button');if(b)press(b.dataset.k)});
-addEventListener('keydown',e=>{if(gate.classList.contains('gone'))return;
- if(/^[0-9]$/.test(e.key)){press(e.key);const b=$(`[data-k="${e.key}"]`);b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),110)}
- else if(e.key==='Backspace')press('D');else if(e.key==='Escape')press('C')});
-const openGate=()=>{gate.className='';code='';draw();msg.textContent='TAP THE PAD // OR USE YOUR KEYBOARD';document.body.style.overflow='hidden';scrollTo(0,0);$('#pad button').focus()};
-/* arriving from a private introduction (/intro): skip the gate this visit, carry the name into the form */
-const QS=new URLSearchParams(location.search),INTRO=QS.get('ref')||QS.get('via');
-if(store.get('tfo.unlocked')==='1'||INTRO)gate.className='gone';else{document.body.style.overflow='hidden'}
-$('#replay').onclick=openGate;$('#replay2').onclick=openGate;
-
-/* hero detonate + periodic inversion + parallax */
-const blks=$$('.blk');let combo=0;const combos=[['C','D','B'],['A','C','E'],['D','B','C'],['E','A','D'],['B','E','A']];
-const detonate=(q)=>{if(!q)clk();strobe(blks,10,()=>{combo=(combo+1)%combos.length;blks.forEach((b,i)=>{b.style.background='';paint(b,combos[combo][i])})})};
-$('#stack').addEventListener('click',detonate);$('#stack').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();detonate()}});
-let kinOn=!RM;const kin=$('#kin');const kinUI=()=>{kin.textContent=kinOn?'24FPS KINETIC CYCLE: ON':'24FPS KINETIC CYCLE: OFF';kin.setAttribute('aria-pressed',kinOn);kin.classList.toggle('off',!kinOn)};kinUI();
-kin.onclick=()=>{kinOn=!kinOn;clk();kinUI()};
-const live=()=>kinOn&&gate.classList.contains('gone')&&!document.hidden;
-setInterval(()=>{if(!live())return;const b=blks[Math.random()*3|0];b.classList.add('inv');setTimeout(()=>b.classList.remove('inv'),84)},3200);
-setInterval(()=>{if(live())detonate(1)},7000);
-const lyrs=$$('.lyr');let mx=0,my=0;const hero=$('#hero');
-const par=()=>{if(RM)return;const y=scrollY;lyrs.forEach(l=>{const d=+l.dataset.d;l.style.transform=`translate3d(${mx*d*18}px,${y*d*-.25+my*d*12}px,0)`})};
-hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;par()});
-
-/* ticker */
-const tk=$('#tk');const seg='GLOBAL STANDARD. ZERO RED TAPE. // BY INVITATION ONLY // MADE IN ADDIS. BUILT FOR ANYWHERE. // NO PITCHES. NO MIDDLE LAYERS. // DAYS, NOT QUARTERS. // [2355] ISSUE 01 OUT NOW // ';
-tk.textContent=seg.repeat(4);let tx=0,vel=0,lastY=scrollY;
-const loop=()=>{const y=scrollY;vel=vel*.9+Math.abs(y-lastY)*.12;lastY=y;tx-=(RM?0:1.1+Math.min(vel,14));const w=tk.scrollWidth/4;if(-tx>w)tx+=w;tk.style.transform=`translateX(${tx}px)`;par();requestAnimationFrame(loop)};requestAnimationFrame(loop);
-
-/* execution index */
-const IDX=[
- ['A','Brand architecture & identity systems','Category-defining verbal and visual identity for Ethiopian enterprises, pan-African scale-ups and international institutions. Built to hold authority in Addis and clear boardrooms in Dubai or London.',['Positioning & verbal architecture','Modular wordmark & visual guidelines','Packaging & physical collateral','Executive deck & board templates']],
- ['B','Digital platforms & kinetic motion','Flagship web builds, interactive editorial and 24fps kinetic motion systems. No bloated templates. Sharp type, mechanical speed, instant differentiation.',['Flagship web design & front-end build','Kinetic brand idents & motion systems','Interactive launch microsites','Design systems & component libraries']],
- ['C','Social & cultural execution','Cultural fluency on the ground in Addis, paired with AI-native production speed. High-voltage campaigns, art-directed local shoots and sharp editorial in place of a generic content calendar.',['Go-to-market & campaign architecture','Art-directed Addis photography & film','High-frequency social content engines','Editorial zines & cultural drops']],
- ['D','Fractional CMO & executive creative direction','Embedded senior leadership for founders, telcos, fintechs and hospitality groups. Brand governance, multi-market strategy and fast execution, without building a slow internal agency.',['Fractional CMO & ECD governance','Queue-based all-in creative velocity','Internal team & vendor oversight','Direct senior partner access']]];
-$('#rows').innerHTML=IDX.map(([k,t,p,l],i)=>`<div class="row" data-k="${k}" style="--rk:var(--tb${k});--rl:${PAL[k]}"><button aria-expanded="false" aria-controls="d${i}"><span class="n mono">0${i+1}</span><span class="t">${t}</span><span class="x mono">[ + ]</span></button><div class="det" id="d${i}"><span></span><div class="dbox"><p>${p}</p><ul class="mono">${l.map(x=>`<li>&gt; ${x}</li>`).join('')}</ul></div></div></div>`).join('');
-const rows=$$('.row');
-rows.forEach(r=>{const b=r.querySelector('button');b.onclick=()=>{const on=!r.classList.contains('on');clk();
- rows.forEach(o=>{o.classList.remove('on');o.querySelector('button').setAttribute('aria-expanded','false');o.querySelector('.x').textContent='[ + ]'});
- if(on){r.classList.add('on');b.setAttribute('aria-expanded','true');b.querySelector('.x').textContent='[ - ]';strobe([r],6,()=>r.style.background='')}}});
-
-/* the machine: same brief, two machines (why, how, what) */
-{
-const NS='http://www.w3.org/2000/svg',svO=$('#mOld'),svN=$('#mNew'),KS=Object.keys(PAL),TAU=Math.PI*2;
-const st={o:{ship:0,hrs:0,loop:0,q:0},n:{ship:0,hrs:0,loop:0,q:0}};
-const pad=n=>String(n%1000).padStart(3,'0');
-const show=()=>{for(const l in st)for(const k in st[l])$(`.lane-s[data-l=${l}] [data-s=${k}]`).textContent=pad(Math.floor(st[l][k]));if(G)G.oClk.textContent=`METER RUNNING // ${String(Math.floor(st.o.hrs)).padStart(4,'0')} H`};
-const el=(p,tag,a)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
-const txt=(p,x,y,t,a)=>{const e=el(p,'text',Object.assign({x,y,class:'m-t'},a));e.textContent=t;return e};
-const flash=(es,ms=320)=>[].concat(es).forEach(e=>{if(!e||RM)return;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),ms)});
-let G=null,oTok=null,nToks=[],oStack=0,nStack=[],acc=0,round=0,paused=false,seen=false,raf=0,last=0;
-
-const build=()=>{
- const w=Math.max(300,Math.round(svO.parentNode.clientWidth)),sm=w<640,H=sm?196:212,ty=Math.round(H*.66),r=Math.round(Math.min(46,Math.max(22,w*.04))),fs=sm?9:11,cell=sm?10:13,cols=3,rows=5;
- const sx=w-12-cols*(cell+2),out=sx-12;
- G={w,H,ty,r,sm,cell,cols,rows,sx,out,o:{am:w*(sm?.24:.17),r1:w*.35,r2:w*.54,so:[w*.68,w*.725,w*.77]},n:{why:w*(sm?.25:.2),how:w*.46,what:w*.7}};
- for(const s of [svO,svN]){s.innerHTML='';s.setAttribute('viewBox',`0 0 ${w} ${H}`);s.setAttribute('width',w);s.setAttribute('height',H);s.style.fontSize=fs+'px'}
- const ink='#141413',bas='#6E6B63',pl='#F4F2ED',dim='#A6A298',acid='#D4FF00',lo=ty+(sm?28:34),lo2=lo+(sm?12:15);
- /* [A] old model */
- const O=svO,o=G.o;
- el(O,'line',{x1:12,y1:ty,x2:out,y2:ty,stroke:bas,'stroke-width':2,'stroke-dasharray':'6 5'});
- txt(O,12,ty-14,'BRIEF IN',{fill:ink});
- G.oAM=el(O,'rect',{x:o.am-5,y:ty-20,width:10,height:40,fill:ink,class:'m-g'});
- txt(O,o.am,lo,sm?'ACCT MGR':'ACCOUNT MANAGER',{fill:ink,'text-anchor':'middle'});
- [[o.r1,'STATUS CALL','oR1'],[o.r2,sm?'REVISIONS':'REVISION ROUNDS','oR2']].forEach(([cx,t,id])=>{
-  G[id]=el(O,'circle',{cx,cy:ty-r,r,fill:'none',stroke:bas,'stroke-width':2,'stroke-dasharray':'4 4',class:'m-r'});
-  txt(O,cx,ty-2*r-10,t,{fill:ink,'text-anchor':'middle'})});
- G.oRn=txt(O,o.r2,ty-r+4,'R00',{fill:ink,'text-anchor':'middle','font-weight':700});
- G.oSO=o.so.map(x=>el(O,'rect',{x:x-3,y:ty-14,width:6,height:28,fill:ink,class:'m-g'}));
- txt(O,o.so[1],lo,'SIGN-OFF X3',{fill:ink,'text-anchor':'middle'});
- if(!sm)txt(O,o.so[1],lo2,'WAIT. WAIT. WAIT.',{fill:bas,'text-anchor':'middle'});
- G.oClk=txt(O,w-12,16,'',{fill:ink,'text-anchor':'end','font-weight':700});
- el(O,'line',{x1:sx-3,y1:ty+9,x2:w-10,y2:ty+9,stroke:ink,'stroke-width':2});
- txt(O,w-12,lo,'SHIPPED',{fill:ink,'text-anchor':'end'});
- const sp=sm?{x:w*.03,y:46,f:22}:{x:w*.05,y:78,f:44};
- el(O,'text',{x:sp.x,y:sp.y,fill:'none',stroke:'#E63B19','stroke-width':sm?1.2:1.6,transform:`rotate(-7 ${sp.x} ${sp.y})`,style:`font:900 ${sp.f}px var(--disp);letter-spacing:.04em;word-spacing:.25em`}).textContent="NOT US";
- G.oSt=el(O,'g',{});G.oTk=el(O,'g',{});
- /* [B] two five one */
- const N=svN,n=G.n;
- el(N,'defs',{}).innerHTML=KS.map(k=>`<pattern id="mp${k}" patternUnits="objectBoundingBox" patternContentUnits="objectBoundingBox" width="1" height="1"><image href="${tile(SEQ[k]).slice(5,-2)}" width="1" height="1" preserveAspectRatio="none"/></pattern>`).join('');
- const NO=[[-.15,.2],[-.1,.07],[-.03,.25],[.04,.09],[.1,.24],[.16,.1],[-.2,.38],[.2,.36]];
- G.nN=NO.map(([dx,dy])=>{const x=n.how+dx*w*(sm?1.05:1),y=Math.round(H*dy)+8;return{x,y,l:el(N,'line',{x1:n.how,y1:ty,x2:x,y2:y,stroke:'#3a3936','stroke-width':1,class:'m-n'})}});
- G.nN.forEach((d,i)=>{d.d=el(N,'rect',{x:d.x-3.5,y:d.y-3.5,width:7,height:7,fill:dim,class:'m-d'});if(i===1||i===4)txt(N,d.x+8,d.y+4,i===1?'ADD':'DXB',{fill:dim})});
- el(N,'line',{x1:12,y1:ty,x2:out,y2:ty,stroke:acid,'stroke-width':3});
- txt(N,12,ty-14,'BRIEF IN',{fill:pl});
- txt(N,w-12,16,'NO METER // OUTPUT ONLY',{fill:'#D4FF00','text-anchor':'end','font-weight':700});
- const f=sm?12:17;
- G.nF=el(N,'rect',{x:n.why-f,y:ty-f,width:2*f,height:2*f,fill:'none',stroke:pl,'stroke-width':2,class:'m-f'});
- G.nH=el(N,'polygon',{points:`${n.how},${ty-11} ${n.how+11},${ty} ${n.how},${ty+11} ${n.how-11},${ty}`,fill:ink,stroke:acid,'stroke-width':2,class:'m-f'});
- const rd=sm?30:36;
- el(N,'line',{x1:n.what,y1:4,x2:n.what,y2:ty-50,stroke:dim,'stroke-width':2});
- G.nR=el(N,'rect',{x:n.what-16,y:ty-50,width:32,height:20,fill:pl,class:'ram',style:`--rd:${rd}px`});
- el(N,'rect',{x:n.what-20,y:ty+9,width:40,height:4,fill:dim});
- [[n.why,'01 // WHY','30 YEARS OF PATTERN'],[n.how,'02 // HOW','SENIOR NETWORK'],[n.what,'03 // WHAT','STAMPED. SHIPPED.']].forEach(([x,a,b])=>{txt(N,x,lo,a,{fill:pl,'text-anchor':'middle','font-weight':700});if(!sm)txt(N,x,lo2,b,{fill:dim,'text-anchor':'middle'})});
- el(N,'line',{x1:sx-3,y1:ty+9,x2:w-10,y2:ty+9,stroke:pl,'stroke-width':2});
- txt(N,w-12,lo,'SHIPPED',{fill:acid,'text-anchor':'end','font-weight':700});
- G.nSt=el(N,'g',{});G.nTk=el(N,'g',{});
- oTok=null;nToks=[];stacks();show();
- if(RM)still()};
-
-const cellXY=i=>[G.sx+(i%G.cols)*(G.cell+2),G.ty+8-((i/G.cols|0)+1)*(G.cell+2)];
-const stacks=()=>{const cap=G.cols*G.rows;
- while(nStack.length>cap)nStack=nStack.slice(G.cols);
- G.nSt.innerHTML='';nStack.forEach((k,i)=>{const[x,y]=cellXY(i);el(G.nSt,'rect',{x,y,width:G.cell,height:G.cell,fill:`url(#mp${k})`})});
- G.oSt.innerHTML='';for(let i=0;i<Math.min(oStack,cap);i++){const[x,y]=cellXY(i);el(G.oSt,'rect',{x,y,width:G.cell,height:G.cell,fill:'#6E6B63',stroke:'#141413'})}};
-const tok=(g,fill)=>el(g,'rect',{width:12,height:12,fill,stroke:'#141413','stroke-width':1.5});
-const put=(e,x,y)=>{e.setAttribute('x',(x-6).toFixed(1));e.setAttribute('y',(y-6).toFixed(1))};
-
-/* reduced motion: one honest still frame */
-const still=()=>{if(!nStack.length){nStack=Array.from({length:12},(_,i)=>KS[i%5]);oStack=1;Object.assign(st.o,{ship:1,loop:9,hrs:412});st.n.ship=12;stacks();show()}
- put(tok(G.oTk,'#6E6B63'),G.o.r2,G.ty-2*G.r);G.oRn.textContent='R07';
- put(tok(G.nTk,'#D4FF00'),G.n.why+(G.n.how-G.n.why)*.5,G.ty);
- put(tok(G.nTk,'url(#mpC)'),G.n.what+(G.out-G.n.what)*.5,G.ty)};
-
-/* [A]: one brief at a time, padded with loops and gates */
-const vO=()=>Math.max(70,G.w*.09);
-const oSegs=()=>{const o=G.o,s=[];let x=12;const L=x1=>{s.push({t:'l',x0:x,x1,dur:Math.abs(x1-x)/vO()});x=x1};
- L(o.am);s.push({t:'w',dur:.9,g:G.oAM,x});
- L(o.r1);s.push({t:'r',cx:x,n:1+(Math.random()*2|0),ring:G.oR1});
- L(o.r2);s.push({t:'r',cx:x,n:2+(Math.random()*3|0),ring:G.oR2,cnt:1});
- G.oSO.forEach((g,i)=>{L(o.so[i]);s.push({t:'w',dur:.6,g,x})});
- L(G.out);s.forEach(z=>{if(z.t==='r')z.dur=z.n*TAU*G.r/(vO()*.9)});return s};
-const posO=tk=>{const s=tk.segs[tk.i],p=Math.min(1,tk.t/s.dur);
- if(s.t==='l')return[s.x0+(s.x1-s.x0)*p,G.ty];
- if(s.t==='r'){const a=Math.PI/2+TAU*s.n*p;return[s.cx+G.r*Math.cos(a),G.ty-G.r+G.r*Math.sin(a)]}
- return[s.x,G.ty]};
-const stepO=dt=>{
- if(!oTok){const loud=st.o.q>0;if(loud)st.o.q--;round=0;G.oRn.textContent='R00';oTok={segs:oSegs(),i:0,t:0,lap:0,loud,e:tok(G.oTk,'#6E6B63')};show()}
- const tk=oTok;tk.t+=dt;const h0=Math.floor(st.o.hrs);st.o.hrs+=dt*(s0=>s0.t==='l'?4:9)(tk.segs[tk.i]);if(Math.floor(st.o.hrs)!==h0)show();let s=tk.segs[tk.i];
- if(s.t==='r'){const c=Math.min(s.n,Math.floor(tk.t/s.dur*s.n));while(tk.lap<c){tk.lap++;st.o.loop++;flash(s.ring);if(s.cnt)G.oRn.textContent='R'+String(++round).padStart(2,'0');if(tk.loud)tone('sawtooth',120,90,.14,.05,1);show()}}
- while(tk.t>=s.dur){tk.t-=s.dur;tk.i++;tk.lap=0;
-  if(tk.i>=tk.segs.length){tk.e.remove();oTok=null;oStack++;st.o.ship++;stacks();show();if(tk.loud)clk();return}
-  s=tk.segs[tk.i];if(s.t==='w'){flash(s.g,500);if(tk.loud)tone('square',160,120,.08,.05);show()}}
- const[x,y]=posO(tk);put(tk.e,x,y)};
-
-/* [B]: continuous flow, read once, routed, stamped, shipped */
-const nSpawn=loud=>nToks.push({x:12,st:0,hold:0,loud,k:KS[Math.random()*5|0],e:tok(G.nTk,'#D4FF00')});
-const stepN=dt=>{acc+=dt;if(acc>=1.25){acc=0;nSpawn(false)}
- const v=Math.max(260,G.w*.36),n=G.n,gates=[n.why,n.how,n.what,G.out];
- nToks=nToks.filter(t=>{
-  if(t.hold>0){t.hold-=dt;if(t.hold<=0)t.e.setAttribute('fill',`url(#mp${t.k})`);return true}
-  t.x+=v*dt;
-  if(t.st<4&&t.x>=gates[t.st]){
-   if(t.st===0){flash(G.nF);if(t.loud)clk()}
-   else if(t.st===1){flash([G.nH,...G.nN.map(d=>d.l),...G.nN.map(d=>d.d)]);if(t.loud)tone('square',1500,700,.035,.05)}
-   else if(t.st===2){t.x=n.what;t.hold=.16;flash(G.nR,140);if(t.loud)tone('square',220,50,.14,.1)}
-   else{t.e.remove();nStack.push(t.k);st.n.ship++;stacks();show();if(t.loud)clk();return false}
-   t.st++}
-  put(t.e,t.x,G.ty);return true})};
-
-const live=()=>!RM&&!paused&&seen&&gate.classList.contains('gone')&&!document.hidden;
-const frame=ts=>{raf=0;if(!live()){last=0;return}const dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;stepO(dt);stepN(dt);raf=requestAnimationFrame(frame)};
-const go=()=>{if(!raf&&live())raf=requestAnimationFrame(frame)};
-build();show();
-let bw=G.w,rt=0;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{if(Math.round(svO.parentNode.clientWidth)!==bw){build();bw=G.w}},150)}).observe(svO.parentNode);
-new IntersectionObserver(es=>{seen=es[0].isIntersecting;go()},{rootMargin:'80px'}).observe($('#machine'));
-document.addEventListener('visibilitychange',go);setInterval(go,600);
-const pb=$('#mPause');if(RM)pb.hidden=true;
-const pUI=()=>{pb.textContent=paused?'[ RESUME MACHINE ]':'[ PAUSE MACHINE ]';pb.setAttribute('aria-pressed',paused)};
-pb.onclick=()=>{paused=!paused;clk();pUI();go()};
-$('#mRun').onclick=()=>{clk();st.o.q++;
- if(RM){nStack.push(KS[Math.random()*5|0]);st.n.ship++;stacks()}else{nSpawn(true);acc=0;if(paused){paused=false;pUI()}go()}
- show()};
-}
-
-/* reveal band (tap toggles on touch) */
-$('#reveal').onclick=e=>e.currentTarget.classList.toggle('on');
-
-/* switchboard */
-const sw=$('#switch'),ban=$('#banner');
-sw.insertAdjacentHTML('beforeend',Object.keys(PAL).map(k=>`<button aria-pressed="${k==='A'}" data-k="${k}"><i style="background:${PAL[k]}"></i>${NAMES[k]}</button>`).join(''));
-const skin=k=>{if(sw.dataset.ready)clk();sw.dataset.ready=1;ban.style.backgroundImage=`var(--tb${k})`;$$('#switch button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));store.set('tfo.skin',k)};
-sw.addEventListener('click',e=>{const b=e.target.closest('button');if(b)skin(b.dataset.k)});
-skin(PAL[store.get('tfo.skin')]?store.get('tfo.skin'):'A');
-
-/* 2355 plate index -> reader */
-const PL=[['01','The Pan-African Concrete Canon'],['02','The Loom as Binary Hardware'],['03','High-Trust Operating Systems'],['04','Fidel on Sheet Metal'],['05','Wax, Gold & Eskista Isolation'],['06','Urban Velocity & Material Remix']];
-$('#plates').innerHTML=PL.map(([n,t])=>`<li><button class="mono" data-p="${n}"><span>PLATE ${n}</span><span style="font:600 16px var(--disp);text-transform:none;letter-spacing:-.01em">${t}</span><span>-&gt;</span></button></li>`).join('');
-const zine=$('#zine');
-const goPlate=n=>{$('#reader').scrollIntoView({behavior:RM?'auto':'smooth'});const id=n?'plate-'+n:'cover';let el=null;try{const d=zine.contentDocument;el=d&&d.getElementById(id)}catch(e){}if(el)el.scrollIntoView({block:'start'});else zine.src='/2355#'+id};
-$('#plates').addEventListener('click',e=>{const b=e.target.closest('button');if(b){zine.loading='eager';goPlate(b.dataset.p)}});
-$('#weave').onclick=e=>{const b=e.currentTarget,z=b.classList.toggle('zoom');b.setAttribute('aria-pressed',z);b.querySelector('span').textContent=z?'[ WEAVE 2X // TAP TO RESET ]':'[ INSPECT WEAVE 2X ]';clk()};
-$('#toReader').onclick=()=>goPlate(null);
-
-/* access form */
-const form=$('#form'),out=$('#out');
-{const r=(QS.get('ref')||'').replace(/[<>]/g,'').trim().slice(0,40);if(r)$('#f1').value=r;if(INTRO&&location.hash==='#access')setTimeout(()=>$('#access').scrollIntoView(),60)}
-form.addEventListener('submit',e=>{e.preventDefault();let ok=true;
- $$('.fld').forEach(f=>{const el=f.querySelector('input,select,textarea');const bad=!el.value.trim();f.classList.toggle('bad',bad);if(bad&&ok){ok=false;el.focus()}});
- if(!ok)return;const v=n=>form.elements[n].value.trim();
- $('#req').textContent=`TWO FIVE ONE // INTRODUCTION REQUEST\nREFERRED BY: ${v('ref')}\nORGANISATION: ${v('org')}\nHUB: ${v('hub')}\nMANDATE:\n${v('brief')}`;
- $('#mail').href='mailto:hello@251studio.com?subject='+encodeURIComponent('Introduction request // '+v('org'))+'&body='+encodeURIComponent($('#req').textContent);clk();
- out.classList.add('on');out.scrollIntoView({block:'nearest'})});
-$('#reset').onclick=()=>{form.reset();out.classList.remove('on');$('#f1').focus()};
-$('#copy').onclick=async e=>{try{await navigator.clipboard.writeText($('#req').textContent);e.target.textContent='[ COPIED ]'}catch(err){e.target.textContent='[ SELECT AND COPY ABOVE ]'}};
-}
-</script>
-</body>
-</html>
+<script src="/assets/ground.js"></script>
+<script src="/assets/site.js"></script>
+</body></html>
