@@ -28,7 +28,7 @@ const show=i=>{cuts.forEach((c,k)=>c.classList.toggle('on',k===i));$('#fr').inne
 cuts.forEach(c=>{c.loading='eager'});
 let hn=0,hi=0;const intro=setInterval(()=>{if(!K.kin){clearInterval(intro);hn=17;show(0);return}show(hn%8);hn++;if(hn>=17){clearInterval(intro);show(0)}},90);
 setInterval(()=>{if(!K.kin||hn<17||scrollY>innerHeight)return;hi=(hi+1)%8;show(hi)},2400);
-const SUBS=['Made in Addis. Built for anywhere.','Built at 2,355 metres.','Brand, digital, social, leadership.','No pitches. No middle layers.'];
+const SUBS=['Made in Addis. Built for anywhere.','Built at 2,355 metres.','Brand, digital, social, coaching.','No pitches. No middle layers.'];
 {let si=0;setInterval(()=>{if(!K.kin)return;si=(si+1)%SUBS.length;$('#sub').textContent=SUBS[si]},4200)}
 
 /* ---------- the altimeter ---------- */
