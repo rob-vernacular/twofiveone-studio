@@ -5,7 +5,7 @@ Static site. No build step.
 - `index.html` : studio site, Altimeter (hero, two routes, work, team, ground, objects, Thin Air, introduction)
 - `assets/site.css`, `assets/site.js` : site styles and behaviour
 - `assets/ground.js` : ground engine, real Addis elevation (Terrain Tiles on AWS), draws the contours and the carved block
-- `studio/`, `brand/`, `digital/`, `social/`, `coaching/` : inner pages, styles in `assets/pages.css`
+- `studio/`, `brand/`, `digital/`, `social/`, `coaching/`, `east-africa/`, `kenya/`, `tanzania/` : inner pages, styles in `assets/pages.css`
 - `robots.txt`, `sitemap.xml`, `404.html` : add every new public page to the sitemap
 - `img/*-sm.webp`, `img/*-lg.webp` : what browsers load, the `.jpg` files are the originals and the fallback
 - `issue-01/index.html` : Thin Air Issue 01, Concrete & Thread (`/2355` redirects here)

@@ -1,4 +1,4 @@
-/* Studio 2355 inner pages: studio, brand, digital, social, coaching, 404. Loads after site.css. */
+/* Studio 2355 inner pages: studio, services, East Africa markets, 404. Loads after site.css. */
 .pg .hdr{position:absolute;mix-blend-mode:normal;color:var(--g)}
 .pg .hdr [aria-current]{text-decoration:underline;text-decoration-color:var(--x);text-decoration-thickness:3px;text-underline-offset:6px}
 .pg-h{position:relative;height:max(520px,82svh);overflow:hidden;background:#000}
@@ -31,7 +31,7 @@
 .qa>div{border-top:2px solid var(--i);padding:16px 0 30px}
 .qa h3{font-size:clamp(20px,1.8vw,28px);line-height:1.02;letter-spacing:-.03em}
 .qa p{margin:10px 0 0;max-width:52ch}
-.pg-m{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:2px solid var(--g)}
+.pg-m{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border-block:2px solid var(--g)}
 .pg-m a{padding:18px var(--m) 24px;text-decoration:none;display:grid;gap:22px;border-left:2px solid var(--g)}
 .pg-m a:first-child{border-left:0}
 .pg-m b{font:800 clamp(24px,3vw,48px)/1 var(--disp);font-stretch:125%;letter-spacing:-.04em}
@@ -39,4 +39,8 @@
 .lost{min-height:78svh;display:grid;align-content:end;justify-items:start;gap:20px;padding:120px var(--m) 60px}
 .lost h1{font-size:clamp(56px,13vw,220px)}
 .lost p{margin:0;max-width:40ch}
-@media(max-width:820px){.pg-s .wrap,.qa{grid-template-columns:minmax(0,1fr)}.pg-m{grid-template-columns:1fr 1fr}.pg-m a:nth-child(odd){border-left:0}.pg-m a:nth-child(n+3){border-top:2px solid var(--g)}}
+@media(max-width:820px){.pg-s .wrap,.qa{grid-template-columns:minmax(0,1fr)}.pg-m{grid-auto-flow:row;grid-template-columns:1fr 1fr}.pg-m a:nth-child(odd){border-left:0}.pg-m a:nth-child(n+3){border-top:2px solid var(--g)}}
+.pg-m a{padding-inline:clamp(14px,1.6vw,28px)}
+.pg-m b{font-size:clamp(20px,2.1vw,36px)}
+.pg-m a:first-child{padding-left:var(--m)}
+@media(max-width:820px){.pg-m a{padding-inline:var(--m)}}
