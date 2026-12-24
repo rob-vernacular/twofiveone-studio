@@ -6,9 +6,12 @@
   <meta property="og:url" content="https://studio2355.com/issue-01" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>[THIN AIR // ISSUE 01] // CONCRETE &amp; THREAD // STUDIO 2355</title>
+  <title>Concrete &amp; Thread: Addis Ababa design // Thin Air Issue 01</title>
   <meta name="claude:search" content="Thin Air Issue 01, Concrete and Thread: a digital zine from Studio 2355 documenting Addis Ababa architecture, looms, signage and street culture across six plates. Readers scroll illustrated spreads and switch between a monochrome Wax mode and a high-colour Gold mode. An editorial web monograph.">
-  <meta name="description" content="Thin Air Issue 01: Concrete & Thread // A digital field archive of Addis Ababa architecture, binary looms, and social hardware curated by Studio 2355." />
+  <meta name="description" content="Thin Air Issue 01, a free digital zine by Studio 2355. Six plates on Addis Ababa: modernist concrete, Tibeb looms, Buna and Equb, Fidel signs, Eskista." />
+
+  <meta property="og:type" content="article" /><meta property="og:site_name" content="Studio 2355" /><meta property="og:title" content="Concrete &amp; Thread: Addis Ababa design // Thin Air Issue 01" /><meta property="og:description" content="Thin Air Issue 01, a free digital zine by Studio 2355. Six plates on Addis Ababa: modernist concrete, Tibeb looms, Buna and Equb, Fidel signs, Eskista." /><meta property="og:image" content="https://studio2355.com/img/og.jpg" /><meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://studio2355.com/issue-01#article","headline":"Concrete & Thread","alternativeHeadline":"Thin Air Issue 01","description":"Thin Air Issue 01, a free digital zine by Studio 2355. Six plates on Addis Ababa: modernist concrete, Tibeb looms, Buna and Equb, Fidel signs, Eskista.","url":"https://studio2355.com/issue-01","mainEntityOfPage":"https://studio2355.com/issue-01","image":"https://studio2355.com/img/og.jpg","inLanguage":"en","isAccessibleForFree":true,"dateModified":"2026-12-24","author":{"@id":"https://studio2355.com/#studio"},"publisher":{"@id":"https://studio2355.com/#studio"},"isPartOf":{"@type":"Periodical","name":"Thin Air","publisher":{"@id":"https://studio2355.com/#studio"}},"about":["Addis Ababa architecture","Tibeb weaving","Ethiopian coffee ceremony","Ge'ez script","Eskista"]},{"@type":"Organization","@id":"https://studio2355.com/#studio","name":"Studio 2355","alternateName":["2355","Studio 2355 Addis Ababa"],"legalName":"Vernacular LLC","url":"https://studio2355.com/","logo":{"@type":"ImageObject","url":"https://studio2355.com/img/logo.png","width":512,"height":512},"image":"https://studio2355.com/img/og.jpg","email":"hello@studio2355.com","description":"Studio 2355 is a brand, digital, social and coaching studio in Addis Ababa, Ethiopia, with leads in Dubai and Hamburg.","address":{"@type":"PostalAddress","addressLocality":"Addis Ababa","addressCountry":"ET"},"areaServed":["Ethiopia","Africa","Gulf Cooperation Council","Europe"],"knowsAbout":["Brand identity","Brand strategy","Web design","App development","Social media","Art direction","Creative coaching","Amharic localisation","Addis Ababa architecture"],"employee":{"@id":"https://studio2355.com/#robert-bock"}},{"@type":"WebSite","@id":"https://studio2355.com/#site","url":"https://studio2355.com/","name":"Studio 2355","inLanguage":"en","publisher":{"@id":"https://studio2355.com/#studio"}}]}</script>
 
   <!-- Google Fonts: Inter Tight & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -776,7 +779,11 @@
         padding: 24px 18px;
       }
       .chapter-topbar { padding: 14px 18px; }
-      .ub-left { padding: 10px 12px; font-size: 9.5px; }
+      .utility-bar { grid-template-columns: minmax(0, 1fr); }
+      .ub-left { padding: 10px 12px; font-size: 9.5px; min-width: 0; flex-wrap: wrap; }
+      .ub-left .mono { white-space: normal; }
+      .ub-actions { min-width: 0; }
+      .ub-actions .ub-btn { flex: 1; padding-block: 10px; }
       .ub-btn { padding: 10px 10px; font-size: 9.5px; }
       .fidel-contact-sheet { grid-template-columns: 1fr; }
       .fidel-frame { border-right: none !important; }
@@ -878,7 +885,7 @@
       <div class="collision-split">
         <div class="collision-cell" data-photo-key="coverLeft">
           <div class="plate-visual-wrap" data-code="COVER // LAYER A" data-caption="1961 Addis Ababa cantilevered concrete brise-soleil elevation & shadow study (Africa Hall / Churchill Ave) with 35mm film grain">
-            <canvas id="canvas-cover-arch" width="900" height="720"></canvas>
+            <canvas role="img" aria-label="Illustration: 1961 Addis Ababa cantilevered concrete brise-soleil elevation & shadow study (Africa Hall / Churchill Ave) with 35mm film grain" id="canvas-cover-arch" width="900" height="720"></canvas>
             <span class="inspect-badge mono">[ INSPECT PLATE ]</span>
           </div>
           <div class="plate-caption-bar mono">
@@ -889,7 +896,7 @@
 
         <div class="collision-cell" data-photo-key="coverRight">
           <div class="plate-visual-wrap" data-code="COVER // LAYER B" data-caption="01.B Electric Indigo (#0044FF + #FFC000 + #141413) Ethiopian Tibeb woven diamond pattern plate">
-            <canvas id="canvas-cover-tibeb" width="900" height="720"></canvas>
+            <canvas role="img" aria-label="Illustration: 01.B Electric Indigo (#0044FF + #FFC000 + #141413) Ethiopian Tibeb woven diamond pattern plate" id="canvas-cover-tibeb" width="900" height="720"></canvas>
             <span class="inspect-badge mono">[ INSPECT PLATE ]</span>
           </div>
           <div class="plate-caption-bar mono">
@@ -975,7 +982,7 @@
       <div class="collision-split">
         <div class="collision-cell" data-photo-key="plate01Left">
           <div class="plate-visual-wrap" data-code="FIG. 01.A" data-caption="Monochrome brutalist concrete facade & volcanic basalt stone masonry study (Africa Hall / CBE Rotunda, Addis Ababa)">
-            <canvas id="canvas-p1-facade" width="900" height="660"></canvas>
+            <canvas role="img" aria-label="Illustration: Monochrome brutalist concrete facade & volcanic basalt stone masonry study (Africa Hall / CBE Rotunda, Addis Ababa)" id="canvas-p1-facade" width="900" height="660"></canvas>
             <span class="inspect-badge mono">[ INSPECT PLATE ]</span>
           </div>
           <div class="plate-caption-bar mono">
@@ -986,7 +993,7 @@
 
         <div class="collision-cell" data-photo-key="plate01Right">
           <div class="plate-visual-wrap" data-code="FIG. 01.B" data-caption="Solar-angle brise-soleil shading schematic (09°00'N equatorial azimuth cut at 12:30 PM highland zenith)">
-            <canvas id="canvas-p1-schematic" width="900" height="660"></canvas>
+            <canvas role="img" aria-label="Illustration: Solar-angle brise-soleil shading schematic (09°00'N equatorial azimuth cut at 12:30 PM highland zenith)" id="canvas-p1-schematic" width="900" height="660"></canvas>
             <span class="inspect-badge mono">[ INSPECT PLATE ]</span>
           </div>
           <div class="plate-caption-bar mono">
@@ -1034,7 +1041,7 @@
       <div class="collision-split">
         <div class="collision-cell" data-photo-key="plate02Left">
           <div class="plate-visual-wrap" data-code="FIG. 02.A" data-caption="Wooden pit-treadle loom warp and weft binary schematic (Shiro Meda & Kechene weavers, Entoto slopes)">
-            <canvas id="canvas-p2-loom" width="900" height="660"></canvas>
+            <canvas role="img" aria-label="Illustration: Wooden pit-treadle loom warp and weft binary schematic (Shiro Meda & Kechene weavers, Entoto slopes)" id="canvas-p2-loom" width="900" height="660"></canvas>
             <span class="inspect-badge mono">[ INSPECT PLATE ]</span>
           </div>
           <div class="plate-caption-bar mono">
@@ -1045,7 +1052,7 @@
 
         <div class="collision-cell" data-photo-key="plate02Right">
           <div class="plate-visual-wrap" data-code="FIG. 02.B" data-caption="400%-scale 01.A Heritage Tibeb (#E63B19 Vermilion + #FFC000 Solar Gold + #141413 Obsidian) binary pixel-repeat diamond weave">
-            <canvas id="canvas-p2-tibeb" width="900" height="660"></canvas>
+            <canvas role="img" aria-label="Illustration: 400%-scale 01.A Heritage Tibeb (#E63B19 Vermilion + #FFC000 Solar Gold + #141413 Obsidian) binary pixel-repeat diamond weave" id="canvas-p2-tibeb" width="900" height="660"></canvas>
             <span class="inspect-badge mono">[ INSPECT PLATE ]</span>
           </div>
           <div class="plate-caption-bar mono">
@@ -1093,7 +1100,7 @@
       <div class="collision-split">
         <div class="collision-cell" data-photo-key="plate03Left">
           <div class="plate-visual-wrap" data-code="FIG. 03.A" data-caption="Overhead monochrome still-life diagram of a blackened clay jebena over charcoal embers with 90-minute protocol timestamps">
-            <canvas id="canvas-p3-jebena" width="900" height="660"></canvas>
+            <canvas role="img" aria-label="Illustration: Overhead monochrome still-life diagram of a blackened clay jebena over charcoal embers with 90-minute protocol timestamps" id="canvas-p3-jebena" width="900" height="660"></canvas>
             <span class="inspect-badge mono">[ INSPECT PLATE ]</span>
           </div>
           <div class="plate-caption-bar mono">
@@ -1104,7 +1111,7 @@
 
         <div class="collision-cell" data-photo-key="plate03Right">
           <div class="plate-visual-wrap" data-code="FIG. 03.B" data-caption="01.E Solar Diamond (#FFC000 + #4A154B) Equb rotating peer-to-peer capital cycle schematic">
-            <canvas id="canvas-p3-equb" width="900" height="660"></canvas>
+            <canvas role="img" aria-label="Illustration: 01.E Solar Diamond (#FFC000 + #4A154B) Equb rotating peer-to-peer capital cycle schematic" id="canvas-p3-equb" width="900" height="660"></canvas>
             <span class="inspect-badge mono">[ INSPECT PLATE ]</span>
           </div>
           <div class="plate-caption-bar mono">
@@ -1201,7 +1208,7 @@
       <!-- 01.C Acid Signal Stroke-Geometry Comparison Plate -->
       <div class="collision-cell" style="border-right: none;" data-photo-key="plate04Full">
         <div class="plate-visual-wrap" data-code="FIG. 04" data-caption="01.C Acid Signal (#D4FF00 + #141413) Ge'ez Fidel vs. Neue Haas Grotesk stroke-geometry anatomy comparison">
-          <canvas id="canvas-p4-fidel" width="1400" height="520"></canvas>
+          <canvas role="img" aria-label="Illustration: 01.C Acid Signal (#D4FF00 + #141413) Ge'ez Fidel vs. Neue Haas Grotesk stroke-geometry anatomy comparison" id="canvas-p4-fidel" width="1400" height="520"></canvas>
           <span class="inspect-badge mono">[ INSPECT PLATE ]</span>
         </div>
         <div class="plate-caption-bar mono">
@@ -1247,7 +1254,7 @@
 
       <div class="collision-cell" style="border-right: none;" data-photo-key="plate05Full">
         <div class="plate-visual-wrap" data-code="FIG. 05" data-caption="01.D Coral & Cyan Clash (#FF3366 + #00CCFF + #141413) kinetic 6/8 kebero rhythm waveform & Tibeb diamond interference plate">
-          <canvas id="canvas-p5-kinetics" width="1400" height="580"></canvas>
+          <canvas role="img" aria-label="Illustration: 01.D Coral & Cyan Clash (#FF3366 + #00CCFF + #141413) kinetic 6/8 kebero rhythm waveform & Tibeb diamond interference plate" id="canvas-p5-kinetics" width="1400" height="580"></canvas>
           <span class="inspect-badge mono">[ INSPECT PLATE ]</span>
         </div>
         <div class="plate-caption-bar mono">
@@ -1291,7 +1298,7 @@
       <div class="material-triptych">
         <div class="material-cell" data-photo-key="plate06A">
           <div class="plate-visual-wrap" data-code="FIG. 06.A" data-caption="Macro 1:1 specimen of crushed-marble Ethiopian terrazzo aggregate (#F4F2ED + #141413 + #6E6B63)">
-            <canvas id="canvas-p6-terrazzo" width="600" height="520"></canvas>
+            <canvas role="img" aria-label="Illustration: Macro 1:1 specimen of crushed-marble Ethiopian terrazzo aggregate (#F4F2ED + #141413 + #6E6B63)" id="canvas-p6-terrazzo" width="600" height="520"></canvas>
             <span class="inspect-badge mono">[ INSPECT ]</span>
           </div>
           <div class="plate-caption-bar mono">
@@ -1302,7 +1309,7 @@
 
         <div class="material-cell" data-photo-key="plate06B">
           <div class="plate-visual-wrap" data-code="FIG. 06.B" data-caption="Macro 1:1 specimen of oxidized blue-and-white Addis Ababa Lada taxi steel panel with rivet seam">
-            <canvas id="canvas-p6-lada" width="600" height="520"></canvas>
+            <canvas role="img" aria-label="Illustration: Macro 1:1 specimen of oxidized blue-and-white Addis Ababa Lada taxi steel panel with rivet seam" id="canvas-p6-lada" width="600" height="520"></canvas>
             <span class="inspect-badge mono">[ INSPECT ]</span>
           </div>
           <div class="plate-caption-bar mono">
@@ -1313,7 +1320,7 @@
 
         <div class="material-cell" data-photo-key="plate06C">
           <div class="plate-visual-wrap" data-code="FIG. 06.C" data-caption="Macro 1:1 specimen of ribbed galvanized korkoro zinc sheeting with painted vermilion stencil mark">
-            <canvas id="canvas-p6-korkoro" width="600" height="520"></canvas>
+            <canvas role="img" aria-label="Illustration: Macro 1:1 specimen of ribbed galvanized korkoro zinc sheeting with painted vermilion stencil mark" id="canvas-p6-korkoro" width="600" height="520"></canvas>
             <span class="inspect-badge mono">[ INSPECT ]</span>
           </div>
           <div class="plate-caption-bar mono">
@@ -1335,7 +1342,7 @@
       <div>
         <div class="colophon-title">[2355 // ISSUE 01 COMPLETE]</div>
         <p class="colophon-text">
-          Published digitally at <strong>studio2355.com/issue-01</strong>. Zero print run. Curated and art-directed on the ground in Addis Ababa [ADD].
+          Published digitally at <strong>studio2355.com/issue-01</strong>. Zero print run. Curated and art-directed on the ground in Addis Ababa [ADD]. More on <a href="/studio">the studio</a> and <a href="/brand">how we build brands</a>.
         </p>
       </div>
 

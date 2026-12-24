@@ -25,8 +25,10 @@ tk.textContent=SEG.repeat(4);{let tx=0,vel=0,ly=scrollY;const loop=()=>{const y=
 /* hero: eight hard cuts on load, then one frame every 2.4 s */
 const cuts=$$('.hero .cut'),names=[['City at night','Photo Abenezer Shewaga // Unsplash'],['Above the cloud','Render // Studio 2355'],['Towers at night','Photo Yared Mersha // Unsplash'],['The line, in light','Render // Studio 2355'],['Above the city','Photo Gift Habeshaw // Unsplash'],['Plaster survey','Render // Studio 2355'],['Highland road','Photo Clay Knight // Unsplash'],['Moon over the city','Photo Sintayehu Arega // Unsplash']];
 const show=i=>{cuts.forEach((c,k)=>c.classList.toggle('on',k===i));$('#fr').innerHTML=`Frame ${pad(i+1)} / 08 // ${names[i][0]}<br><span class="dim">${names[i][1]}</span>`;click(300+i*120,.02,.04)};
-cuts.forEach(c=>{c.loading='eager'});
-let hn=0,hi=0;const intro=setInterval(()=>{if(!K.kin){clearInterval(intro);hn=17;show(0);return}show(hn%8);hn++;if(hn>=17){clearInterval(intro);show(0)}},90);
+let hn=0,hi=0,intro=0;const cutIn=()=>{intro=setInterval(()=>{if(!K.kin){clearInterval(intro);hn=17;show(0);return}show(hn%8);hn++;if(hn>=17){clearInterval(intro);show(0)}},90)};
+/* frame 01 paints first, the rest load behind it, the cuts start once all eight can show */
+const seen=c=>c.decode().catch(()=>{});
+seen(cuts[0]).then(()=>{cuts.forEach(c=>{c.loading='eager'});return Promise.all(cuts.map(seen))}).then(cutIn);
 setInterval(()=>{if(!K.kin||hn<17||scrollY>innerHeight)return;hi=(hi+1)%8;show(hi)},2400);
 const SUBS=['Made in Addis. Built for anywhere.','Built at 2,355 metres.','Brand, digital, social, coaching.','No pitches. No middle layers.'];
 {let si=0;setInterval(()=>{if(!K.kin)return;si=(si+1)%SUBS.length;$('#sub').textContent=SUBS[si]},4200)}
@@ -147,41 +149,15 @@ $('#mPause').addEventListener('click',e=>{M.run=!M.run;e.currentTarget.setAttrib
 const staticClimb=()=>{if(!K.kin){M.ou=OURS.length-1;M.th=THEIRS.length-1;M.us=1;renderClimb()}};
 K.subs.push(staticClimb);
 
-/* ---------- work, in layers ---------- */
-const WORK=[
- ['Brand.','Brand architecture and identity systems','Category-defining verbal and visual identity for Ethiopian enterprises, pan-African scale-ups and international institutions. Built to hold authority in Addis and clear boardrooms in Dubai or London.',['Positioning and verbal architecture','Modular wordmark and visual guidelines','Packaging and physical collateral','Executive deck and board templates'],'/img/g05-photogravure.jpg','Shaded relief of a highland plateau','Render // Studio 2355'],
- ['Digital.','Digital products, platforms and engineering','Flagship websites, apps and digital products, from first prototype to production, with 24fps motion systems on top. Engineering is led from Addis and scales through the bench when a build needs more hands.',['Web design and front-end build','iOS, Android and cross-platform apps','Product design, prototypes and MVPs','Kinetic motion and design systems'],'/img/r04-roundabout.jpg','A lit roundabout in Addis Ababa from above at night','Photo Gift Habeshaw // Unsplash'],
- ['Social.','Social and cultural execution','Cultural fluency on the ground in Addis, paired with AI-native production speed. High-voltage campaigns, art-directed local shoots and sharp editorial in place of a generic content calendar.',['Go-to-market and campaign architecture','Art-directed Addis photography and film','High-frequency social content engines','Editorial zines and cultural drops'],'/img/r05-dusk-traffic.jpg','Evening traffic under street lights, hills behind','Photo Diana Yohannes // Unsplash'],
- ['Coaching.','Workshops, training and executive coaching','Senior thinking, handed over. Hands-on workshops for in-house teams, training that builds creative and AI-native capability, and one to one coaching for founders and marketing leads. When a team needs the seat filled for a while, fractional CMO or ECD.',['Brand and creative workshops for in-house teams','AI-native production training','Founder and CMO coaching','Fractional CMO and ECD, by need'],'/img/m05-beam.jpg','One orange beam across a dark terrain model','Render // Studio 2355']];
-$('#work').innerHTML=WORK.map(([w,t,p,l,im,alt,cr],i)=>`<article class="layer" aria-labelledby="w${i}"><img src="${im}" alt="${alt}" loading="lazy"><span class="credit mono">${cr}</span><span class="num mono">Layer ${pad(i+1)} / 04</span><div class="cap"><h2 class="x8" id="w${i}">${w}</h2><span class="mono">${esc(t)}</span></div><div class="det"><p>${esc(p)}</p><ul class="mono">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></article>`).join('');
+/* the copy for work, team, bench and objects lives in index.html, so it reads without scripts */
 
 /* ---------- who: the rope team ---------- */
-const LEADS=[['DXB','Dubai','25.20 N // 55.27 E','5','Asia/Dubai','Lead operator, social and digital','Campaign architecture, platforms and performance across the Gulf and beyond.'],
- ['ADD','Addis Ababa','9.03 N // 38.74 E','2355','Africa/Addis_Ababa','Lead operator, web and engineering','Flagship builds, front end, motion systems and the stack behind them.'],
- ['HAM','Hamburg','53.55 N // 9.99 E','6','Europe/Berlin','Lead operator, creative and design','Identity, art direction and the craft that holds a system together.']];
-$('#leads').innerHTML=LEADS.map(([c,n,ll,a,tz,r,d],i)=>`<div class="lead"><div class="row1 mono"><span>Lead ${pad(i+1)}</span><span class="clock" data-tz="${tz}">--:--</span></div><div class="city" aria-label="${n}">${c}</div><div class="row1 mono dim"><span>${ll}</span><span>Alt ${a} m</span></div><h4>${r}</h4><p>${d}</p></div>`).join('');
 const clocks=()=>$$('.clock').forEach(el=>{try{el.textContent=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:el.dataset.tz}).format(new Date())}catch(e){}});
 clocks();setInterval(clocks,15000);
-const BENCH=['Film and photography','Motion and 3D','Naming and copy','Strategy and research','Product and UX','Front-end engineering','Back end and data','Sound and music','Illustration','Type design','Print and production','Objects and packaging','Textile and fashion','Spatial and retail','PR and culture','Amharic and localisation','Performance media','CRM and lifecycle','Editorial and content','AI pipelines','Events and activation','Interiors','Board and investor decks','Executive search'];
-$('#bench').innerHTML=BENCH.map(b=>`<div><b>${b}</b><span class="mono dim">On call</span></div>`).join('');
-$('#benchN').textContent=`${BENCH.length-4}+`;
 {const cells=$$('#bench div');let on=[];setInterval(()=>{if(!K.kin)return;const r=Math.floor(Math.random()*cells.length);on.push(r);if(on.length>4){const o=on.shift();cells[o].classList.remove('on');cells[o].lastChild.textContent='On call'}cells[r].classList.add('on');cells[r].lastChild.textContent='On a brief';click(1400,.015,.025)},700)}
 
 /* ---------- objects: drop 01 ---------- */
-const OBJ=[
- ['01-relief','01','Walnut relief','Home','The city in CNC-milled American walnut, 21 terraces at 50 m, the datum inlaid in orange lacquer. On a travertine plinth.','live',true],
- ['02-book','02','Field book','Desk','A5, chalk linen, the contour map blind-debossed. One orange band on the fore-edge at 23.55%.','live'],
- ['03-cups','03','Buna cups','Table','Hand-thrown stoneware, carbon or chalk glaze, one fired orange line below the rim. The 2355 contour etched in the foot.','live'],
- ['06-candle','04','Entoto candle','Home','Eucalyptus, cedar and a little smoke, in unglazed carbon stoneware pressed with the relief.','live'],
- ['07-pencils','05','Three heights','Desk','Carbon pencils stamped 2176 M, 2355 M and 3196 M. The 2355 pencil is dipped in Signal.','live'],
- ['04-tote','06','Canvas tote','Carry','Unbleached cotton canvas, one orange line chain-stitched at 23.55%. Nothing printed.','live'],
- ['05-towels','07','Terry towels','Home','Heavy chalk terry, a woven carbon border carrying the section from Entoto to Bole.','sampling'],
- ['09-robe','08','Waffle robe','Wear','Chalk waffle cotton, orange piping, 2355 embroidered small on the chest.','sampling'],
- ['10-key','09','Brass key fob','Carry','Solid brass, the map engraved, the 2355 contour in orange enamel. Given to partners who hold a key.','partners'],
- ['08-box','10','Ridge box','Home','Every object ships in it. The lid is die-cut to the city\'s section, orange tissue above the ground like sky.','ships',true]];
-const STATUS={live:'Request to buy',sampling:'In sampling',partners:'Partners only',ships:'Ships with every object'};
 const CATS=['All','Home','Table','Desk','Carry','Wear'];
-$('#og').innerHTML=OBJ.map(([f,c,n,cat,m,st,big])=>`<figure class="oc${big?' big':''}" data-cat="${cat}"><div class="im"><img src="/img/${f}.jpg" alt="${n}, a Studio 2355 object" loading="lazy" width="1400" height="1751"><span class="st mono${st==='live'?' live':''}">${st==='live'?'Drop 01':STATUS[st]}</span><span class="ln"></span></div><figcaption><h3>${n}</h3><span class="mono dim">Obj ${c}</span><p class="mat">${m}</p>${st==='live'||st==='sampling'?`<button type="button" data-open="obj" data-obj="${n}"><span>${st==='live'?'Request to buy':'Register interest'}</span><span>+</span></button>`:''}</figcaption></figure>`).join('');
 $('#filters').innerHTML=CATS.map((c,i)=>`<button type="button" aria-pressed="${i===0}" data-cat="${c}">${c}</button>`).join('');
 const setCount=()=>{const v=$$('#og .oc:not([hidden])').length;$('#count').textContent=`${pad(v)} objects // Drop 01 // updated Dec 2026`};
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));const c=b.dataset.cat;$$('#og .oc').forEach(o=>o.hidden=!(c==='All'||o.dataset.cat===c));setCount();click(1500)});
@@ -195,7 +171,7 @@ const drawTZ=()=>$$('#tz canvas').forEach((cv,i)=>{const [u,v,sp]=TZ[i][2];G.lin
 const dlg=$('#rq'),form=$('#rqF');
 const HEIGHTS=[];for(let h=2180;h<=3180;h+=20)HEIGHTS.push(h);
 $('#height').innerHTML=`<option value="Studio's choice">Studio's choice</option>`+HEIGHTS.filter(h=>h!==2355).map(h=>`<option>${h} m</option>`).join('');
-$('#picks').innerHTML=OBJ.filter(o=>o[5]==='live'||o[5]==='sampling').map(o=>`<label class="pick"><input type="checkbox" name="obj" value="${o[2]}"><span>${o[2]}${o[5]==='sampling'?' <span class="mono dim">In sampling</span>':''}</span><input type="number" name="q_${o[1]}" min="1" max="51" value="1" aria-label="Quantity, ${o[2]}"></label>`).join('');
+$('#picks').innerHTML=$$('#og [data-obj]').map((b,i)=>{const n=b.dataset.obj,s=b.dataset.st==='sampling';return `<label class="pick"><input type="checkbox" name="obj" value="${esc(n)}"><span>${esc(n)}${s?' <span class="mono dim">In sampling</span>':''}</span><input type="number" name="q_${pad(i+1)}" min="1" max="51" value="1" aria-label="Quantity, ${esc(n)}"></label>`}).join('');
 const openRq=(mode,obj,next)=>{
  dlg.dataset.mode=mode;dlg.classList.remove('sent');$('#rqErr').textContent='';
  $('#rqT').textContent=mode==='intro'?'Request an introduction.':'Request to buy.';$('#rqK').textContent=mode==='intro'?'Introduction // one to one':'Objects // Drop 01';
