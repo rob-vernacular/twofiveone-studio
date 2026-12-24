@@ -20,3 +20,5 @@ Deploy: Vercel, framework preset "Other", no build command, output directory `.`
 ## Search and AI answers
 
 All copy lives in the HTML. AI crawlers do not run scripts, so never put copy in `site.js`: scripts only move what is already there. Every page needs its own title, description, canonical and JSON-LD.
+
+The live address is https://www.studio2355.com (Vercel redirects the bare domain to www). Canonicals, sitemap and JSON-LD use www. If the primary domain changes in Vercel, change them together.

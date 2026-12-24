@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://studio2355.com/sitemap.xml
+Sitemap: https://www.studio2355.com/sitemap.xml
