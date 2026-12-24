@@ -269,3 +269,11 @@ body.compact .layer .credit{right:calc(var(--rail) + var(--m))}
 .pr-x{grid-column:1/-1;border-top:2px solid #F1EFE833;padding-top:14px;margin-top:8px}
 .pr-x .brands{margin:10px 0 0;font:800 clamp(28px,4vw,64px)/1 var(--disp);font-stretch:125%;letter-spacing:-.04em;display:flex;flex-wrap:wrap;gap:.1em .4em;align-items:baseline}
 .pr-x .brands i{font-style:normal;color:var(--x);font-weight:400}
+
+/* page links */
+.ft-nav{display:flex;gap:6px 18px;flex-wrap:wrap}
+.ft-nav a{text-decoration:none;padding:6px 0}
+.ft-nav a:hover{text-decoration:underline}
+footer.ft .about{flex:1 0 100%;margin:14px 0 0;max-width:60ch;font-size:15px}
+.layer .det .btn{margin-top:18px;background:#121212}
+.layer .det .btn:hover{background:var(--x);color:var(--i);border-color:var(--x)}
